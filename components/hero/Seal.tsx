@@ -1,11 +1,11 @@
-/** Sello circular con texto sobre un trazado (SVG textPath), rotado y con giro lento. */
+/** Sello circular (en flujo normal, debajo del collage, para no invadir nunca las portadas) con texto sobre un trazado (SVG textPath), rotado y con giro lento. */
 export default function Seal() {
   const text = "ENTREGA EN 48H • MENÚ & RESERVAS INCLUIDOS • ";
   return (
     <div
       aria-label="Entrega en 48 horas. Menú y reservas incluidos"
       role="img"
-      className="pointer-events-none absolute -bottom-10 right-1 z-20 h-24 w-24 -rotate-12 md:-bottom-8 md:right-2 md:h-32 md:w-32"
+      className="pointer-events-none h-24 w-24 shrink-0 -rotate-12 md:h-32 md:w-32"
     >
       <svg viewBox="0 0 200 200" className="seal-spin h-full w-full">
         <defs>

@@ -32,7 +32,7 @@ export default function Hero() {
         </div>
       </nav>
 
-      <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-6 pb-32 pt-12 md:px-14 lg:grid-cols-[1fr_1.1fr] lg:pt-4 lg:min-h-[calc(100vh-90px)]">
+      <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-6 pb-24 pt-12 md:px-14 lg:grid-cols-[1fr_1.1fr] lg:pt-4 lg:min-h-[calc(100vh-90px)]">
         {/* Columna izquierda */}
         <div className="relative z-10">
           <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] text-ruby">
@@ -68,9 +68,12 @@ export default function Hero() {
         </div>
 
         {/* Columna derecha */}
-        <div className="relative">
+        <div className="relative flex flex-col">
           <ScreenCollage activeRow={slide} />
-          <Seal />
+          {/* El sello vive debajo del collage, alineado a la derecha: nunca se superpone a las fotos */}
+          <div className="mt-6 flex justify-end pr-2 md:mt-8">
+            <Seal />
+          </div>
         </div>
       </div>
 
