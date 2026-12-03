@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarCheck, MapPin, Phone, UtensilsCrossed } from "lucide-react";
+import DemoActions from "@/components/DemoActions";
 import { SITES, getSite } from "@/lib/catalog";
 
 export function generateStaticParams() {
@@ -14,18 +15,21 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
 
   return (
     <main>
-      <div className="sticky top-0 z-10 flex items-center justify-between bg-gold px-4 py-2 text-sm font-medium text-black">
+      <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-4 py-2 text-sm font-medium text-ruby-deep">
         <span>Demo de «{site.name}» — así se vería tu web</span>
-        <Link href="/#catalogo" className="inline-flex items-center gap-1 underline">
-          <ArrowLeft size={14} /> Volver al catálogo
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/#catalogo" className="inline-flex items-center gap-1 underline">
+            <ArrowLeft size={14} /> Volver al catálogo
+          </Link>
+          <DemoActions site={site} />
+        </div>
       </div>
       <section
         className="flex min-h-[70vh] items-center justify-center bg-cover bg-center text-center"
         style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url(${site.image})` }}
       >
         <div className="px-6">
-          <p className="text-sm uppercase tracking-[0.3em] text-gold">{site.category}</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-ruby">{site.category}</p>
           <h1 className="mt-4 font-serif text-6xl font-semibold md:text-8xl">{site.name}</h1>
           <p className="mt-4 text-lg text-stone-200">{site.tagline}</p>
         </div>
@@ -40,7 +44,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
           .filter((b) => site.includes.includes(b.title))
           .map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <Icon className="text-gold" />
+              <Icon className="text-ruby" />
               <h2 className="mt-3 font-serif text-2xl">{title}</h2>
               <p className="mt-1 text-stone-400">{text}</p>
             </div>

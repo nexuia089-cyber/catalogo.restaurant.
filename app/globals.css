@@ -1,15 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0907;
-  --color-gold: #d9a441;
+  --color-ink: #050304;
+  --color-ruby: #b3203a;       /* rubí oscuro: texto, bordes, cursor */
+  --color-ruby-deep: #6e0f22;  /* rubí profundo: texto sobre crema */
+  --color-cream: #f1e9da;      /* crema / hueso */
+  --font-serif: "Didot", "Bodoni MT", "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-ink); color: #f5efe6; }
+body { background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans); }
+
+/* Oculta el cursor nativo solo cuando el cursor personalizado está activo */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(-12px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
 .animate-toast { animation: toast-in 0.25s ease-out; }
+
+/* Flotación suave de las capturas */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.float-card { animation: float 7s ease-in-out infinite; transform-style: preserve-3d; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.seal-spin { animation: spin-slow 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .float-card, .seal-spin { animation: none; }
+  html { scroll-behavior: auto; }
+}
