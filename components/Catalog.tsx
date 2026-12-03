@@ -5,10 +5,15 @@ import { CATEGORIES, SITES, type Site } from "@/lib/catalog";
 import { addSale, readSales, subscribeSales } from "@/lib/sales";
 import CategoryCarousel from "./CategoryCarousel";
 import ChooseModal from "./ChooseModal";
+import SiteGrid from "./SiteGrid";
 import Toast from "./Toast";
 
-/** Catálogo: un carrusel infinito por categoría. Las webs vendidas (localStorage) desaparecen en vivo. */
+/**
+ * Catálogo: un carrusel infinito con las 5 categorías y, debajo, las webs de la categoría central.
+ * Las webs vendidas (localStorage) desaparecen en vivo.
+ */
 export default function Catalog() {
+  const [active, setActive] = useState(0);
   const [sold, setSold] = useState<string[]>([]);
   const [selected, setSelected] = useState<Site | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -19,24 +24,26 @@ export default function Catalog() {
     return subscribeSales(load);
   }, []);
 
+  const n = CATEGORIES.length;
+  const category = CATEGORIES[((active % n) + n) % n];
+
   return (
     <section id="catalogo" className="scroll-mt-8 bg-ink py-24">
-      <div className="mb-16 px-6 text-center">
+      <div className="mb-14 px-6 text-center">
         <h2 className="font-serif text-4xl text-cream md:text-5xl">Catálogo exclusivo</h2>
         <p className="mx-auto mt-3 max-w-xl text-stone-400">
-          Desliza cada categoría. Cada diseño se vende una sola vez: cuando lo eliges, desaparece para siempre.
+          Desliza para elegir categoría. Cada diseño se vende una sola vez: cuando lo eliges, desaparece para siempre.
         </p>
       </div>
 
-      <div className="space-y-28">
-        {CATEGORIES.map((cat) => (
-          <CategoryCarousel
-            key={cat}
-            category={cat}
-            sites={SITES.filter((s) => s.category === cat && !sold.includes(s.slug))}
-            onChoose={setSelected}
-          />
-        ))}
+      <CategoryCarousel active={active} onChange={setActive} />
+
+      <div className="mt-16">
+        <SiteGrid
+          category={category}
+          sites={SITES.filter((s) => s.category === category && !sold.includes(s.slug))}
+          onChoose={setSelected}
+        />
       </div>
 
       {selected && (
