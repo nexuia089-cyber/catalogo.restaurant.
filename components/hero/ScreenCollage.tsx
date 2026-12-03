@@ -9,7 +9,7 @@ import { useState } from "react";
  * - Hover (solo efecto visual): la portada se eleva y gana nitidez; las demás bajan un 10 % de opacidad.
  */
 
-type Variant = "dark" | "light";
+type Variant = "dark";
 
 interface Shot {
   id: string;
@@ -30,12 +30,12 @@ interface Shot {
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=75`;
 
-// Orden de lectura: arriba-izq, arriba-der, abajo-izq, abajo-der. Cascada: Asian y Cafe brunch quedan delante.
+// Orden de lectura: arriba-izq, arriba-der, abajo-izq, abajo-der. Cascada: la pizza va delante para que se vea completa.
 const SHOTS: Shot[] = [
-  { id: "asian", title: "Asian Fusion", variant: "dark", imgs: [u("photo-1553621042-f6e147245754")], cx: 29, cy: 26, w: 55, rx: 8, ry: 10, rz: -18, z: 3, row: 0 },
-  { id: "dessert", title: "Artisan Desserts", variant: "light", imgs: [u("photo-1606313564200-e75d5e30476c"), u("photo-1488477181946-6428a0291777")], cx: 75, cy: 34, w: 47, rx: 6, ry: -12, rz: 11, z: 1, row: 0 },
-  { id: "trattoria", title: "Trattoria Rustica", variant: "light", imgs: [u("photo-1621996346565-e3dbc646d9a9"), u("photo-1473093295043-cdd812d0e601")], cx: 26, cy: 62, w: 52, rx: 6, ry: 8, rz: -14, z: 2, row: 1 },
-  { id: "brunch", title: "Cafe brunch", variant: "dark", imgs: [u("photo-1495474472287-4d71bcdd2085")], cx: 60, cy: 74, w: 56, rx: 6, ry: -6, rz: -12, z: 4, row: 1 },
+  { id: "asian", title: "Asian Fusion", variant: "dark", imgs: [u("photo-1553621042-f6e147245754")], cx: 29, cy: 25, w: 55, rx: 8, ry: 10, rz: -18, z: 2, row: 0 },
+  { id: "dessert", title: "Artisan Desserts", variant: "dark", imgs: [u("photo-1606313564200-e75d5e30476c")], cx: 75, cy: 34, w: 47, rx: 6, ry: -12, rz: 11, z: 1, row: 0 },
+  { id: "pizza", title: "Pizzería Napoletana", variant: "dark", imgs: ["/images/pizza.jpg"], cx: 27, cy: 63, w: 54, rx: 6, ry: 8, rz: -14, z: 4, row: 1 },
+  { id: "brunch", title: "Cafe brunch", variant: "dark", imgs: [u("photo-1495474472287-4d71bcdd2085")], cx: 62, cy: 75, w: 54, rx: 6, ry: -6, rz: -12, z: 3, row: 1 },
 ];
 
 const ASPECT = 0.625; // alto / ancho de cada portada
@@ -50,13 +50,13 @@ function Photo({ src, className }: { src: string; className?: string }) {
   );
 }
 
-function MiniNav({ dark }: { dark: boolean }) {
+function MiniNav() {
   return (
     <div className="flex items-center justify-between" style={{ fontSize: "1.3cqw" }}>
-      <span className={`font-serif tracking-wider ${dark ? "text-cream" : "text-[#3a2a22]"}`} style={{ fontSize: "1.7cqw" }}>CUVÉE</span>
+      <span className="font-serif tracking-wider text-cream" style={{ fontSize: "1.7cqw" }}>CUVÉE</span>
       <span className="flex gap-[1.4cqw]">
         {[0, 1, 2].map((i) => (
-          <span key={i} className={`h-[0.35cqw] w-[2.6cqw] rounded-full ${dark ? "bg-cream/50" : "bg-[#3a2a22]/30"}`} />
+          <span key={i} className="h-[0.35cqw] w-[2.6cqw] rounded-full bg-cream/50" />
         ))}
         <span className="h-[1cqw] w-[3cqw] rounded-[0.2cqw] bg-[#c98b5a]" />
       </span>
@@ -64,35 +64,19 @@ function MiniNav({ dark }: { dark: boolean }) {
   );
 }
 
+/** Estilo editorial oscuro común a las 4 portadas: foto a sangre completa, velo sutil y título crema centrado. */
 function Screen({ s }: { s: Shot }) {
-  if (s.variant === "dark") {
-    return (
-      <div className="relative h-full w-full bg-[#0e0507]">
-        <Photo src={s.imgs[0]} className="absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/85" />
-        <div className="relative flex h-full flex-col p-[1.8cqw]">
-          <MiniNav dark />
-          <div className="flex flex-1 flex-col items-center justify-center text-center">
-            <p className="font-serif text-cream" style={{ fontSize: "4.4cqw", lineHeight: 1 }}>{s.title}</p>
-            <span className="mt-[1cqw] h-[0.35cqw] w-[9cqw] rounded-full bg-cream/40" />
-            <span className="mt-[1.2cqw] h-[1.5cqw] w-[6cqw] rounded-[0.3cqw] bg-[#c98b5a]" />
-          </div>
-        </div>
-      </div>
-    );
-  }
   return (
-    <div className="flex h-full w-full flex-col bg-[#f7f2ea] p-[1.8cqw]">
-      <MiniNav dark={false} />
-      <p className="mt-[1.6cqw] text-center font-serif text-[#2e2019]" style={{ fontSize: "3.2cqw", lineHeight: 1 }}>{s.title}</p>
-      <div className="mt-[1.6cqw] grid flex-1 grid-cols-2 gap-[2cqw] px-[2cqw]">
-        {s.imgs.map((src) => (
-          <div key={src} className="flex flex-col items-center">
-            <Photo src={src} className="aspect-square w-[78%] rounded-full" />
-            <span className="mt-[0.8cqw] h-[0.45cqw] w-[70%] rounded-full bg-[#3a2a22]/30" />
-            <span className="mt-[0.5cqw] h-[0.45cqw] w-[45%] rounded-full bg-[#3a2a22]/20" />
-          </div>
-        ))}
+    <div className="relative h-full w-full bg-[#0e0507]">
+      <Photo src={s.imgs[0]} className="absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/85" />
+      <div className="relative flex h-full flex-col p-[1.8cqw]">
+        <MiniNav />
+        <div className="flex flex-1 flex-col items-center justify-center text-center">
+          <p className="font-serif text-cream" style={{ fontSize: "3.9cqw", lineHeight: 1 }}>{s.title}</p>
+          <span className="mt-[1cqw] h-[0.35cqw] w-[9cqw] rounded-full bg-cream/40" />
+          <span className="mt-[1.2cqw] h-[1.5cqw] w-[6cqw] rounded-[0.3cqw] bg-[#c98b5a]" />
+        </div>
       </div>
     </div>
   );
@@ -104,8 +88,8 @@ export default function ScreenCollage({ activeRow }: { activeRow: 0 | 1 }) {
   return (
     <div
       role="img"
-      aria-label="Cuatro ejemplos de webs de restaurantes: Asian Fusion, Artisan Desserts, Trattoria Rustica y Cafe brunch"
-      className="relative mx-auto aspect-[850/780] w-full max-w-[660px]"
+      aria-label="Cuatro ejemplos de webs de restaurantes: Asian Fusion, Artisan Desserts, Pizzería Napoletana y Cafe brunch"
+      className="relative mx-auto aspect-[850/780] w-full max-w-[620px]"
       style={{ perspective: "1600px", containerType: "inline-size" }}
     >
       {SHOTS.map((s, i) => {

@@ -29,9 +29,11 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 .float-card { animation: float 7s ease-in-out infinite; transform-style: preserve-3d; }
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
-.seal-spin { animation: spin-slow 40s linear infinite; }
+.seal-ring { animation: spin-slow 40s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.seal-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .float-card, .seal-spin { animation: none; }
+  .float-card, .seal-ring, .seal-dot { animation: none; }
   html { scroll-behavior: auto; }
 }
