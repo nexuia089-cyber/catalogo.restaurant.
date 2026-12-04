@@ -13,6 +13,25 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
   const site = getSite(slug);
   if (!site) notFound();
 
+  // Webs con propuesta completa: se muestra la web real a pantalla completa bajo la barra de compra.
+  if (site.demoUrl) {
+    return (
+      <main className="flex h-dvh flex-col">
+        <div className="z-10 flex flex-wrap items-center justify-between gap-2 bg-cream px-4 py-2 text-sm font-medium text-ruby-deep">
+          <span>Demo de «{site.name}» — así se vería tu web</span>
+          <div className="flex items-center gap-4">
+            <Link href={`/catalogo/${categorySlug(site.category)}`} className="inline-flex items-center gap-1 underline">
+              <ArrowLeft size={14} /> Volver al catálogo
+            </Link>
+            <a href={site.demoUrl} target="_blank" rel="noopener" className="underline">Abrir a pantalla completa</a>
+            <DemoActions site={site} />
+          </div>
+        </div>
+        <iframe src={site.demoUrl} title={`Web de ${site.name}`} className="w-full flex-1 border-0" />
+      </main>
+    );
+  }
+
   return (
     <main>
       <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-4 py-2 text-sm font-medium text-ruby-deep">
