@@ -25,17 +25,16 @@ interface Shot {
   ry: number;
   rz: number;
   z: number;
-  row: 0 | 1;
 }
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=75`;
 
 // Orden de lectura: arriba-izq, arriba-der, abajo-izq, abajo-der. Cascada: la pizza va delante para que se vea completa.
 const SHOTS: Shot[] = [
-  { id: "asian", title: "Asian Fusion", variant: "dark", imgs: [u("photo-1553621042-f6e147245754")], cx: 29, cy: 25, w: 55, rx: 8, ry: 10, rz: -18, z: 2, row: 0 },
-  { id: "dessert", title: "Artisan Desserts", variant: "dark", imgs: [u("photo-1606313564200-e75d5e30476c")], cx: 75, cy: 34, w: 47, rx: 6, ry: -12, rz: 11, z: 1, row: 0 },
-  { id: "pizza", title: "Pizzería Napoletana", variant: "dark", imgs: ["/images/pizza.jpg"], cx: 27, cy: 63, w: 54, rx: 6, ry: 8, rz: -14, z: 4, row: 1 },
-  { id: "brunch", title: "Cafe brunch", variant: "dark", imgs: [u("photo-1495474472287-4d71bcdd2085")], cx: 62, cy: 75, w: 54, rx: 6, ry: -6, rz: -12, z: 3, row: 1 },
+  { id: "asian", title: "Asian Fusion", variant: "dark", imgs: [u("photo-1553621042-f6e147245754")], cx: 29, cy: 25, w: 55, rx: 8, ry: 10, rz: -18, z: 2 },
+  { id: "dessert", title: "Artisan Desserts", variant: "dark", imgs: [u("photo-1606313564200-e75d5e30476c")], cx: 75, cy: 34, w: 47, rx: 6, ry: -12, rz: 11, z: 1 },
+  { id: "pizza", title: "Pizzería Napoletana", variant: "dark", imgs: ["/images/pizza.jpg"], cx: 27, cy: 63, w: 54, rx: 6, ry: 8, rz: -14, z: 4 },
+  { id: "brunch", title: "Cafe brunch", variant: "dark", imgs: [u("photo-1495474472287-4d71bcdd2085")], cx: 62, cy: 75, w: 54, rx: 6, ry: -6, rz: -12, z: 3 },
 ];
 
 const ASPECT = 0.625; // alto / ancho de cada portada
@@ -82,7 +81,7 @@ function Screen({ s }: { s: Shot }) {
   );
 }
 
-export default function ScreenCollage({ activeRow }: { activeRow: 0 | 1 }) {
+export default function ScreenCollage() {
   const [hover, setHover] = useState<string | null>(null);
 
   return (
@@ -122,9 +121,7 @@ export default function ScreenCollage({ activeRow }: { activeRow: 0 | 1 }) {
                 filter: isHover ? "brightness(1.06)" : dimmed ? "brightness(0.92)" : "none",
                 boxShadow: isHover
                   ? "0 40px 80px -12px rgba(0,0,0,.9), 0 0 70px 8px rgba(190,25,55,.4)"
-                  : s.row === activeRow
-                    ? "0 30px 70px -14px rgba(0,0,0,.85), 0 0 50px 4px rgba(190,25,55,.3)"
-                    : "0 30px 70px -14px rgba(0,0,0,.85), 0 0 30px 0 rgba(190,25,55,.15)",
+                  : "0 30px 70px -14px rgba(0,0,0,.85), 0 0 40px 2px rgba(190,25,55,.25)",
               }}
             >
               <Screen s={s} />

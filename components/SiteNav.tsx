@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Barra superior: identidad CUVÉE a la izquierda; "Cómo funciona" y "Contacto" a la derecha. */
 export default function SiteNav() {
   return (
-    <nav className="relative z-30 flex items-center justify-between px-6 pt-7 md:px-14">
+    <nav className="relative z-30 flex items-center justify-between px-6 pt-6 md:px-14">
       <Link href="/" className="font-serif text-2xl tracking-[0.12em] text-ruby" aria-label="CUVÉE, inicio">
         CUVÉE
       </Link>
