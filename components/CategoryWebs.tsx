@@ -19,6 +19,9 @@ export default function CategoryWebs({ category }: { category: Category }) {
     return subscribeSales(load);
   }, []);
 
+  // Categoría sin páginas todavía: no se muestra nada (ni títulos, ni recuadros, ni avisos)
+  if (!SITES.some((s) => s.category === category)) return null;
+
   return (
     <>
       <SiteGrid category={category} sites={SITES.filter((s) => s.category === category && !sold.includes(s.slug))} onChoose={setSelected} />
