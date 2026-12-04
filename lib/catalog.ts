@@ -26,6 +26,8 @@ export interface Site {
   includes: string[];
   price: number;
   tagline: string;
+  /** Web completa e independiente (HTML/CSS/JS en /public). Si existe, la demo la muestra en vivo. */
+  demoUrl?: string;
 }
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
@@ -34,6 +36,7 @@ const NO_BOOKING = ["Menú digital", "Mapa", "Contacto"];
 
 export const SITES: Site[] = [
   // ── Italiano ──
+  { slug: "cuvee", name: "CUVÉE", category: "Italiano", image: "/images/demos/cuvee-italiano.jpg", includes: ALL, price: 520, tagline: "Pizzería nocturna: masa lenta, fuego vivo y carta interactiva.", demoUrl: "/demos/italiano/cuvee/index.html" },
   { slug: "forno-rosso", name: "Forno Rosso", category: "Italiano", image: "/images/pizza.jpg", includes: ALL, price: 490, tagline: "Pizza al horno de leña, tradición napolitana." },
   { slug: "trattoria-luna", name: "Trattoria Luna", category: "Italiano", image: u("photo-1621996346565-e3dbc646d9a9"), includes: ALL, price: 450, tagline: "Pasta fresca con alma italiana." },
   { slug: "nonna-rosa", name: "Nonna Rosa", category: "Italiano", image: u("photo-1473093295043-cdd812d0e601"), includes: NO_BOOKING, price: 380, tagline: "Recetas de familia, mesa larga." },
