@@ -8,7 +8,7 @@ export default function Seal() {
     <div
       aria-label="Live. Instalación inmediata, web lista para usar"
       role="img"
-      className="pointer-events-none h-28 w-28 shrink-0 -rotate-12 md:h-32 md:w-32"
+      className="pointer-events-none seal-size shrink-0 -rotate-12"
     >
       <svg viewBox="0 0 200 200" className="h-full w-full">
         <defs>

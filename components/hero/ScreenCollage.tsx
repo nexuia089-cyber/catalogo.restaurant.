@@ -89,7 +89,7 @@ export default function ScreenCollage({ activeRow }: { activeRow: 0 | 1 }) {
     <div
       role="img"
       aria-label="Cuatro ejemplos de webs de restaurantes: Asian Fusion, Artisan Desserts, Pizzería Napoletana y Cafe brunch"
-      className="relative mx-auto aspect-[850/780] w-full max-w-[620px]"
+      className="collage-size relative mx-auto aspect-[850/780]"
       style={{ perspective: "1600px", containerType: "inline-size" }}
     >
       {SHOTS.map((s, i) => {

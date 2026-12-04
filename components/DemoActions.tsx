@@ -38,7 +38,7 @@ export default function DemoActions({ site }: { site: Site }) {
             addSale({ slug: site.slug, restaurant, phone });
             setOpen(false);
             setToast(`¡Reserva confirmada! "${site.name}" ahora es exclusiva de ${restaurant}.`);
-            setTimeout(() => router.push("/#catalogo"), 1600);
+            setTimeout(() => router.push("/catalogo"), 1600);
           }}
         />
       )}

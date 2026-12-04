@@ -18,7 +18,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
       <div className="sticky top-0 z-10 flex items-center justify-between bg-cream px-4 py-2 text-sm font-medium text-ruby-deep">
         <span>Demo de «{site.name}» — así se vería tu web</span>
         <div className="flex items-center gap-4">
-          <Link href="/#catalogo" className="inline-flex items-center gap-1 underline">
+          <Link href="/catalogo" className="inline-flex items-center gap-1 underline">
             <ArrowLeft size={14} /> Volver al catálogo
           </Link>
           <DemoActions site={site} />
