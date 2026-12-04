@@ -3,6 +3,7 @@
 @theme {
   --color-ink: #050304;
   --color-ruby: #b3203a;       /* rubí oscuro: texto, bordes, cursor */
+  --color-ruby-bright: #e8405f; /* rubí claro para el sello: más contraste sobre negro */
   --color-ruby-deep: #6e0f22;  /* rubí profundo: texto sobre crema */
   --color-cream: #f1e9da;      /* crema / hueso */
   --font-serif: "Didot", "Bodoni MT", "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -12,12 +13,12 @@
 html { scroll-behavior: smooth; }
 
 /* Tamaños del hero ligados a la altura de la ventana para que en escritorio todo quepa en 100dvh. */
-.collage-size { width: min(100%, 620px); }
+.collage-size { width: min(100%, 700px); }
 .seal-size { width: 7rem; height: 7rem; }
 @media (min-width: 1024px) {
   /* alto disponible ≈ 100dvh − nav − sello − márgenes (≈ 15rem) */
-  .collage-size { width: min(100%, 620px, calc((100dvh - 15rem) * 1.09)); }
-  .seal-size { width: clamp(4.5rem, 15dvh, 8rem); height: clamp(4.5rem, 15dvh, 8rem); }
+  .collage-size { width: min(100%, 700px, calc((100dvh - 15rem) * 1.09)); }
+  .seal-size { width: clamp(5rem, 16dvh, 9rem); height: clamp(5rem, 16dvh, 9rem); }
 }
 body { background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans); }
 
