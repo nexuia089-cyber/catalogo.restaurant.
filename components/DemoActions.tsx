@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
-import type { Site } from "@/lib/catalog";
+import { categorySlug, type Site } from "@/lib/catalog";
 import { addSale, readSales, subscribeSales } from "@/lib/sales";
 import ChooseModal from "./ChooseModal";
 import Toast from "./Toast";
@@ -38,7 +38,7 @@ export default function DemoActions({ site }: { site: Site }) {
             addSale({ slug: site.slug, restaurant, phone });
             setOpen(false);
             setToast(`¡Reserva confirmada! "${site.name}" ahora es exclusiva de ${restaurant}.`);
-            setTimeout(() => router.push("/catalogo"), 1600);
+            setTimeout(() => router.push(`/catalogo/${categorySlug(site.category)}`), 1600);
           }}
         />
       )}

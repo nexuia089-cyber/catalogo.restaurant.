@@ -8,8 +8,8 @@ export default function SiteNav() {
         CUVÉE
       </Link>
       <div className="flex items-center gap-5 text-sm text-ruby md:gap-9">
-        <Link href="/catalogo#como-funciona" className="transition hover:text-cream">Cómo funciona</Link>
-        <Link href="/catalogo#contacto" className="rounded-full border border-ruby px-5 py-2 transition hover:bg-ruby hover:text-cream">Contacto</Link>
+        <Link href="/como-funciona" className="transition hover:text-cream">Cómo funciona</Link>
+        <Link href="/contacto" className="rounded-full border border-ruby px-5 py-2 transition hover:bg-ruby hover:text-cream">Contacto</Link>
       </div>
     </nav>
   );

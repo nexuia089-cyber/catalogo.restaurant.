@@ -1,63 +1,47 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CATEGORIES, SITES, type Site } from "@/lib/catalog";
-import { addSale, readSales, subscribeSales } from "@/lib/sales";
 import CategoryCarousel from "./CategoryCarousel";
-import ChooseModal from "./ChooseModal";
-import SiteGrid from "./SiteGrid";
-import Toast from "./Toast";
+import RestoreButton from "./RestoreButton";
+
+const KEY = "carousel-index";
 
 /**
- * Catálogo: un carrusel infinito con las 5 categorías y, debajo, las webs de la categoría central.
- * Las webs vendidas (localStorage) desaparecen en vivo.
+ * Vista del catálogo: una sola pantalla fija (sin scroll).
+ * Encabezado centrado + carrusel infinito de categorías + botón discreto de restaurar (demo).
  */
 export default function Catalog() {
   const [active, setActive] = useState(0);
-  const [sold, setSold] = useState<string[]>([]);
-  const [selected, setSelected] = useState<Site | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
 
+  // Recuerda la categoría centrada al volver desde una categoría o una demo
   useEffect(() => {
-    const load = () => setSold(readSales().map((s) => s.slug));
-    load();
-    return subscribeSales(load);
+    const saved = Number(sessionStorage.getItem(KEY));
+    if (Number.isFinite(saved)) setActive(saved);
   }, []);
-
-  const n = CATEGORIES.length;
-  const category = CATEGORIES[((active % n) + n) % n];
+  const change = (i: number) => {
+    setActive(i);
+    sessionStorage.setItem(KEY, String(i));
+  };
 
   return (
-    <section id="catalogo" className="scroll-mt-8 bg-ink py-24">
-      <div className="mb-14 px-6 text-center">
-        <h2 className="font-serif text-4xl text-cream md:text-5xl">Catálogo exclusivo</h2>
-        <p className="mx-auto mt-3 max-w-xl text-stone-400">
-          Desliza para elegir categoría. Cada diseño se vende una sola vez: cuando lo eliges, desaparece para siempre.
+    <section className="flex min-h-0 flex-1 flex-col">
+      <div className="px-6 pt-[clamp(0.5rem,3dvh,2.5rem)] text-center">
+        <h1 className="font-serif text-4xl text-cream md:text-5xl">Catálogo exclusivo</h1>
+        <p className="mx-auto mt-3 max-w-xl text-balance text-stone-400">
+          Elige una categoría para descubrir nuestras propuestas y definir el estilo de tu restaurante.
         </p>
       </div>
 
-      <CategoryCarousel active={active} onChange={setActive} />
-
-      <div className="mt-16">
-        <SiteGrid
-          category={category}
-          sites={SITES.filter((s) => s.category === category && !sold.includes(s.slug))}
-          onChoose={setSelected}
-        />
+      {/* El carrusel ocupa el espacio restante y queda centrado en él */}
+      <div className="flex min-h-0 flex-1 items-center">
+        <div className="w-full">
+          <CategoryCarousel active={active} onChange={change} />
+        </div>
       </div>
 
-      {selected && (
-        <ChooseModal
-          site={selected}
-          onClose={() => setSelected(null)}
-          onConfirm={({ restaurant, phone }) => {
-            addSale({ slug: selected.slug, restaurant, phone });
-            setToast(`¡Reserva confirmada! "${selected.name}" ahora es exclusiva de ${restaurant}.`);
-            setSelected(null);
-          }}
-        />
-      )}
-      {toast && <Toast message={toast} onClose={() => setToast(null)} />}
+      <div className="pb-3 text-center">
+        <RestoreButton />
+      </div>
     </section>
   );
 }

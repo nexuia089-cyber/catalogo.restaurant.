@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { CATEGORIES, CATEGORY_COVERS, type Category } from "@/lib/catalog";
+import { CATEGORIES, CATEGORY_COVERS, categorySlug, type Category } from "@/lib/catalog";
 
 /**
  * Posición de cada tarjeta según su distancia `d` al centro.
@@ -65,7 +66,7 @@ export default function CategoryCarousel({ active, onChange }: Props) {
   useEffect(() => { prevOffsets.current = offsets; });
 
   return (
-    <div className="[--cw:clamp(150px,20vw,280px)]">
+    <div className="[--cw:clamp(150px,min(20vw,calc((100dvh-15rem)/1.95)),280px)]">
       <div
         role="group"
         aria-roledescription="carrusel"
@@ -122,9 +123,9 @@ export default function CategoryCarousel({ active, onChange }: Props) {
               aria-hidden={!p.visible}
             >
               {isCenter ? (
-                // La central baja suavemente a las webs de esa categoría
-                <a
-                  href="#webs-categoria"
+                // La central abre las webs de esa categoría
+                <Link
+                  href={`/catalogo/${categorySlug(category)}`}
                   data-cursor
                   aria-label={`Ver las webs de ${category}`}
                   draggable={false}
@@ -132,7 +133,7 @@ export default function CategoryCarousel({ active, onChange }: Props) {
                   className="block h-full w-full"
                 >
                   {face}
-                </a>
+                </Link>
               ) : (
                 <button
                   type="button"

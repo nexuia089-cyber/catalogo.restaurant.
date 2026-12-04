@@ -3,6 +3,12 @@
 export const CATEGORIES = ["Italiano", "Asiático", "Postres", "Café & Brunch", "Autor & Grill"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Slug de URL de una categoría: "Café & Brunch" → "cafe-brunch". */
+export const categorySlug = (c: Category) =>
+  c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export const getCategory = (slug: string) => CATEGORIES.find((c) => categorySlug(c) === slug);
+
 /** Imagen de portada de cada categoría (la que ve el carrusel principal). */
 export const CATEGORY_COVERS: Record<Category, string> = {
   Italiano: "/images/pizza.jpg",
