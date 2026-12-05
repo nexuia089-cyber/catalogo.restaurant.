@@ -69,7 +69,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;font-variation
 .slide{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.4s var(--ease-io)}
 .slide.on{clip-path:inset(0 0 0 0);z-index:2}
 .slide.prev{clip-path:inset(0 0 0 0);z-index:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 7.5s linear}
+.slide img{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.06);transform:scale(1.18);transition:transform 7.5s linear}
 .slide.on img{transform:scale(1.02)}
 .hero::after{content:"";position:absolute;inset:0;z-index:3;background:
   radial-gradient(120% 90% at 15% 85%,rgba(42,8,16,.92) 0%,rgba(42,8,16,.55) 45%,rgba(42,8,16,.1) 75%),
@@ -156,12 +156,14 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;font-variation
 .cats{position:relative;margin-top:clamp(40px,6vw,70px)}
 .cat-view{overflow:hidden;padding:26px 0}
 .cat-track{display:flex;gap:clamp(14px,2vw,26px);transition:transform .9s var(--ease);will-change:transform}
-.cat{flex:0 0 clamp(250px,30vw,420px);height:clamp(230px,24vw,320px);border-radius:26px;position:relative;overflow:hidden;text-align:left;color:var(--crema);outline:3px solid transparent;outline-offset:0;transform:scale(.9);opacity:.55;transition:transform .9s var(--ease),opacity .6s,outline-color .5s,box-shadow .6s}
+.cat{flex:0 0 clamp(250px,30vw,420px);height:clamp(230px,24vw,320px);border-radius:26px;position:relative;overflow:hidden;text-align:left;color:var(--crema);transform:scale(.9);opacity:.55;transition:transform .9s var(--ease),opacity .6s,outline-color .5s,box-shadow .6s}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,6,12,.05) 30%,rgba(30,6,12,.82))}
 .cat:hover img{transform:scale(1.07)}
 .cat h3{position:absolute;z-index:2;left:24px;right:24px;bottom:20px;font-family:var(--serif);font-weight:420;font-size:clamp(30px,3.1vw,46px);line-height:.95;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 100}
-.cat.on{transform:scale(1);opacity:1;outline:4px solid var(--rosso);outline-offset:-4px;box-shadow:0 30px 70px -25px rgba(0,0,0,.7)}
+.cat::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;border:4px solid transparent;transition:border-color .5s;pointer-events:none}
+.cat.on{transform:scale(1);opacity:1;box-shadow:0 30px 70px -25px rgba(0,0,0,.7)}
+.cat.on::before{border-color:var(--rosso)}
 .cat-arrows{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .ca{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(244,231,197,.35);color:var(--burro);display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,transform .3s var(--ease)}
 .ca:hover{background:var(--burro);color:var(--vino)}
@@ -779,31 +781,47 @@ const half = words.map(w => `<span>${w}</span><span class="dot">✦</span>`).joi
 $("#marq").innerHTML = half + half;
 
 /* ---------- MENÚ: carrusel de categorías ---------- */
-const track = $("#catTrack");
-CATS.forEach((c, k) => {
-  const b = document.createElement("button"); b.className = "cat ph"; b.type = "button"; b.setAttribute("role", "tab");
+const track = $("#catTrack"), NC = CATS.length;
+// tres copias para un carrusel infinito: la tarjeta activa siempre queda centrada
+for (let r = 0; r < 3; r++) CATS.forEach((c, k) => {
+  const b = document.createElement("button"); b.className = "cat ph"; b.type = "button";
+  if (r === 1) b.setAttribute("role", "tab"); else { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
   b.appendChild(img(c.id, 900, ""));
   b.insertAdjacentHTML("beforeend", `<h3>${c.name}</h3>`);
-  b.onclick = () => setCat(k); track.appendChild(b);
+  const p = r * NC + k; b.onclick = () => moveTo(p); track.appendChild(b);
 });
-let catIdx = 0;
-function centerTrack() {
-  const cards = $$(".cat", track), view = $(".cat-view"), c = cards[catIdx];
+let catIdx = 0, pos = NC;
+function centerTrack(anim = true) {
+  const cards = $$(".cat", track), view = $(".cat-view"), c = cards[pos];
   const x = c.offsetLeft + c.offsetWidth / 2 - view.clientWidth / 2;
+  if (!anim) track.style.transition = "none";
   track.style.transform = `translateX(${-x}px)`;
+  if (!anim) { void track.offsetWidth; track.style.transition = ""; }
 }
-function setCat(k, first) {
-  catIdx = (k + CATS.length) % CATS.length;
-  $$(".cat", track).forEach((c, i) => { c.classList.toggle("on", i === catIdx); c.setAttribute("aria-selected", i === catIdx); });
-  centerTrack(); renderDishes(first);
+function mark() { $$(".cat", track).forEach((c, i) => { const on = i === pos; c.classList.toggle("on", on); if (i >= NC && i < 2 * NC) c.setAttribute("aria-selected", i % NC === catIdx); }); }
+function moveTo(p, first) {
+  const delta = p - pos;
+  if (!first && (pos < NC || pos >= 2 * NC)) { pos = NC + catIdx; mark(); centerTrack(false); }
+  p = first ? p : pos + delta;
+  pos = p; catIdx = ((p % NC) + NC) % NC;
+  mark(); centerTrack(!first); renderDishes(first);
 }
-$("#catPrev").onclick = () => setCat(catIdx - 1);
-$("#catNext").onclick = () => setCat(catIdx + 1);
-addEventListener("resize", centerTrack);
+track.addEventListener("transitionend", e => {
+  if (e.target !== track) return;
+  if (pos < NC || pos >= 2 * NC) {   // vuelve en silencio a la copia central
+    pos = NC + catIdx; const cards = $$(".cat", track);
+    cards.forEach(c => c.style.transition = "none"); mark(); centerTrack(false);
+    void track.offsetWidth; cards.forEach(c => c.style.transition = "");
+  }
+});
+const setCat = (k, first) => moveTo(first ? NC + k : pos + (k - catIdx), first);
+$("#catPrev").onclick = () => moveTo(pos - 1);
+$("#catNext").onclick = () => moveTo(pos + 1);
+addEventListener("resize", () => centerTrack(false));
 // gesto de deslizar en móvil
 let tx0 = null;
 track.addEventListener("touchstart", e => tx0 = e.touches[0].clientX, { passive: true });
-track.addEventListener("touchend", e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 40) setCat(catIdx + (dx < 0 ? 1 : -1)); tx0 = null; });
+track.addEventListener("touchend", e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 40) moveTo(pos + (dx < 0 ? 1 : -1)); tx0 = null; });
 
 const grid = $("#dishes"), intro = $("#catIntro");
 let renderTok = 0;
