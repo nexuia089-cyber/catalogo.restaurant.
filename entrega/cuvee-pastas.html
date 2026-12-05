@@ -370,7 +370,9 @@ footer{background:var(--vino);color:var(--burro);padding:clamp(50px,8vw,90px) va
   .stamp{width:96px;height:96px}
   .card .facts{grid-template-columns:repeat(3,1fr)}
   .card .fact b{font-size:18px}
-  .hero-ctas .btn{flex:1;justify-content:center}
+  .hero-ctas .btn{flex:1;justify-content:center;padding-inline:16px}
+  .scrollcue{display:none}
+  .kicker{font-size:11px;letter-spacing:.18em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -398,7 +400,7 @@ footer{background:var(--vino);color:var(--burro);padding:clamp(50px,8vw,90px) va
   <div class="slides" id="slides"></div>
   <div class="hero-in">
     <div>
-      <span class="kicker"><span data-brand="name">CUVÉE</span>&nbsp;· pasta fresca hecha a mano</span>
+      <span class="kicker"><span><span data-brand="name">CUVÉE</span> · pasta fresca hecha a mano</span></span>
       <h1><span class="ln"><span>Amasada</span></span><span class="ln"><span>esta <em>mañana,</em></span></span><span class="ln"><span>servida hoy.</span></span></h1>
       <p class="lead">Harina de grano antiguo, yemas de corral y manos que estiran cada lámina sobre madera. Una carta corta de pastas frescas que cambia con la temporada.</p>
       <div class="hero-ctas">
@@ -755,7 +757,7 @@ $$("#navlist a").forEach(a => a.addEventListener("click", () => nav.classList.re
 const slides = $("#slides"), pick = $("#dishpick");
 HERO.forEach((h, k) => {
   const s = document.createElement("div"); s.className = "slide ph";
-  s.appendChild(img(h.id, 2000, h.n)); if (k > 0) s.querySelector("img").loading = "lazy"; slides.appendChild(s);
+  s.appendChild(img(h.id, innerWidth < 700 ? 1100 : 2000, h.n)); slides.appendChild(s);
   const b = document.createElement("button"); b.className = "dp"; b.type = "button";
   const th = document.createElement("span"); th.className = "th ph"; th.appendChild(img(h.id, 160, ""));
   b.append(th); b.insertAdjacentHTML("beforeend", `<span><b>${h.n}</b><small>${h.s}</small></span><span class="bar"><i></i></span>`);
