@@ -857,7 +857,7 @@ const sheet = $("#sheet");
 let lastFocus = null;
 function openSheet(d) {
   lastFocus = document.activeElement;
-  const sImg = $("#sImg"); sImg.classList.remove("err"); sImg.onerror = () => sImg.classList.add("err"); sImg.src = U(d.id, 1200); sImg.alt = d.n;
+  const sImg = $("#sImg"); sImg.removeAttribute("src"); sImg.classList.remove("err"); sImg.onerror = () => sImg.classList.add("err"); sImg.src = U(d.id, 1200); sImg.alt = d.n;
   $("#sCat").textContent = CATS.find(c => c.key === d.c).name;
   $("#sTitle").textContent = d.n; $("#sIt").textContent = d.it; $("#sDesc").textContent = d.d;
   $("#sFacts").innerHTML = `<div class="fact"><b>${d.t}</b><span>Formato</span></div><div class="fact"><b>${d.m}</b><span>Elaboración</span></div><div class="fact"><b>${d.k}</b><span>Nota</span></div>`;
@@ -948,11 +948,12 @@ function selectDate(d) {
   sl.forEach(([a, b]) => {
     for (let m = toMin(a); m <= toMin(b) - 90; m += 30) {
       const t = document.createElement("button"); t.type = "button"; t.className = "time"; t.textContent = fmt(m);
-      t.disabled = isToday && m < nowM + 60;
+      if (isToday && m < nowM + 60) continue;   // solo horas aún disponibles
       t.onclick = () => { state.time = fmt(m); $$(".time", timesEl).forEach(x => x.classList.toggle("on", x === t)); updSum(); };
       timesEl.appendChild(t);
     }
   });
+  if (!timesEl.children.length) timesEl.innerHTML = `<span style="color:var(--ink-2)">Hoy ya no quedan mesas. Prueba otro día.</span>`;
   updSum();
 }
 function updSum() {
@@ -998,7 +999,12 @@ const hoursEl = $("#hours"), td = new Date().getDay();
   const check = (day, mm) => (BRAND.hours[day] || []).some(([a, b]) => mm >= toMin(a) && mm < toMin(b));
   const open = check(n.getDay(), m) || check((n.getDay() + 6) % 7, m + 1440);
   const el = $("#now"); el.classList.toggle("closed", !open);
-  $("span", el).textContent = open ? "Abierto ahora · la masa está fresca" : "Ahora cerrado · reserva para el próximo servicio";
+  let next = "";
+  if (!open) for (let k = 0; k < 8 && !next; k++) {
+    const day = (n.getDay() + k) % 7;
+    for (const [a] of (BRAND.hours[day] || [])) if (k > 0 || toMin(a) > m) { next = (k === 0 ? "hoy" : k === 1 ? "mañana" : DAYS_L[day].toLowerCase()) + " a las " + a; break; }
+  }
+  $("span", el).textContent = open ? "Abierto ahora · la masa está fresca" : `Ahora cerrado · abrimos ${next}`;
 })();
 const ph = $("#cPhone"); ph.href = "tel:" + BRAND.phone.replace(/\s/g, ""); $("b", ph).textContent = BRAND.phone;
 const ml = $("#cMail"); ml.href = "mailto:" + BRAND.email; $("b", ml).textContent = BRAND.email;
