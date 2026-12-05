@@ -274,7 +274,7 @@ form.book{background:var(--crema);color:var(--ink);border-radius:30px;padding:cl
 .time.on{background:var(--tuorlo);border-color:var(--tuorlo);color:var(--vino)}
 .time:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .two{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end}
-.stepper{display:flex;align-items:center;gap:6px;background:var(--burro);border-radius:99px;padding:5px}
+.stepper{display:inline-flex;align-items:center;gap:6px;background:var(--burro);border-radius:99px;padding:5px}
 .stepper button{width:40px;height:40px;border-radius:50%;background:var(--crema);font-size:20px;font-weight:600;color:var(--vino);transition:transform .25s var(--ease),background .3s}
 .stepper button:hover{background:#fff}
 .stepper button:active{transform:scale(.88)}
@@ -309,6 +309,8 @@ form.book{background:var(--crema);color:var(--ink);border-radius:30px;padding:cl
 .hours li span:last-child{font-variant-numeric:tabular-nums;text-align:right;color:rgba(244,231,197,.85)}
 .hours li.today{color:var(--tuorlo);padding-left:12px;border-left:3px solid var(--tuorlo)}
 .hours li.today span:last-child{color:var(--tuorlo)}
+.hours li i{font-style:normal;white-space:nowrap}
+.hours li .sep{font-weight:400;opacity:.5;padding:0 4px}
 .hours li.off span:last-child{font-family:var(--serif);font-style:italic}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
 .ci{border-radius:22px;background:var(--burro);padding:22px;transition:transform .45s var(--ease),background .3s,box-shadow .45s;display:block}
@@ -362,7 +364,12 @@ footer{background:var(--vino);color:var(--burro);padding:clamp(50px,8vw,90px) va
   .dishes{grid-template-columns:1fr}
   .cat{flex-basis:74vw;height:250px}
   .cat h3{font-size:36px}
-  .days{grid-template-columns:repeat(7,minmax(40px,1fr));overflow-x:auto}
+  .days{gap:4px}
+  .day{border-radius:11px;padding:8px 0 7px}
+  .day small{font-size:9.5px;letter-spacing:.02em}
+  .day b{font-size:18px}
+  .hours li i{display:block}
+  .hours li .sep{display:none}
   .two{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .ci.wide{grid-template-columns:1fr}
@@ -993,7 +1000,7 @@ const hoursEl = $("#hours"), td = new Date().getDay();
 [1, 2, 3, 4, 5, 6, 0].forEach(i => {
   const sl = BRAND.hours[i];
   const li = document.createElement("li"); if (i === td) li.className = "today"; if (!sl) li.classList.add("off");
-  li.innerHTML = `<span>${DAYS_L[i]}${i === td ? " · hoy" : ""}</span><span>${sl ? sl.map(([a, b]) => `${a} – ${b}`).join("&nbsp;&nbsp;·&nbsp;&nbsp;") : "Descanso"}</span>`;
+  li.innerHTML = `<span>${DAYS_L[i]}${i === td ? " · hoy" : ""}</span><span>${sl ? sl.map(([a, b]) => `<i>${a} – ${b}</i>`).join('<b class="sep"> · </b>') : "Descanso"}</span>`;
   hoursEl.appendChild(li);
 });
 (function status() {
