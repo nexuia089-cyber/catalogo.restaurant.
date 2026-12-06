@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es" style="background:#050304">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUVÉE · Categoría</title>
+<meta name="theme-color" content="#050304">
+<style>
+/* =====================================================================
+   CUVÉE · Vista interna de categoría (archivo único, parametrizado)
+   Va en la carpeta raíz, junto a cuvee-principal.html.
+   Se abre como:  categoria.html#italiano  ·  #asiatico  ·  #postres  ·  #cafe  ·  #brasas
+   (también vale categoria.html?c=italiano)
+   Miniaturas: cada tarjeta carga la propia plantilla (campo file) en un iframe
+   de 1440×900 escalado a la tarjeta. Los iframes son visibles desde el primer instante; detrás, #12100E con pulso/shimmer hasta que la plantilla pinta.
+   ===================================================================== */
+:root{
+  --ink:#050304;
+  --panel:#0f0a0b;
+  --ruby:#b3203a;
+  --ruby-bright:#e8405f;
+  --ruby-deep:#6e0f22;
+  --cream:#f1e9da;
+  --muted:#a89f92;
+  --serif:"Didot","Bodoni MT","Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--ruby-bright);outline-offset:3px;border-radius:10px}
+
+/* ---------- Barra superior con breadcrumb ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:22px clamp(16px,4vw,56px);
+  background:rgba(5,3,4,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(241,233,218,.07)}
+.crumb{display:flex;align-items:baseline;gap:14px;font:400 clamp(22px,2.6vw,30px)/1 var(--serif);white-space:nowrap}
+.crumb a{color:var(--ruby);letter-spacing:.12em;transition:color .2s}
+.crumb a:hover{color:var(--ruby-bright)}
+.crumb .sep{color:rgba(241,233,218,.35)}
+.crumb h1{font:inherit;color:var(--cream);overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Cuadrícula de 2 columnas ---------- */
+.grid{max-width:1440px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,4vw,56px) 96px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(20px,2.6vw,40px)}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.card{display:block;outline:none}
+.frame{position:relative;padding:clamp(14px,3.4%,44px);border-radius:clamp(18px,2.4vw,34px);background:var(--panel);
+  border:1px solid transparent;transition:border-color .3s}
+.card:hover .frame,.card:focus-visible .frame{border-color:var(--ruby-bright)}
+.screen{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#12100E;container-type:inline-size;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.9);
+  isolation:isolate;clip-path:inset(0 round 10px)}   /* recorta el iframe escalado también en Safari */
+/* Iframe de la plantilla: tamaño base 1440×900, escalado con transform (--s lo calcula el script) */
+.screen iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform:scale(var(--s,.4));transform-origin:0 0;
+  pointer-events:none;background:transparent}
+
+/* ---------- Carga: #12100E con pulso + shimmer sutil detrás del iframe ---------- */
+.screen::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 25%,rgba(241,233,218,.07) 50%,transparent 75%) 0 0/250% 100% no-repeat,
+             radial-gradient(ellipse at 50% 45%,rgba(179,32,58,.10),transparent 65%);
+  animation:shimmer 1.6s ease-in-out infinite,pulse 2.4s ease-in-out infinite;transition:opacity .2s ease}
+@keyframes shimmer{from{background-position:150% 0,0 0}to{background-position:-100% 0,0 0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.screen.is-live::before{animation:none;opacity:0}
+
+/* ---------- Pie de tarjeta: badge + título + descripción ---------- */
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:16px}
+.ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#170d0f;border:1px solid rgba(179,32,58,.38);color:var(--ruby-bright)}
+.ico svg{width:22px;height:22px;display:block}
+.meta h2{font:400 clamp(20px,1.9vw,26px)/1.15 var(--serif);color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta p{margin-top:3px;font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:80px 0}
+.empty a{color:var(--ruby-bright);border-bottom:1px solid}
+
+@media (prefers-reduced-motion:reduce){.screen::before{animation:none}.card .frame{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="crumb" aria-label="Ruta">
+    <a href="cuvee-principal.html#catalogo" aria-label="CUVÉE, volver al catálogo">CUVÉE</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <h1 id="cat-name">Categoría</h1>
+  </nav>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<script>
+/* =====================================================================
+   CATEGORIAS · edita aquí
+   ---------------------------------------------------------------------
+   · file:  página real (ruta relativa desde este archivo).
+   · La miniatura es un iframe con esa misma página (file).
+   · icon:  uno de ICONS (más abajo).
+   ===================================================================== */
+const CATEGORIAS = {
+  italiano: { name: "Italiano", items: [
+    { name: "Cocina italiana", desc: "Pizzería y cocina italiana nocturna con horno de leña.", file: "italiano/cuvee-italiano.html", icon: "flame" },
+    { name: "Pasta fresca", desc: "Tajarin, ravioli y pappardelle amasados a mano cada mañana.", file: "italiano/cuvee-italiano3.html", icon: "fork" },
+    { name: "Pizzería napolitana", desc: "Pizzería de barrio con masa de 48 horas y pedidos a domicilio.", file: "italiano/cuvee-pizzeria.html", icon: "pizza" }
+  ]},
+  asiatico: { name: "Asiático", items: [
+    { name: "Cocina asiática", desc: "Sushi, robata y cocina de autor, con reservas en línea.", file: "asiatico/index.html", icon: "bowl" },
+    { name: "Asiático", desc: "Dim sum, sushi, ramen, woks, cócteles y sake.", file: "asiatico/asiatico.html", icon: "chopsticks" }
+  ]},
+  postres: { name: "Postres", items: [
+    { name: "CUVÉE Fruit", desc: "Helados y postres fríos con fruta de temporada, sin atajos.", file: "postres/cuvee-fruit-postres2.html", icon: "berry" },
+    { name: "Gelateria", desc: "Helado artesanal cada mañana, sorbetes, conos y toppings.", file: "postres/cuvee-heladeria.html", icon: "cone" }
+  ]},
+  cafe: { name: "Café & Brunch", items: [
+    { name: "Café & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", file: "cafe/cuvee-cafe-brunch.html", icon: "cup" },
+    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", file: "cafe/index.html", icon: "croissant" }
+  ]},
+  brasas: { name: "Autor & Grill", items: [
+    { name: "Autor & Grill", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", file: "brasas/cuvee-autor-grill.html", icon: "knife" },
+    { name: "Brasas", desc: "Cortes madurados y cocina de autor al fuego vivo.", file: "brasas/cuvee-brasas-fuego.html", icon: "flame" }
+  ]}
+};
+
+/* Solo para la vista previa publicada: true = no carga los iframes (las plantillas viven en tu carpeta). */
+const PREVIEW = false;
+
+/* Iconos de línea (24×24) */
+const P = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS = {
+  flame: `<svg ${P}><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.6-5.7-3.8-8.9-.3 2.2-1.3 3.4-2.6 4C13 7 11.4 4.3 9 2c.4 3.6-4 6.6-4 11.4C5 19.3 8 22 12 22Z"/><path d="M12 22c-1.7 0-3-1.2-3-3 0-2 1.6-3 2.2-4.6.9 1.2 3.8 2.3 3.8 4.6 0 1.8-1.3 3-3 3Z"/></svg>`,
+  fork: `<svg ${P}><path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.4.9 2.5 2.2 2.5H17"/></svg>`,
+  pizza: `<svg ${P}><path d="M12 21 3.5 5.5C8.5 2.8 15.5 2.8 20.5 5.5L12 21Z"/><path d="M5 8.2c4.4-2 9.6-2 14 0"/><circle cx="10" cy="10.5" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="12" cy="15.5" r="1"/></svg>`,
+  bowl: `<svg ${P}><path d="M3 11h18a9 9 0 0 1-18 0ZM9 20h6"/><path d="m14 7 6-5M11 7l7-6"/></svg>`,
+  chopsticks: `<svg ${P}><path d="M4 21 17 3M8 21 21 6"/><path d="M3 15c3-1 6 0 8 2"/></svg>`,
+  berry: `<svg ${P}><path d="M12 7c4.5 0 7.5 2.6 7.5 6 0 4.2-4 8-7.5 8s-7.5-3.8-7.5-8c0-3.4 3-6 7.5-6Z"/><path d="M12 7c-1-2.2-3-3-5-3 .8 1.6 2.6 3 5 3Zm0 0c1-2.2 3-3 5-3-.8 1.6-2.6 3-5 3Z"/><path d="M9 12h.01M15 12h.01M12 15h.01M10 18h.01M14 18h.01"/></svg>`,
+  cone: `<svg ${P}><path d="M7 11h10l-5 11-5-11Z"/><path d="M6.5 11a5.5 5.5 0 1 1 11 0"/><path d="M9 14.5l4.5 2M10.5 18l2.5 1"/></svg>`,
+  cup: `<svg ${P}><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M8 2.5c-.8 1 .8 2 0 3.2M12 2.5c-.8 1 .8 2 0 3.2"/></svg>`,
+  croissant: `<svg ${P}><path d="M4.5 16.5C3 12 6 6 12 6s9 6 7.5 10.5c-1.6-1-3.4-1.4-5-1.2L12 18l-2.5-2.7c-1.6-.2-3.4.2-5 1.2Z"/><path d="M9.5 15.3 8.5 7.5M14.5 15.3l1-7.8"/></svg>`,
+  knife: `<svg ${P}><path d="M3 21 15.5 8.5"/><path d="M14 10 19.5 4.5c1.5 1.5 1.5 4-.3 5.8L16 13.5"/><path d="M6 15l3 3"/></svg>`
+};
+
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  // Escalado: --s = ancho de la miniatura / 1440
+  // Escala exacta: ancho real del marco / 1440 (900 × escala = alto del marco, ambos son 16:10).
+  const setScale = (sc, w) => sc.style.setProperty("--s", (w || sc.clientWidth) / 1440);
+  const fit = new ResizeObserver(es => es.forEach(e => setScale(e.target, e.contentRect.width)));
+
+  const render = () => {
+    fit.disconnect();
+    const q = new URLSearchParams(location.search).get("c");
+    const key = (location.hash.slice(1) || q || "").toLowerCase();
+    const cat = CATEGORIAS[key] || (!key && CATEGORIAS[Object.keys(CATEGORIAS)[0]]);
+    const grid = $("#grid");
+    if (!cat) {
+      $("#cat-name").textContent = "Categoría";
+      grid.innerHTML = `<p class="empty">Esta categoría no existe. <a href="cuvee-principal.html#catalogo">Volver al catálogo</a></p>`;
+      return;
+    }
+    $("#cat-name").textContent = cat.name;
+    document.title = `CUVÉE · ${cat.name}`;
+    grid.innerHTML = cat.items.map((p, i) => `
+      <a class="card" href="${esc(p.file)}" aria-label="${esc(p.name)}: ${esc(p.desc)}">
+        <div class="frame"><div class="screen">
+          ${PREVIEW ? "" : `<iframe src="${esc(p.file)}"${i < 2 ? ' fetchpriority="high"' : ""} title="" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>`}
+        </div></div>
+        <div class="meta"><span class="ico" aria-hidden="true">${ICONS[p.icon] || ICONS.flame}</span>
+          <div><h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p></div></div>
+      </a>`).join("");
+
+    // Escala ya en el primer render (sin esperar al observer) y luego en cada cambio de tamaño.
+    const screens = [...grid.querySelectorAll(".screen")];
+    screens.forEach(sc => { setScale(sc); fit.observe(sc); });
+
+    // Al cargar cada plantilla se apaga el shimmer que queda detrás (el iframe es visible desde el inicio).
+    screens.forEach(sc => { const f = sc.querySelector("iframe"); if (f) f.addEventListener("load", () => sc.classList.add("is-live"), { once: true }); });
+  };
+  addEventListener("hashchange", render);
+  render();
+}
+</script>
+</body>
+</html>

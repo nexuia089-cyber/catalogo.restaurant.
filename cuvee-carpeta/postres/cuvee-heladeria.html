@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUVÉE Gelateria · Heladería artesanal</title>
+<meta name="description" content="CUVÉE Gelateria: helado artesanal hecho cada mañana. Sabores clásicos, ediciones especiales, sorbetes naturales, conos, vasos y toppings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CUVÉE GELATERIA — identidad propia
+   Paleta "leche helada": crema de leche, tinta medianoche,
+   pistacho, hielo azul y frambuesa como acento.
+   Tipografía: Fraunces (display editorial, suave y "derretida")
+               Manrope (texto)
+   ========================================================= */
+:root{
+  --milk:#F6F1E7;
+  --milk-2:#EDE5D6;
+  --ink:#16203A;
+  --ink-soft:#4A5370;
+  --pista:#A8C686;
+  --pista-deep:#5E7F3E;
+  --ice:#C4DFEE;
+  --berry:#E2507A;
+  --vanilla:#F4DCA6;
+  --flavor:#A8C686;
+  --radius:28px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.65,0,.35,1);
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --text:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+::selection{background:var(--berry);color:#fff}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.serif{font-family:var(--display);font-variation-settings:"SOFT" 100,"WONK" 1}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* imagen con respaldo (nunca rota) */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--flavor,var(--pista)),var(--milk-2))}
+.ph img{width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+.ph img.loading{opacity:0}
+.ph img.failed{display:none}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s,transform .5s var(--ease)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav.scrolled{background:rgba(246,241,231,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(22,32,58,.08)}
+.nav.hide{transform:translateY(-100%)}
+.nav.dark.scrolled{background:rgba(22,32,58,.78);box-shadow:0 1px 0 rgba(246,241,231,.08);color:var(--milk)}
+.nav.dark .brand span{color:var(--pista)}
+.nav.dark ul a::before{background:var(--milk)}
+.nav.dark ul a:hover,.nav.dark ul a.active{color:var(--ink)}
+.brand{display:flex;align-items:baseline;gap:10px;line-height:1}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.7rem;letter-spacing:.06em;font-variation-settings:"SOFT" 0,"WONK" 0}
+.brand span{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.05rem;color:var(--pista-deep)}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav ul a{position:relative;display:inline-flex;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.95rem;overflow:hidden;isolation:isolate;transition:color .35s var(--ease)}
+.nav ul a::before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:translateY(102%);transition:transform .45s var(--ease);z-index:-1}
+.nav ul a:hover,.nav ul a.active{color:var(--milk)}
+.nav ul a:hover::before,.nav ul a.active::before{transform:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:120px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-22vmax;top:-18vmax;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--ice),transparent 62%);opacity:.9;animation:drift 18s var(--ease-soft) infinite alternate}
+.hero::after{content:"";position:absolute;width:50vmax;height:50vmax;left:-18vmax;bottom:-26vmax;border-radius:50%;background:radial-gradient(circle,rgba(168,198,134,.55),transparent 65%);animation:drift 22s var(--ease-soft) infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-4vmax,3vmax) scale(1.08)}}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:350;font-size:clamp(3.2rem,8.4vw,8.6rem);line-height:.9;letter-spacing:-.035em;margin:18px 0 28px;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--berry)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p.lead{max-width:470px;font-size:1.12rem;color:var(--ink-soft);margin:0 0 36px;opacity:0;animation:fade 1s .6s var(--ease) forwards}
+.hero .eyebrow{opacity:0;animation:fade 1s .1s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade 1s .8s var(--ease) forwards}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:.98rem;overflow:hidden;isolation:isolate;transition:transform .4s var(--ease),color .4s}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;transform:scale(0);transition:transform .5s var(--ease);background:var(--berry)}
+.btn:hover::after{transform:scale(1.05)}
+.btn:active{transform:scale(.96)}
+.btn-dark{background:var(--ink);color:var(--milk)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{color:#fff;border-color:var(--berry)}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(5px) rotate(-8deg)}
+
+.hero-art{position:relative;height:min(78vh,700px);min-height:460px}
+.scoop{position:absolute;border-radius:999px 999px 34px 34px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(22,32,58,.35);will-change:transform}
+.scoop .ph{width:100%;height:100%}
+.scoop img{transform:scale(1.15)}
+.scoop.s1{width:56%;height:84%;left:22%;top:6%;z-index:2;clip-path:inset(100% 0 0 0 round 999px 999px 34px 34px);animation:reveal 1.4s .25s var(--ease) forwards}
+.scoop.s2{width:34%;height:44%;left:0;top:44%;z-index:3;border-radius:34px;clip-path:inset(100% 0 0 0 round 34px);animation:reveal 1.3s .55s var(--ease) forwards}
+.scoop.s3{width:32%;height:40%;right:0;top:0;z-index:1;border-radius:999px;clip-path:inset(100% 0 0 0 round 999px);animation:reveal 1.3s .75s var(--ease) forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0 round 999px 999px 34px 34px)}}
+.scoop.s2{animation-name:reveal2}.scoop.s3{animation-name:reveal3}
+@keyframes reveal2{to{clip-path:inset(0 0 0 0 round 34px)}}
+@keyframes reveal3{to{clip-path:inset(0 0 0 0 round 999px)}}
+.scoop.loaded img{animation:settle 2.2s .3s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1.02)}}
+.float{animation:bob 7s ease-in-out infinite}
+.float.d2{animation-duration:8.5s;animation-delay:-2s}
+.float.d3{animation-duration:9.5s;animation-delay:-4s}
+@keyframes bob{50%{translate:0 -14px}}
+.badge{position:absolute;right:6%;bottom:4%;z-index:4;width:138px;height:138px;border-radius:50%;background:var(--ink);color:var(--milk);display:grid;place-items:center;opacity:0;animation:fade 1s 1.2s var(--ease) forwards}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge text{font-family:var(--text);font-weight:700;font-size:10.5px;letter-spacing:3.2px;fill:var(--milk);text-transform:uppercase}
+.badge .core{font-family:var(--display);font-style:italic;font-size:1.9rem;line-height:1;text-align:center}
+.badge .core small{display:block;font-family:var(--text);font-style:normal;font-size:.62rem;letter-spacing:.2em;margin-top:4px;color:var(--pista)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flavor-tag{position:absolute;left:4%;top:12%;z-index:4;background:#fff;border-radius:999px;padding:10px 18px 10px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -12px rgba(22,32,58,.3);font-weight:700;font-size:.88rem;opacity:0;animation:fade 1s 1.4s var(--ease) forwards}
+.flavor-tag i{width:30px;height:30px;border-radius:50%;background:var(--pista);display:block;transition:background .6s}
+.flavor-tag span{display:inline-block;min-width:9ch;transition:opacity .35s,transform .35s var(--ease)}
+.scroll-cue{position:absolute;left:50%;bottom:26px;z-index:3;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.scroll-cue i{width:1.5px;height:44px;background:linear-gradient(var(--ink) 50%,transparent 50%) 0 0/100% 200%;animation:cue 1.8s var(--ease-soft) infinite}
+@keyframes cue{from{background-position:0 100%}to{background-position:0 -100%}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--ink);color:var(--milk);overflow:hidden;padding:22px 0;transform:rotate(-1.4deg);margin:-10px -2vw 0;position:relative;z-index:4}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.6rem,3.4vw,2.6rem);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--pista)}
+.marquee span:nth-child(3n+2)::after{background:var(--berry)}
+.marquee span:nth-child(3n)::after{background:var(--ice)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- MANIFIESTO + GALERÍA EN MOVIMIENTO ---------- */
+.manifest{padding:140px 0 70px}
+.manifest-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:end}
+.manifest h2{font-family:var(--display);font-weight:350;font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.03em;margin:14px 0 0;font-variation-settings:"SOFT" 100,"WONK" 1}
+.manifest h2 em{color:var(--pista-deep)}
+.manifest p{color:var(--ink-soft);font-size:1.08rem;max-width:520px;margin:0 0 26px}
+.stats{display:flex;gap:44px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;font-variation-settings:"SOFT" 100}
+.stat small{font-size:.82rem;color:var(--ink-soft);font-weight:600}
+.strip{padding:30px 0 120px;overflow:hidden}
+.strip-row{display:flex;gap:22px;width:max-content;will-change:transform}
+.strip-row+.strip-row{margin-top:22px}
+.strip .ph{width:clamp(200px,24vw,340px);aspect-ratio:4/5;border-radius:var(--radius);flex:none}
+.strip .ph:nth-child(2n){aspect-ratio:1;border-radius:999px 999px var(--radius) var(--radius)}
+.strip .ph img{transition:transform 1.4s var(--ease)}
+.strip .ph:hover img{transform:scale(1.08)}
+
+/* ---------- MENÚ ---------- */
+.menu{position:relative;padding:130px 0 140px;background:var(--ink);color:var(--milk);border-radius:56px 56px 0 0;transition:background-color 1s var(--ease)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:46px}
+.menu-head h2{font-family:var(--display);font-weight:300;font-size:clamp(3.4rem,10vw,9.6rem);line-height:.85;letter-spacing:-.045em;margin:12px 0 0;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+.menu-head h2 em{color:var(--flavor);transition:color .8s var(--ease)}
+.menu-head p{max-width:380px;color:rgba(246,241,231,.7);margin:0}
+.menu .eyebrow{color:rgba(246,241,231,.6)}
+
+.filters{position:relative;display:flex;gap:4px;padding:6px;background:rgba(246,241,231,.08);border:1px solid rgba(246,241,231,.12);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:56px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{position:relative;z-index:2;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.94rem;white-space:nowrap;color:rgba(246,241,231,.75);transition:color .45s var(--ease)}
+.filters button.on{color:var(--ink)}
+.filters button:not(.on):hover{color:#fff}
+.filters button sup{font-size:.68rem;margin-left:4px;opacity:.6}
+.pill{position:absolute;z-index:1;top:6px;bottom:6px;left:0;border-radius:999px;background:var(--flavor);transition:transform .6s var(--ease),width .6s var(--ease),background .8s var(--ease)}
+
+.spot{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-radius:36px;overflow:hidden;background:rgba(246,241,231,.06);margin-bottom:44px;min-height:420px}
+.spot .ph{min-height:420px}
+.spot .ph img{position:absolute;inset:0;transition:transform 1.6s var(--ease),opacity .6s}
+.spot-txt{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.spot-txt .num{font-family:var(--display);font-style:italic;font-size:1.2rem;color:color-mix(in srgb,var(--flavor) 70%,#fff)}
+.spot-txt h3{font-family:var(--display);font-weight:350;font-size:clamp(2.4rem,4.4vw,4.2rem);line-height:.95;letter-spacing:-.03em;margin:10px 0 18px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.spot-txt p{color:rgba(246,241,231,.72);margin:0;max-width:420px}
+.spot-meta{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(246,241,231,.22);font-size:.8rem;font-weight:600}
+.spot.swap .spot-txt>*{animation:fade .8s var(--ease) both}
+.spot.swap .spot-txt>*:nth-child(2){animation-delay:.08s}
+.spot.swap .ph img{animation:zoomIn 1.4s var(--ease) both}
+@keyframes zoomIn{from{transform:scale(1.18);opacity:0}to{transform:scale(1);opacity:1}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.card{--flavor:var(--pista);position:relative;border-radius:30px;background:rgba(246,241,231,.05);border:1px solid rgba(246,241,231,.08);padding:12px 12px 22px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--ease),background .6s var(--ease),border-color .6s,opacity .5s var(--ease);will-change:transform}
+.card:hover{background:color-mix(in srgb,var(--flavor) 16%,transparent);border-color:color-mix(in srgb,var(--flavor) 55%,transparent)}
+.card .ph{aspect-ratio:1/1.05;border-radius:22px}
+.card .ph img{transform:scale(1.04)}
+.card:hover .ph img{transform:scale(1.13) rotate(-1.5deg)}
+.card .blob{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;left:50%;top:36%;translate:-50% -50%;background:var(--flavor);filter:blur(46px);opacity:0;transition:opacity .6s;z-index:-1;pointer-events:none}
+.card:hover .blob{opacity:.55}
+.card .tag{position:absolute;top:24px;left:24px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(22,32,58,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#fff}
+.card .like{position:absolute;top:22px;right:22px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(246,241,231,.9);display:grid;place-items:center;color:var(--ink);transition:transform .35s var(--ease),background .3s}
+.card .like:hover{transform:scale(1.12)}
+.card .like svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;transition:fill .3s,stroke .3s}
+.card .like.on{background:var(--berry);color:#fff}
+.card .like.on svg{fill:#fff;stroke:#fff;animation:pop .5s var(--ease)}
+@keyframes pop{40%{transform:scale(1.45)}}
+.burst{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;background:var(--berry);animation:burst .7s var(--ease) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.card-body{padding:18px 8px 0;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.card h4{font-family:var(--display);font-weight:400;font-size:1.65rem;line-height:1.02;letter-spacing:-.02em;margin:0 0 6px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.card .notes{font-size:.86rem;color:rgba(246,241,231,.62);margin:0}
+.card .price{font-family:var(--display);font-style:italic;font-size:1.2rem;white-space:nowrap;color:color-mix(in srgb,var(--flavor) 55%,#fff)}
+.swatch{display:flex;gap:6px;margin-top:14px}
+.swatch i{width:14px;height:14px;border-radius:50%;background:var(--flavor);box-shadow:0 0 0 2px rgba(246,241,231,.12)}
+.swatch i:nth-child(2){opacity:.6}.swatch i:nth-child(3){opacity:.3}
+.card.out{opacity:0;transform:translateY(30px) scale(.96)}
+.card.in{animation:cardIn .8s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+.card .more{position:absolute;right:20px;bottom:20px;width:38px;height:38px;border-radius:50%;background:var(--flavor);color:var(--ink);display:grid;place-items:center;font-size:1.3rem;font-weight:700;transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease)}
+.card:hover .more{transform:scale(1) rotate(0)}
+
+.toppings{margin-top:60px;display:none}
+.toppings.show{display:block;animation:fade .8s var(--ease)}
+.toppings h3{font-family:var(--display);font-weight:350;font-size:2.2rem;margin:0 0 20px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.top-list{display:flex;flex-wrap:wrap;gap:12px}
+.top-list button{padding:12px 20px;border-radius:999px;border:1px solid rgba(246,241,231,.22);font-weight:600;font-size:.92rem;transition:background .35s,color .35s,transform .35s var(--ease)}
+.top-list button:hover{transform:translateY(-3px)}
+.top-list button.on{background:var(--vanilla);color:var(--ink);border-color:var(--vanilla)}
+.top-list button span{opacity:.6;margin-left:6px;font-weight:500}
+.mix{margin-top:22px;font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--vanilla);min-height:1.6em}
+
+/* ---------- MODAL SABOR ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;pointer-events:none}
+.sheet .veil{position:absolute;inset:0;background:rgba(22,32,58,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .5s var(--ease)}
+.sheet .box{--flavor:var(--pista);position:relative;width:min(980px,100%);max-height:calc(100svh - 40px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;background:var(--milk);color:var(--ink);border-radius:36px;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.sheet.open{pointer-events:auto}
+.sheet.open .veil{opacity:1}
+.sheet.open .box{opacity:1;transform:none}
+.sheet .ph{min-height:420px;background:var(--flavor)}
+.sheet .ph img{position:absolute;inset:0}
+.sheet.open .ph img{animation:zoomIn 1.2s var(--ease) both}
+.sheet-txt{padding:44px 40px;display:flex;flex-direction:column;gap:18px}
+.sheet-txt h3{font-family:var(--display);font-weight:350;font-size:clamp(2.2rem,4vw,3.4rem);line-height:.95;letter-spacing:-.03em;margin:0;font-variation-settings:"SOFT" 100,"WONK" 1}
+.sheet-txt p{margin:0;color:var(--ink-soft)}
+.sheet-txt .eyebrow{color:var(--pista-deep)}
+.meter{display:grid;gap:10px}
+.meter div{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;font-size:.84rem;font-weight:600}
+.meter span{height:8px;border-radius:9px;background:var(--milk-2);overflow:hidden}
+.meter span i{display:block;height:100%;width:0;border-radius:inherit;background:var(--flavor);transition:width 1.1s .25s var(--ease)}
+.sizes{display:flex;gap:10px;flex-wrap:wrap}
+.sizes div{flex:1;min-width:0;border:1.5px solid var(--milk-2);border-radius:18px;padding:12px 14px}
+.sizes small{display:block;font-size:.74rem;color:var(--ink-soft);font-weight:600}
+.sizes b{font-family:var(--display);font-weight:500;font-size:clamp(1rem,3.6vw,1.25rem);white-space:nowrap}
+.ings{display:flex;flex-wrap:wrap;gap:8px}
+.ings span{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--flavor) 30%,#fff);font-size:.8rem;font-weight:600}
+.close{position:absolute;top:16px;right:16px;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--milk);display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);transition:transform .4s var(--ease)}
+.close:hover{transform:rotate(90deg)}
+
+/* ---------- CONTACTO ---------- */
+.contact{padding:140px 0 60px;position:relative}
+.contact-head h2{font-family:var(--display);font-weight:300;font-size:clamp(3rem,8vw,7.4rem);line-height:.9;letter-spacing:-.04em;margin:12px 0 60px;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+.contact-head h2 em{color:var(--berry)}
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px}
+.hours{background:var(--ink);color:var(--milk);border-radius:36px;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.hours::after{content:"";position:absolute;width:300px;height:300px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(168,198,134,.5),transparent 70%)}
+.status{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(246,241,231,.1);font-weight:700;font-size:.86rem;margin-bottom:26px}
+.status i{width:10px;height:10px;border-radius:50%;background:#7CD992;box-shadow:0 0 0 0 rgba(124,217,146,.7);animation:ping 1.8s infinite}
+.status.closed i{background:var(--berry);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(124,217,146,0)}100%{box-shadow:0 0 0 0 rgba(124,217,146,0)}}
+.hours h3{font-family:var(--display);font-weight:350;font-size:2.4rem;margin:0 0 20px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.hours ul{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.hours li{display:flex;justify-content:space-between;gap:20px;padding:15px 4px;border-bottom:1px solid rgba(246,241,231,.12);font-size:1.02rem;transition:padding .4s var(--ease),background .4s}
+.hours li:hover{padding-inline:12px;background:rgba(246,241,231,.04)}
+.hours li b{font-weight:600}
+.hours li span{font-family:var(--display);font-size:1.15rem;font-variation-settings:"SOFT" 100}
+.hours li.today{color:var(--pista)}
+.hours li.today b::after{content:"hoy";margin-left:10px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--pista);color:var(--ink);vertical-align:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ccard{position:relative;border-radius:28px;padding:24px;background:#fff;border:1px solid rgba(22,32,58,.06);overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),color .5s}
+.ccard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c,var(--pista));clip-path:circle(0 at var(--mx,50%) var(--my,50%));transition:clip-path .7s var(--ease)}
+.ccard:hover{transform:translateY(-6px)}
+.ccard:hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.ccard small{display:block;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:26px}
+.ccard b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.15;word-break:break-word;font-variation-settings:"SOFT" 100}
+.ccard .go{position:absolute;right:20px;top:20px;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.ccard:hover .go{transform:rotate(-45deg)}
+.ccard.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center}
+.ccard.wide .ph{height:130px;border-radius:20px}
+.socials{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.socials a{padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:.86rem;transition:background .35s,color .35s,transform .35s var(--ease)}
+.socials a:hover{background:var(--ink);color:var(--milk);transform:translateY(-3px)}
+
+footer{padding:80px 0 40px;overflow:hidden}
+.mega{font-family:var(--display);font-weight:800;font-size:clamp(5rem,23vw,22rem);line-height:.8;letter-spacing:-.02em;text-align:center;color:var(--ink);margin:0;font-variation-settings:"SOFT" 0,"WONK" 0;background:linear-gradient(180deg,var(--ink) 40%,var(--pista));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;font-size:.86rem;color:var(--ink-soft)}
+
+/* ---------- REVEALS ---------- */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+.mask.vis{clip-path:inset(0)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .hero-grid,.manifest-grid,.contact-grid{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .hero-art{height:520px;min-height:0;margin-top:10px}
+  .spot{grid-template-columns:1fr}
+  .spot .ph{min-height:300px}
+  .sheet .box{grid-template-columns:1fr}
+  .sheet .ph{min-height:300px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .nav .wrap{height:66px}
+  .brand b{font-size:1.4rem}.brand span{display:none}
+  .nav ul a{padding:9px 15px;font-size:.88rem}
+  .hero{padding-bottom:60px}
+  .hero h1{margin:14px 0 20px}
+  .hero p.lead{font-size:1rem;margin-bottom:26px}
+  .cta{gap:10px}
+  .btn{padding:14px 20px;font-size:.92rem}
+  .hero-art{height:400px}
+  .badge{width:108px;height:108px;right:2%}
+  .badge text{font-size:9px;letter-spacing:2.2px}
+  .badge .core{font-size:1.4rem}
+  .flavor-tag{top:4%;left:0}
+  .scroll-cue{display:none}
+  .manifest{padding:100px 0 40px}
+  .menu{padding:90px 0 100px;border-radius:36px 36px 0 0}
+  .filters{margin-bottom:36px}
+  .filters button{padding:11px 18px;font-size:.88rem}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card{padding:8px 8px 16px;border-radius:22px}
+  .card .ph{border-radius:16px}
+  .card h4{font-size:1.2rem}
+  .card .notes{font-size:.76rem}
+  .card-body{flex-direction:column;gap:4px;padding:12px 4px 0}
+  .card .price{font-size:1rem}
+  .card .tag{top:14px;left:14px;font-size:.64rem;padding:4px 9px}
+  .card .like{top:12px;right:12px;width:34px;height:34px}
+  .card .more,.swatch{display:none}
+  .cards{grid-template-columns:1fr}
+  .ccard.wide{grid-template-columns:1fr}
+  .sheet{padding:0;place-items:end center}
+  .sheet .box{border-radius:30px 30px 0 0;max-height:92svh}
+  .sheet-txt{padding:30px 24px 36px}
+  .contact{padding:100px 0 40px}
+}
+@media (hover:none){.card .more{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.mask{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="CUVÉE Gelateria, inicio"><b>CUVÉE</b><span>gelateria</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#menu" data-link="menu">Menú</a></li>
+        <li><a href="#contacto" data-link="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">CUVÉE · Heladería artesanal</div>
+      <h1><span class="line"><span>Helado que</span></span><span class="line"><span>se derrite</span></span><span class="line"><span><em>despacio.</em></span></span></h1>
+      <p class="lead">Mantecados de leche fresca, sorbetes de fruta entera y ediciones de temporada. Batimos cada mañana en pequeñas tandas, y lo que no se sirve hoy, no se sirve mañana.</p>
+      <div class="cta">
+        <a href="#menu" class="btn btn-dark">Ver la carta <span class="arr">→</span></a>
+        <a href="#contacto" class="btn btn-line">Horarios y dirección</a>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true">
+      <div class="scoop s3" data-depth="18"><div class="float d3 ph" style="--flavor:#C9B2E8"><img data-img="1636564499112-6113e73c504a" data-w="500" alt=""></div></div>
+      <div class="scoop s1" data-depth="10"><div class="float ph" style="--flavor:#F4DCA6"><img data-img="1782149461714-0b033e08c15f" data-w="900" alt="" fetchpriority="high"></div></div>
+      <div class="scoop s2" data-depth="26"><div class="float d2 ph" style="--flavor:#F3B6C5"><img data-img="1497034825429-c343d7c6a68f" data-w="500" alt=""></div></div>
+      <div class="flavor-tag"><i id="tagDot"></i><span id="tagName">Pistacho</span></div>
+      <div class="badge">
+        <svg viewBox="0 0 140 140"><defs><path id="circ" d="M70,70 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/></defs><text><textPath href="#circ">Batido cada mañana · Hecho en casa ·</textPath></text></svg>
+        <div class="core">24<small>SABORES</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Desliza</span><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- ===================== MANIFIESTO ===================== -->
+<section class="manifest">
+  <div class="wrap manifest-grid">
+    <div class="rv">
+      <div class="eyebrow">La casa</div>
+      <h2>Pocas cosas, <em>muy bien</em> hechas.</h2>
+    </div>
+    <div class="rv d2">
+      <p>En CUVÉE Gelateria el helado se madura 24 horas antes de pasar por la máquina. Sin bases industriales, sin colorantes: leche de finca, fruta en su punto y frutos secos tostados en casa.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="24">0</b><small>sabores en vitrina</small></div>
+        <div class="stat"><b data-count="48">0</b><small>horas de maduración</small></div>
+        <div class="stat"><b data-count="0" data-suffix="%">0</b><small>conservantes</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="strip" aria-hidden="true">
+  <div class="strip-row" data-speed="-0.25" id="row1"></div>
+  <div class="strip-row" data-speed="0.25" id="row2"></div>
+</section>
+
+<!-- ===================== MENÚ ===================== -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <div class="rv">
+        <div class="eyebrow">La carta de hoy</div>
+        <h2>El <em>menú</em></h2>
+      </div>
+      <p class="rv d1">Elige una sección y toca cualquier sabor para ver sus notas, ingredientes y tamaños.</p>
+    </div>
+
+    <div class="filters rv d2" role="tablist" aria-label="Categorías del menú" id="filters">
+      <span class="pill" id="pill"></span>
+    </div>
+
+    <article class="spot" id="spot">
+      <div class="ph" id="spotPh"><img id="spotImg" alt=""></div>
+      <div class="spot-txt">
+        <div>
+          <div class="num" id="spotNum">01</div>
+          <h3 id="spotTitle"></h3>
+          <p id="spotText"></p>
+        </div>
+        <div class="spot-meta" id="spotMeta"></div>
+      </div>
+    </article>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="toppings" id="toppings">
+      <h3>Arma tu copa</h3>
+      <div class="top-list" id="topList"></div>
+      <div class="mix" id="mix"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="contact-head rv">
+      <div class="eyebrow">Contacto y horarios</div>
+      <h2>Pasa por <em>una bola</em>.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="hours rv">
+        <div class="status" id="status"><i></i><span id="statusTxt">Abierto ahora</span></div>
+        <h3>Horarios</h3>
+        <ul id="hoursList"></ul>
+      </div>
+      <div class="cards">
+        <a class="ccard rv d1" id="cPhone" style="--c:var(--pista)"><small>Teléfono</small><b id="phoneTxt"></b><span class="go">↗</span></a>
+        <a class="ccard rv d2" id="cMail" style="--c:var(--ice)"><small>Correo</small><b id="mailTxt"></b><span class="go">↗</span></a>
+        <a class="ccard wide rv d2" id="cMap" target="_blank" rel="noopener" style="--c:var(--vanilla)">
+          <div><small>Dirección</small><b id="addrTxt"></b></div>
+          <div class="ph" style="--flavor:var(--vanilla)"><img data-img="1752962638851-b5be4a3565a1" data-w="400" alt="Vitrina de helados de CUVÉE Gelateria"></div>
+        </a>
+        <div class="ccard wide rv d3" style="--c:#F3B6C5;display:block"><small>Redes</small><div class="socials" id="socials"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mega rv">CUVÉE</p>
+    <div class="foot"><span>CUVÉE Gelateria · Heladería artesanal</span><span id="year"></span></div>
+  </div>
+</footer>
+
+<!-- ===================== MODAL ===================== -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <div class="ph" id="shPh"><img id="shImg" alt=""></div>
+    <div class="sheet-txt">
+      <div class="eyebrow" id="shCat"></div>
+      <h3 id="shTitle"></h3>
+      <p id="shDesc"></p>
+      <div class="ings" id="shIngs"></div>
+      <div class="meter" id="shMeter"></div>
+      <div class="sizes" id="shSizes"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG · edita aquí los datos de contacto y horarios
+   (datos de ejemplo)
+   ========================================================= */
+const CONFIG = {
+  telefono: "+33 1 42 72 18 40",
+  correo: "gelato@cuvee.fr",
+  direccion: "14 Rue de Bretagne, 75003 París, Francia",
+  mapsQuery: "14 Rue de Bretagne 75003 Paris",
+  moneda: "EUR",
+  locale: "es-ES",
+  zonaHoraria: "Europe/Paris", // el indicador "Abierto ahora" usa la hora de la heladería
+  redes: [
+    { nombre: "Instagram", url: "https://instagram.com/" },
+    { nombre: "TikTok", url: "https://tiktok.com/" },
+    { nombre: "Facebook", url: "https://facebook.com/" },
+    { nombre: "WhatsApp", url: "https://wa.me/33142721840" }
+  ],
+  // 0 = domingo … 6 = sábado. Formato 24 h. null = cerrado
+  horarios: [
+    { dia: "Domingo",   abre: "11:00", cierra: "22:00" },
+    { dia: "Lunes",     abre: null,    cierra: null },
+    { dia: "Martes",    abre: "13:00", cierra: "22:00" },
+    { dia: "Miércoles", abre: "13:00", cierra: "22:00" },
+    { dia: "Jueves",    abre: "13:00", cierra: "22:30" },
+    { dia: "Viernes",   abre: "12:00", cierra: "23:30" },
+    { dia: "Sábado",    abre: "11:00", cierra: "23:30" }
+  ]
+};
+
+/* ---------- Imágenes (fotografía real de Unsplash) ---------- */
+const IMG = (id, w = 700) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=78`;
+const BACKUP = ["1567206563064-6f60f40a2b57","1570197788417-0e82375c9371","1560008581-09826d1de69e"];
+function loadImg(img, id, w){
+  img.classList.add("loading");
+  img.decoding = "async";
+  let tries = 0;
+  img.onload = () => { img.classList.remove("loading"); img.closest(".scoop")?.classList.add("loaded"); };
+  img.onerror = () => {
+    if (tries < BACKUP.length) { img.src = IMG(BACKUP[tries++], w); }
+    else { img.classList.add("failed"); } // queda el fondo de color del sabor, nunca un icono roto
+  };
+  img.src = IMG(id, w);
+}
+document.querySelectorAll("img[data-img]").forEach(img => {
+  if (!img.closest(".hero-art")) img.loading = "lazy";
+  loadImg(img, img.dataset.img, +img.dataset.w || 700);
+});
+
+/* ---------- Carta ---------- */
+const CATS = [
+  { id:"clasicos", name:"Sabores Clásicos", color:"#A8C686",
+    title:"Los de siempre, mejor que nunca", img:"1576506295286-5cda18df43e7",
+    text:"Mantecados sobre base de leche entera y crema fresca, madurados 24 horas. Los sabores que vuelven cada día a la vitrina.",
+    meta:["Base de leche de finca","Sin colorantes","Vaso o cono"] },
+  { id:"especiales", name:"Ediciones Especiales", color:"#E2507A",
+    title:"Edición limitada, hasta agotar", img:"1781681009799-956dd44d1cea",
+    text:"Copas de autor y sabores de temporada que cambian cada mes. Cuando se acaban, se acaban.",
+    meta:["Cambia cada mes","Copas de autor","Para compartir"] },
+  { id:"sorbetes", name:"Sorbetes Naturales", color:"#F2A65A",
+    title:"Fruta entera, nada más", img:"1783803522392-cc9503471c7d",
+    text:"Sin lácteos y sin gluten. Fruta de temporada en su punto, azúcar de caña y agua. Así de simple.",
+    meta:["100 % vegetal","Fruta de temporada","Sin lácteos"] },
+  { id:"formatos", name:"Conos, Vasos & Toppings", color:"#C4DFEE",
+    title:"El formato también se saborea", img:"1629385697093-57be2cc97fa6",
+    text:"Barquillos horneados en casa cada mañana, vasos para llevar y toppings para armar tu propia copa.",
+    meta:["Barquillo de la casa","Vasos compostables","Toppings caseros"] }
+];
+
+const FLAVORS = [
+  // Sabores clásicos
+  { cat:"clasicos", name:"Vainilla Bourbon", notes:"Vaina de Madagascar, crema fresca", price:3.5, img:"1628815870980-f416105d89b3", color:"#F4DCA6", tag:"El favorito",
+    desc:"Infusionamos la vaina entera durante una noche. Cremosa, floral y con los puntitos negros que la delatan.", ing:["Leche entera","Crema","Vainilla bourbon","Azúcar de caña"], m:[90,60,20] },
+  { cat:"clasicos", name:"Cacao 70 %", notes:"Cacao de origen, intenso", price:3.5, img:"1562790879-dfde82829db0", color:"#8B5A3C",
+    desc:"Cacao fino de aroma, amargo justo y final largo. Para quien prefiere el chocolate de verdad.", ing:["Cacao 70 %","Leche","Azúcar morena","Sal marina"], m:[85,45,80] },
+  { cat:"clasicos", name:"Fresa & Nata", notes:"Fresas frescas y nata montada", price:3.5, img:"1497034825429-c343d7c6a68f", color:"#F3B6C5",
+    desc:"Fresas de Huelva maceradas con un toque de limón, mezcladas con nata semimontada.", ing:["Fresa","Nata","Limón","Azúcar"], m:[80,70,30] },
+  { cat:"clasicos", name:"Café de Origen", notes:"Espresso de especialidad, tueste medio", price:3.8, img:"1689076758310-92b693fe6b8b", color:"#C29B73",
+    desc:"Café de especialidad infusionado en frío durante 12 horas: notas a caramelo y nuez, sin amargor.", ing:["Café de especialidad","Leche","Crema","Azúcar moreno"], m:[85,50,65] },
+  { cat:"clasicos", name:"Avellana Tostada", notes:"Avellana del Piamonte, praliné", price:3.9, img:"1561230101-2c841778f9ae", color:"#D9A066",
+    desc:"Avellanas tostadas en casa y molidas a piedra hasta volverse pasta. Profundo y sedoso.", ing:["Avellana","Leche","Azúcar","Sal"], m:[95,55,55] },
+  { cat:"clasicos", name:"Fior di Latte", notes:"Leche fresca y chispas de colores", price:3.5, img:"1560008581-09826d1de69e", color:"#EDE5D6",
+    desc:"Pura leche de finca y crema, apenas dulce, terminada con chispas de colores para los más golosos.", ing:["Leche","Crema","Azúcar","Chispas"], m:[85,60,40] },
+
+  // Ediciones especiales
+  { cat:"especiales", name:"Copa Brownie Noir", notes:"Cacao, brownie tibio, salsa de chocolate", price:8.9, img:"1695886855588-47117bca2fe6", color:"#7A4B35", tag:"Edición diciembre",
+    desc:"Dos bolas de cacao 70 %, brownie de la casa, salsa caliente y crema montada.", ing:["Cacao 70 %","Brownie","Salsa de chocolate","Crema"], m:[95,85,75] },
+  { cat:"especiales", name:"Jardín de Frutos Rojos", notes:"Vainilla, frambuesa y arándanos", price:8.5, img:"1597249536924-b226b1a1259d", color:"#E2507A",
+    desc:"Vainilla bourbon con remolino de frutos rojos, coulis de frambuesa y crumble de almendra.", ing:["Vainilla","Frambuesa","Arándano","Almendra"], m:[80,80,25] },
+  { cat:"especiales", name:"Caramelo Salado & Gofre", notes:"Dulce de leche, flor de sal, barquillo", price:7.9, img:"1773620492666-86b9ab584ea4", color:"#D9A066", tag:"Nuevo",
+    desc:"Helado de caramelo con flor de sal, obleas crujientes y hilo de caramelo tibio.", ing:["Caramelo","Flor de sal","Barquillo","Leche"], m:[90,90,35] },
+  { cat:"especiales", name:"Trío Cacao", notes:"Tres conos de chocolate para compartir", price:11.5, img:"1580915411954-282cb1b0d780", color:"#8B5A3C",
+    desc:"Tres conos mini: cacao 70 %, gianduja y chocolate blanco con maracuyá.", ing:["Cacao","Gianduja","Chocolate blanco","Maracuyá"], m:[85,75,65] },
+  { cat:"especiales", name:"Edición Jardín", notes:"Conos con flores comestibles", price:7.5, img:"1501443762994-82bd5dace89a", color:"#C9B2E8",
+    desc:"Helado de lavanda y miel con arándanos frescos y pétalos comestibles.", ing:["Lavanda","Miel","Arándano","Pétalos"], m:[75,65,20] },
+  { cat:"especiales", name:"Coupe Noisette", notes:"Avellana, vainilla y crocante", price:8.2, img:"1579954115563-e72bf1381629", color:"#C29B73",
+    desc:"Copa clásica de avellana y vainilla con salsa de chocolate y crocante de nueces.", ing:["Avellana","Vainilla","Chocolate","Nueces"], m:[90,80,45] },
+
+  // Sorbetes naturales
+  { cat:"sorbetes", name:"Frambuesa Silvestre", notes:"Pulpa entera, ácido y brillante", price:3.4, img:"1572837663132-76c0ccd9cb6f", color:"#E2507A", tag:"Vegano",
+    desc:"Frambuesas maduras pasadas por tamiz fino. Intenso, vivo y sin una gota de leche.", ing:["Frambuesa","Agua","Azúcar de caña","Limón"], m:[55,60,10] },
+  { cat:"sorbetes", name:"Mora Silvestre", notes:"Moras del bosque, toque de miel", price:3.4, img:"1516559828984-fb3b99548b21", color:"#9B6BC2",
+    desc:"Moras de bosque con su acidez justa, endulzadas con miel de flores de Provenza.", ing:["Mora","Miel","Agua"], m:[50,55,10] },
+  { cat:"sorbetes", name:"Mango & Lima", notes:"Mango maduro, lima y flor de sal", price:3.4, img:"1593410974855-87ab9de04bb5", color:"#F2C14E",
+    desc:"Mango Alphonso en su punto, ralladura de lima y una pizca de flor de sal de Guérande.", ing:["Mango","Lima","Flor de sal","Azúcar"], m:[50,55,10] },
+  { cat:"sorbetes", name:"Maracuyá", notes:"Ácido, tropical y perfumado", price:3.4, img:"1788602563773-e9182c2053fb", color:"#F6D24A",
+    desc:"Pulpa de maracuyá con sus semillas tostadas para dar crujido.", ing:["Maracuyá","Agua","Azúcar de caña"], m:[50,60,10] },
+  { cat:"sorbetes", name:"Arándano & Lavanda", notes:"Arándanos frescos, floral", price:3.4, img:"1684135347630-82c37ed5c7b8", color:"#7E8CD6",
+    desc:"Arándanos enteros con una infusión suave de lavanda. Fresco, floral y profundo.", ing:["Arándano","Lavanda","Azúcar de caña"], m:[45,50,10] },
+  { cat:"sorbetes", name:"Paleta Fresa-Limón", notes:"Paleta de fruta entera", price:3.9, img:"1783711394928-f93f63a6bf8e", color:"#F3B6C5",
+    desc:"Paleta transparente con fresas en láminas suspendidas en limonada de hierbas.", ing:["Fresa","Limón","Agua de hierbas"], m:[40,50,10] },
+
+  // Conos, vasos & toppings
+  { cat:"formatos", name:"Barquillo de la Casa", notes:"Horneado cada mañana", price:1.2, img:"1559703248-dcaaec9fab78", color:"#E6B77A", tag:"Recién hecho",
+    desc:"Masa de mantequilla y vainilla horneada en plancha y enrollada a mano. Crujiente hasta el final.", ing:["Mantequilla","Harina","Vainilla","Azúcar"], m:[30,60,20] },
+  { cat:"formatos", name:"Cono Chispas", notes:"Barquillo bañado y chispas", price:1.6, img:"1629385701021-fcd568a743e8", color:"#F3B6C5",
+    desc:"Barquillo con el borde bañado en chocolate blanco y chispas de colores.", ing:["Barquillo","Chocolate blanco","Chispas"], m:[30,80,20] },
+  { cat:"formatos", name:"Vaso Degustación", notes:"5 mini bolas a elegir", price:7.5, img:"1629385744299-74b9cf013f52", color:"#C4DFEE",
+    desc:"Cinco mini bolas para probar la vitrina sin decidir. Ideal para compartir.", ing:["5 sabores a elegir"], m:[80,65,40] },
+  { cat:"formatos", name:"Vaso Doble", notes:"2 bolas, vaso compostable", price:5.9, img:"1570197788417-0e82375c9371", color:"#F4DCA6",
+    desc:"Dos bolas generosas en vaso compostable, con cuchara de madera.", ing:["2 sabores a elegir"], m:[80,65,40] },
+  { cat:"formatos", name:"Canasta de Gofre", notes:"Gofre en forma de copa", price:2.5, img:"1724805053611-54c999f9c70c", color:"#E6B77A",
+    desc:"Canasta de gofre crujiente para servir hasta tres bolas y toppings.", ing:["Gofre","Mantequilla"], m:[40,70,25] },
+  { cat:"formatos", name:"Copa Toppings", notes:"Galleta, salsa y crema", price:7.2, img:"1702564696095-ba5110856bf2", color:"#A8C686",
+    desc:"Arma la tuya: dos bolas, una salsa y dos toppings a elección.", ing:["2 bolas","1 salsa","2 toppings"], m:[85,85,45] }
+];
+
+const TOPPINGS = [
+  ["Salsa de cacao",0.8],["Caramelo salado",0.8],["Coulis de frambuesa",0.8],["Pistacho tostado",1.2],
+  ["Crumble de almendra",1],["Chispas de colores",0.5],["Brownie en cubos",1.2],["Crema montada",0.6],["Fruta fresca",1]
+];
+
+const money = n => n.toLocaleString(CONFIG.locale, { style:"currency", currency:CONFIG.moneda, minimumFractionDigits:2 });
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const menuEl = $("#menu");
+
+/* filtros */
+const filters = $("#filters"), pill = $("#pill");
+const allCats = [{ id:"todos", name:"Todos", color:"#F4DCA6" }, ...CATS];
+allCats.forEach((c,i) => {
+  const b = document.createElement("button");
+  b.role = "tab"; b.dataset.cat = c.id;
+  const count = c.id === "todos" ? FLAVORS.length : FLAVORS.filter(f => f.cat === c.id).length;
+  b.innerHTML = `${c.name}<sup>${count}</sup>`;
+  b.addEventListener("click", () => setCat(c.id));
+  filters.appendChild(b);
+});
+function movePill(btn){
+  pill.style.width = btn.offsetWidth + "px";
+  pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+}
+
+/* tarjetas */
+const grid = $("#grid");
+const heart = `<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>`;
+const likes = new Set(JSON.parse(localStorage.getItem("cuvee-likes") || "[]"));
+FLAVORS.forEach((f,i) => {
+  const el = document.createElement("article");
+  el.className = "card"; el.dataset.cat = f.cat; el.dataset.i = i; el.tabIndex = 0;
+  el.style.setProperty("--flavor", f.color);
+  el.innerHTML = `
+    <span class="blob"></span>
+    <div class="ph"><img alt="${f.name}, helado artesanal CUVÉE"></div>
+    ${f.tag ? `<span class="tag">${f.tag}</span>` : ""}
+    <button class="like ${likes.has(f.name) ? "on" : ""}" aria-label="Me gusta ${f.name}" aria-pressed="${likes.has(f.name)}">${heart}</button>
+    <div class="card-body">
+      <div><h4>${f.name}</h4><p class="notes">${f.notes}</p><div class="swatch"><i></i><i></i><i></i></div></div>
+      <span class="price">${money(f.price)}</span>
+    </div>
+    <span class="more" aria-hidden="true">+</span>`;
+  loadImg(el.querySelector("img"), f.img, 560);
+  el.querySelector("img").loading = "lazy";
+  grid.appendChild(el);
+});
+
+/* inclinación 3D suave en tarjetas (solo puntero fino) */
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (fine && !reduce) {
+  grid.addEventListener("pointermove", e => {
+    const c = e.target.closest(".card"); if (!c) return;
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`;
+  });
+  grid.addEventListener("pointerout", e => {
+    const c = e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = "";
+  });
+}
+
+/* me gusta con partículas */
+grid.addEventListener("click", e => {
+  const like = e.target.closest(".like");
+  const card = e.target.closest(".card");
+  if (!card) return;
+  if (like) {
+    e.stopPropagation();
+    const f = FLAVORS[card.dataset.i];
+    const on = like.classList.toggle("on");
+    like.setAttribute("aria-pressed", on);
+    on ? likes.add(f.name) : likes.delete(f.name);
+    localStorage.setItem("cuvee-likes", JSON.stringify([...likes]));
+    if (on && !reduce) for (let k = 0; k < 10; k++) {
+      const p = document.createElement("i"); p.className = "burst";
+      const a = (Math.PI * 2 * k) / 10, d = 26 + Math.random() * 14;
+      p.style.cssText = `left:${like.offsetLeft + 18}px;top:${like.offsetTop + 18}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;background:${k%2?f.color:"#E2507A"}`;
+      card.appendChild(p); setTimeout(() => p.remove(), 750);
+    }
+    return;
+  }
+  openSheet(+card.dataset.i);
+});
+grid.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); openSheet(+e.target.dataset.i); }
+});
+
+/* cambio de categoría con transición */
+const spot = $("#spot"), spotImg = $("#spotImg");
+let current = null;
+function setCat(id){
+  if (id === current) return;
+  current = id;
+  const cat = allCats.find(c => c.id === id);
+  [...filters.querySelectorAll("button")].forEach(b => { const on = b.dataset.cat === id; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); if (on) movePill(b); });
+  menuEl.style.setProperty("--flavor", cat.color);
+  pill.style.background = cat.color;
+
+  // destacado
+  const sc = id === "todos" ? { ...CATS[0], name:"La vitrina completa", title:"Toda la vitrina, de un vistazo", img:"1567206563064-6f60f40a2b57", text:"Veinticuatro sabores entre mantecados, sorbetes de fruta y ediciones de temporada. Toca cualquiera para conocerlo.", meta:["24 sabores","Hecho a diario","Vaso o cono"] } : cat;
+  spot.classList.remove("swap"); void spot.offsetWidth; spot.classList.add("swap");
+  $("#spotNum").textContent = id === "todos" ? "00 — Todo" : String(CATS.indexOf(cat) + 1).padStart(2, "0") + " — " + cat.name;
+  $("#spotTitle").textContent = sc.title;
+  $("#spotText").textContent = sc.text;
+  $("#spotMeta").innerHTML = sc.meta.map(m => `<span class="chip">${m}</span>`).join("");
+  $("#spotPh").style.setProperty("--flavor", cat.color);
+  loadImg(spotImg, sc.img, 1100);
+  spotImg.alt = sc.title;
+
+  // tarjetas: salida y entrada escalonada
+  const cards = [...grid.children];
+  cards.forEach(c => { c.classList.remove("in"); c.classList.add("out"); });
+  setTimeout(() => {
+    let n = 0;
+    cards.forEach(c => {
+      const show = id === "todos" || c.dataset.cat === id;
+      c.style.display = show ? "" : "none";
+      c.classList.remove("out");
+      if (show) { c.style.animationDelay = (n++ * 60) + "ms"; c.classList.add("in"); }
+    });
+  }, current === id && grid.dataset.ready ? 280 : 0);
+  grid.dataset.ready = 1;
+  $("#toppings").classList.toggle("show", id === "formatos");
+}
+
+/* toppings: arma tu copa */
+const topList = $("#topList"), mix = $("#mix"), chosen = new Set();
+TOPPINGS.forEach(([n,p]) => {
+  const b = document.createElement("button");
+  b.innerHTML = `${n}<span>+${money(p)}</span>`;
+  b.addEventListener("click", () => {
+    b.classList.toggle("on") ? chosen.add(n) : chosen.delete(n);
+    const base = FLAVORS.find(f => f.name === "Copa Toppings").price;
+    const total = base + [...chosen].reduce((s,x) => s + TOPPINGS.find(t => t[0] === x)[1], 0);
+    mix.textContent = chosen.size ? `Tu copa: ${[...chosen].join(", ")} · ${money(Math.round(total*100)/100)}` : "";
+  });
+  topList.appendChild(b);
+});
+
+/* modal de sabor */
+const sheet = $("#sheet"); let lastFocus;
+function openSheet(i){
+  const f = FLAVORS[i], cat = CATS.find(c => c.id === f.cat);
+  lastFocus = document.activeElement;
+  sheet.querySelector(".box").style.setProperty("--flavor", f.color);
+  $("#shCat").textContent = cat.name + (f.tag ? " · " + f.tag : "");
+  $("#shTitle").textContent = f.name;
+  $("#shDesc").textContent = f.desc;
+  $("#shIngs").innerHTML = f.ing.map(x => `<span>${x}</span>`).join("");
+  $("#shMeter").innerHTML = ["Cremosidad","Dulzor","Intensidad"].map((l,k) => `<div>${l}<span><i data-w="${f.m[k]}"></i></span></div>`).join("");
+  const sizes = f.cat === "formatos" ? [["Precio", f.price]] : f.cat === "especiales" ? [["Copa", f.price]] : [["Bola", f.price], ["Doble", Math.round(f.price*1.6*2)/2], ["Litro", Math.round(f.price*4.4)]];
+  $("#shSizes").innerHTML = sizes.map(([l,p]) => `<div><small>${l}</small><b>${money(p)}</b></div>`).join("");
+  const img = $("#shImg"); img.alt = f.name; loadImg(img, f.img, 900);
+  sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.querySelectorAll(".meter i").forEach(b => b.style.width = b.dataset.w + "%")));
+  sheet.querySelector(".close").focus({ preventScroll:true });
+}
+function closeSheet(){
+  sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  lastFocus?.focus({ preventScroll:true });
+}
+sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+
+/* ---------- Hero: sabor rotativo + parallax ---------- */
+const HERO_FLAVORS = [["Pistacho","#A8C686"],["Frambuesa","#E2507A"],["Vainilla","#F4DCA6"],["Maracuyá","#F6D24A"],["Mora","#9B6BC2"],["Cacao","#8B5A3C"]];
+let hf = 0; const tagName = $("#tagName"), tagDot = $("#tagDot");
+setInterval(() => {
+  hf = (hf + 1) % HERO_FLAVORS.length;
+  tagName.style.opacity = 0; tagName.style.transform = "translateY(-8px)";
+  setTimeout(() => {
+    tagName.textContent = HERO_FLAVORS[hf][0]; tagDot.style.background = HERO_FLAVORS[hf][1];
+    tagName.style.transform = "translateY(8px)";
+    requestAnimationFrame(() => { tagName.style.opacity = 1; tagName.style.transform = "none"; });
+  }, 320);
+}, 2600);
+
+const heroArt = $("#heroArt"), scoops = [...heroArt.querySelectorAll(".scoop")];
+let mx = 0, my = 0, tx = 0, ty = 0, heroVisible = true;
+if (fine && !reduce) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive:true });
+
+/* marquee */
+const mqWords = ["Pistacho de Sicilia","Mora silvestre","Cacao 70 %","Maracuyá","Vainilla Bourbon","Café de especialidad","Mango & lima","Avellana tostada"];
+$("#mq").innerHTML = [...mqWords, ...mqWords].map(w => `<span>${w}</span>`).join("");
+
+/* galería en movimiento */
+const row1 = ["1567206563064-6f60f40a2b57","1633933358116-a27b902fad35","1760308798378-d1a2e29ce54f","1629385697093-57be2cc97fa6","1514849302-984523450cf4","1782381513962-6395e8ea4de1","1543255006-d6395b6f1171"];
+const row2 = ["1753997738438-132e9f1092fd","1775744113007-5f9ea0631e64","1650553448920-9432f8086905","1764981965949-96bbe4e7eebe","1579954115567-dff2eeb6fdeb","1718810125230-e8e2271354f5","1541996275318-4890e83660a1"];
+const tints = ["#F4DCA6","#F3B6C5","#A8C686","#C4DFEE","#E6B77A"];
+[[row1,"#row1"],[row2,"#row2"]].forEach(([ids,sel]) => {
+  const row = $(sel);
+  ids.forEach((id,k) => {
+    const d = document.createElement("div"); d.className = "ph"; d.style.setProperty("--flavor", tints[k % tints.length]);
+    const img = document.createElement("img"); img.alt = ""; img.loading = "lazy";
+    d.appendChild(img); row.appendChild(d); loadImg(img, id, 520);
+  });
+});
+const rows = [...document.querySelectorAll(".strip-row")];
+const strip = $(".strip");
+
+/* ---------- Bucle de animación (un solo rAF) ---------- */
+const nav = $("#nav"); let lastY = 0;
+function frame(){
+  const y = scrollY;
+  // parallax hero
+  if (heroVisible && !reduce) {
+    tx += (mx - tx) * .06; ty += (my - ty) * .06;
+    scoops.forEach(s => { const d = +s.dataset.depth; s.style.transform = `translate3d(${tx*d*-1.4}px,${ty*d*-1.4 + y*d*.012}px,0)`; });
+  }
+  // filas de la galería
+  if (!reduce) {
+    const r = strip.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) {
+      const p = (innerHeight - r.top);
+      rows.forEach(row => { row.style.transform = `translate3d(${(p * +row.dataset.speed) - (row.dataset.speed > 0 ? 500 : 0)}px,0,0)`; });
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe($(".hero"));
+
+addEventListener("scroll", () => {
+  const y = scrollY;
+  nav.classList.toggle("scrolled", y > 30);
+  const mr = menuEl.getBoundingClientRect();
+  nav.classList.toggle("dark", mr.top <= 70 && mr.bottom > 70);
+  nav.classList.toggle("hide", y > 500 && y > lastY + 4 && !sheet.classList.contains("open"));
+  if (y < lastY - 4) nav.classList.remove("hide");
+  lastY = y;
+}, { passive:true });
+
+/* enlace activo en la nav */
+const links = document.querySelectorAll("[data-link]");
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.dataset.link === e.target.id));
+}), { rootMargin:"-45% 0px -50% 0px" });
+["menu","contacto"].forEach(id => secObs.observe(document.getElementById(id)));
+new IntersectionObserver(([e]) => { if (e.isIntersecting) links.forEach(l => l.classList.remove("active")); }, { rootMargin:"-45% 0px -50% 0px" }).observe($(".hero"));
+
+/* reveals */
+const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); rvObs.unobserve(e.target); } }), { threshold:.15 });
+document.querySelectorAll(".rv,.mask").forEach(el => rvObs.observe(el));
+
+/* contadores */
+const cObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cObs.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
+  const tick = t => { const p = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}), { threshold:.6 });
+document.querySelectorAll("[data-count]").forEach(el => cObs.observe(el));
+
+/* ---------- Contacto desde CONFIG ---------- */
+$("#phoneTxt").textContent = CONFIG.telefono;
+$("#cPhone").href = "tel:" + CONFIG.telefono.replace(/[^+\d]/g, "");
+$("#mailTxt").textContent = CONFIG.correo;
+$("#cMail").href = "mailto:" + CONFIG.correo;
+$("#addrTxt").textContent = CONFIG.direccion;
+$("#cMap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery || CONFIG.direccion);
+$("#socials").innerHTML = CONFIG.redes.map(r => `<a href="${r.url}" target="_blank" rel="noopener">${r.nombre}</a>`).join("");
+document.querySelectorAll(".ccard").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+
+const now = new Date();
+const tzParts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: CONFIG.zonaHoraria, weekday:"short", hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).formatToParts(now).map(p => [p.type, p.value]));
+const today = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(tzParts.weekday);
+const order = [1,2,3,4,5,6,0];
+$("#hoursList").innerHTML = order.map(d => {
+  const h = CONFIG.horarios[d];
+  return `<li class="${d === today ? "today" : ""}"><b>${h.dia}</b><span>${h.abre ? h.abre + " – " + h.cierra : "Cerrado"}</span></li>`;
+}).join("");
+const th = CONFIG.horarios[today], mins = (+tzParts.hour) * 60 + (+tzParts.minute);
+const toM = s => { const [a,b] = s.split(":").map(Number); return a * 60 + b; };
+const open = th.abre && mins >= toM(th.abre) && mins < toM(th.cierra);
+$("#status").classList.toggle("closed", !open);
+$("#statusTxt").textContent = open ? `Abierto ahora · hasta las ${th.cierra} (hora de París)` : (th.abre && mins < toM(th.abre) ? `Cerrado · abre hoy a las ${th.abre}` : "Cerrado ahora");
+$("#year").textContent = "© " + now.getFullYear();
+
+/* arranque */
+setCat("clasicos");
+addEventListener("resize", () => { const b = filters.querySelector("button.on"); if (b) movePill(b); });
+document.fonts?.ready.then(() => { const b = filters.querySelector("button.on"); if (b) movePill(b); });
+</script>
+</body>
+</html>
