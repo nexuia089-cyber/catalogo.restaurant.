@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CUVÉE FRUIT · Postres</title>
@@ -656,12 +657,12 @@ function restart() { clearInterval(timer); if (CONFIG.autoplay && !reduce) timer
 showSlide(0, true); restart();
 addEventListener("keydown", e => {
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
-  if (hero.getBoundingClientRect().bottom < 100) return;
+  if ((hero?.getBoundingClientRect?.()??__R0).bottom < 100) return;
   if (e.key === "ArrowLeft") showSlide(cur - 1); if (e.key === "ArrowRight") showSlide(cur + 1);
 });
 // Paralaje suave: el cursor marca un objetivo y cada cuadro nos acercamos un 8 %.
 let tx = 0, ty = 0, mx = 0, my = 0;
-hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; });
+hero.addEventListener("pointermove", e => { const r = (hero?.getBoundingClientRect?.()??__R0); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; });
 hero.addEventListener("pointerleave", () => { tx = ty = 0; });
 (function loop() {
   mx += (tx - mx) * .08; my += (ty - my) * .08;
@@ -704,7 +705,7 @@ renderMenu();
 const grid = $("#grid");
 grid.addEventListener("pointermove", e => {
   const c = e.target.closest(".card"); if (!c || reduce) return;
-  const r = c.getBoundingClientRect();
+  const r = (c?.getBoundingClientRect?.()??__R0);
   c.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
   c.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
 });

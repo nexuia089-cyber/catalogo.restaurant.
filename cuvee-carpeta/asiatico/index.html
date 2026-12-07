@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ✏️ NOMBRE DE MARCA (pestaña del navegador): cambia "CUVÉE" aquí y en CONFIG.brand (script al final) -->
@@ -593,7 +594,7 @@ const CONFIG = {
         if (show) $$(".reveal", c).forEach(r => r.classList.add("in")); });
       carta.classList.remove("swap");
     }, reduce ? 0 : 300);
-    const top = filters.getBoundingClientRect().top + scrollY - 100;
+    const top = (filters?.getBoundingClientRect?.()??__R0).top + scrollY - 100;
     if (scrollY > top) scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   });
 
@@ -728,7 +729,7 @@ const CONFIG = {
     nav.classList.toggle("scrolled", scrollY > 40);
     const max = document.documentElement.scrollHeight - innerHeight;
     $("#progress").style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
-    if (!reduce) { const r = menuHead.getBoundingClientRect();
+    if (!reduce) { const r = (menuHead?.getBoundingClientRect?.()??__R0);
       if (r.bottom > 0 && r.top < innerHeight) menuImg.style.setProperty("--py", `${(r.top / innerHeight) * -40}px`); }
     ticking = false;
   };

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CUVÉE · CUVÉE</title>
@@ -189,7 +190,7 @@ const orb=Array.from({length:9},(_,i)=>({k:i%3==2?1:0,a:i/9*6.283,h:rnd()}));
 const seq=document.getElementById('seq');
 let target=0,cur=0,intro=0,last=performance.now();
 let lastY=0;const navEl=document.querySelector('nav');
-function onScroll(){const y=scrollY;if(y<30||y<lastY-4)navEl.classList.remove('hide');else if(y>lastY+4&&y>30)navEl.classList.add('hide');lastY=y;const r=seq.getBoundingClientRect();target=cl(-r.top/(seq.offsetHeight-innerHeight))}
+function onScroll(){const y=scrollY;if(y<30||y<lastY-4)navEl.classList.remove('hide');else if(y>lastY+4&&y>30)navEl.classList.add('hide');lastY=y;const r=(seq?.getBoundingClientRect?.()??__R0);target=cl(-r.top/(seq.offsetHeight-innerHeight))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();cur=target;
 const dotsEl=[...document.querySelectorAll('.dots i')],stepEl=document.getElementById('step'),hint=document.getElementById('hint'),cta=document.getElementById('cta');
 const names=['01 · Entrada','02 · Molienda','03 · Extracción','04 · La taza'];let curStep=-1;

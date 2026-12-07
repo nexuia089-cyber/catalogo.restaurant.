@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CUVÉE · Asiático</title>
@@ -472,7 +473,7 @@ function render(catChange){
       const tg=(x.t||[]).map(k=>`<b class="${k}">${{chef:"Chef",spicy:"Picante",veg:"Veg"}[k]}</b>`).join("");
       b.append(ph);b.insertAdjacentHTML("beforeend",`<div class="tag">${tg}</div><span class="plus">+</span><div class="info"><div class="row"><h4>${x.n}</h4><span class="price">${CONFIG.currency}${x.p}</span></div><p class="desc">${x.d}</p><span class="more">Ver plato →</span></div><i class="glow"></i>`);
       b.onclick=()=>openM(n,b);
-      b.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;b.style.setProperty("--mx",(px+.5)*100+"%");b.style.setProperty("--my",(py+.5)*100+"%");b.style.transition="box-shadow .4s,filter .5s,border-color .4s";b.style.transform=`perspective(900px) rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-4px)`});
+      b.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=(b?.getBoundingClientRect?.()??__R0),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;b.style.setProperty("--mx",(px+.5)*100+"%");b.style.setProperty("--my",(py+.5)*100+"%");b.style.transition="box-shadow .4s,filter .5s,border-color .4s";b.style.transform=`perspective(900px) rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-4px)`});
       b.addEventListener("pointerleave",()=>{b.style.transition="transform .6s var(--ease),box-shadow .4s,filter .5s,border-color .4s";b.style.transform=""});
       grid.append(b);
     });
@@ -490,7 +491,7 @@ function fillM(){const x=list[openIdx],c=CONFIG.menu[catIdx];
   const pic=$(".pic");pic.querySelector("img").remove();const im=mkImg(x.i,x.n,1100,1000,false);im.id="mImg";im.className="swap";pic.prepend(im);
   const tx=$(".txt");[...tx.children].forEach((c,k)=>c.style.setProperty("--k",k));tx.classList.remove("re");void tx.offsetWidth;tx.classList.add("re");}
 function openM(n,el){openIdx=n;fillM();
-  const sh=$(".sheet");if(el){const r=el.getBoundingClientRect();sh.style.setProperty("--ox",sh.offsetWidth/2+(r.left+r.width/2-innerWidth/2)+"px");sh.style.setProperty("--oy",sh.offsetHeight/2+(r.top+r.height/2-innerHeight/2)+"px")}
+  const sh=$(".sheet");if(el){const r=(el?.getBoundingClientRect?.()??__R0);sh.style.setProperty("--ox",sh.offsetWidth/2+(r.left+r.width/2-innerWidth/2)+"px");sh.style.setProperty("--oy",sh.offsetHeight/2+(r.top+r.height/2-innerHeight/2)+"px")}
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeM(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 $("#close").onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};$("#mRes").onclick=closeM;

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CUVÉE · Pizza Napoletana · Italiano</title>
@@ -270,7 +271,7 @@ footer .tiny{color:var(--mute);font-size:.88rem;margin-top:1rem;max-width:260px}
 <section id="horno">
   <div class="wrap two">
     <div class="photo rv">
-      <img src="img%20pizza/marinara.png" alt="Pizza napoletana saliendo del horno de leña" loading="lazy" onerror="this.style.display='none'">
+      <img src="../img%20pizza/marinara.png" alt="Pizza napoletana saliendo del horno de leña" loading="lazy" onerror="this.style.display='none'">
       <span class="label cap">Horno de leña · 485 °C</span>
     </div>
     <div>
@@ -404,7 +405,7 @@ $('#burger').onclick=()=>$('#mnav').classList.toggle('on');
 $$('#mnav a').forEach(a=>a.onclick=()=>$('#mnav').classList.remove('on'));
 
 /* carousel: mesa giratoria */
-const IMGS=['margherita','marinara','diavola','Quattro Formaggi','Prosciutto e Funghi','Burrata e Prosciutto'].map(f=>'img pizza/'+f+'.png');
+const IMGS=['margherita','marinara','diavola','Quattro Formaggi','Prosciutto e Funghi','Burrata e Prosciutto'].map(f=>'../img pizza/'+f+'.png');
 function loadImg(im,k){im.onerror=()=>{im.onerror=null;im.style.visibility='hidden'};im.src=encodeURI(IMGS[k])}
 const table=$('#table'),N=PIZZAS.length;let idx=0;
 table.innerHTML=PIZZAS.map((x,k)=>`<div class="slot" style="--a:${k*60}" data-k="${k}"><div class="plate"><img alt="Pizza ${x.n}" draggable="false"></div><button class="hitarea" aria-label="Ver detalle de ${x.n}"></button><button class="more" data-more="${k}">Más</button></div>`).join('');
@@ -449,7 +450,7 @@ function stepBy(d){go(idx+d)}
 function toK(k){let d=k-curK();if(d>N/2)d-=N;if(d<-N/2)d+=N;go(idx+d)}
 $('#next').onclick=()=>stepBy(1);$('#prev').onclick=()=>stepBy(-1);
 dots.forEach(d=>d.onclick=()=>toK(+d.dataset.k));
-addEventListener('keydown',e=>{if(openEl)return;if(['ArrowDown','PageDown',' ','Space','ArrowUp','PageUp','End','Home'].includes(e.key)&&!e.target.closest('input,select,textarea')){e.preventDefault()}const r=$('#pizzas').getBoundingClientRect();if(r.bottom<innerHeight*.5)return;if(e.key==='ArrowRight')stepBy(1);if(e.key==='ArrowLeft')stepBy(-1)});
+addEventListener('keydown',e=>{if(openEl)return;if(['ArrowDown','PageDown',' ','Space','ArrowUp','PageUp','End','Home'].includes(e.key)&&!e.target.closest('input,select,textarea')){e.preventDefault()}const r=($('#pizzas')?.getBoundingClientRect?.()??__R0);if(r.bottom<innerHeight*.5)return;if(e.key==='ArrowRight')stepBy(1);if(e.key==='ArrowLeft')stepBy(-1)});
 // wheel
 const stage=$('#stage'),hero=$('#pizzas');let lock=0;
 addEventListener('wheel',e=>{if(openEl)return;if(e.target.closest('main>section:not(.hero)'))return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<8)return;

@@ -44,6 +44,7 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
   Postres: [
     { name: "CUVÉE Fruit", desc: "Helados y postres fríos con fruta de temporada, sin atajos.", href: "/webs/postres/cuvee-fruit-postres2.html", icon: "berry" },
     { name: "Gelateria", desc: "Helado artesanal cada mañana, sorbetes, conos y toppings.", href: "/webs/postres/cuvee-heladeria.html", icon: "cone" },
+    { name: "Velours", desc: "Bar de postres fundentes, con carta y pedidos.", href: "/webs/postres/velours-postres.html", icon: "berry" },
   ],
   "Café & Brunch": [
     { name: "Café & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "cup" },
@@ -52,6 +53,7 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
   "Autor & Grill": [
     { name: "Autor & Grill", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },
     { name: "Brasas", desc: "Cortes madurados y cocina de autor al fuego vivo.", href: "/webs/autor-grill/cuvee-brasas-fuego.html", icon: "flame" },
+    { name: "Fuego Street", desc: "Street food: tacos, kebabs y burritos para llevar.", href: "/webs/autor-grill/fuego-street.html", icon: "flame" },
   ],
 };
 

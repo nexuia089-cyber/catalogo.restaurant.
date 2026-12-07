@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CUVÉE Italiano · Pasta fresca artesanal</title>
@@ -635,7 +636,7 @@ sw.addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)go(+b.datas
 timer=setTimeout(()=>go(1),DUR);
 document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden)timer=setTimeout(()=>go(cur+1),DUR)});
 const hero=$('#top');
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+hero.addEventListener('pointermove',e=>{const r=(hero?.getBoundingClientRect?.()??__R0);hero.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
 
 /* flour dust */
@@ -675,11 +676,11 @@ let ticking=false;
 function onScroll(){
   const y=scrollY,vh=innerHeight;
   nav.classList.toggle('solid',y>vh*.08);
-  $('.tabbar').classList.toggle('stuck',$('.tabbar').getBoundingClientRect().top<=70);
-  pend=pend.filter(el=>{const r=el.getBoundingClientRect();if(r.top<vh*.9&&r.bottom>0){el.classList.add('in');return false}return true});
+  $('.tabbar').classList.toggle('stuck',($('.tabbar')?.getBoundingClientRect?.()??__R0).top<=70);
+  pend=pend.filter(el=>{const r=(el?.getBoundingClientRect?.()??__R0);if(r.top<vh*.9&&r.bottom>0){el.classList.add('in');return false}return true});
   prog.style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-vh))})`;
-  if(!RM)par.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const d=(r.top+r.height/2-vh/2);el.style.transform=`translate3d(0,${(d*parseFloat(el.dataset.speed)).toFixed(1)}px,0)`});
-  const r=man.getBoundingClientRect();
+  if(!RM)par.forEach(el=>{const r=(el?.getBoundingClientRect?.()??__R0);if(r.bottom<-200||r.top>vh+200)return;const d=(r.top+r.height/2-vh/2);el.style.transform=`translate3d(0,${(d*parseFloat(el.dataset.speed)).toFixed(1)}px,0)`});
+  const r=(man?.getBoundingClientRect?.()??__R0);
   const p=clamp((vh*.82-r.top)/(r.height+vh*.25));
   const n=Math.round(p*words.length*1.1);
   words.forEach((w,i)=>w.classList.toggle('lit',i<n));
@@ -751,7 +752,7 @@ tabs.addEventListener('click',e=>{
   cat=t.dataset.k;filt='all';
   $$('.tab',tabs).forEach(b=>b.setAttribute('aria-selected',b===t));
   movePill();banner();swap(build);
-  if($('.tabbar').getBoundingClientRect().top<=72){const top=$('#banner').getBoundingClientRect().top+scrollY-150;scrollTo({top,behavior:RM?'auto':'smooth'})}
+  if(($('.tabbar')?.getBoundingClientRect?.()??__R0).top<=72){const top=($('#banner')?.getBoundingClientRect?.()??__R0).top+scrollY-150;scrollTo({top,behavior:RM?'auto':'smooth'})}
 });
 chipsEl.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;filt=(filt===c.dataset.f&&filt!=='all')?'all':c.dataset.f;swap(build)});
 tabs.addEventListener('keydown',e=>{
@@ -768,7 +769,7 @@ build();movePill();
 grid.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||RM)return;
   const c=e.target.closest('.card');if(!c)return;
-  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  const r=(c?.getBoundingClientRect?.()??__R0),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   c.style.setProperty('--ry',(x*5).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*5).toFixed(2)+'deg');
 });
 grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
@@ -904,7 +905,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
   (function f(){x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(f)})();
   document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor]');if(t){c.classList.add('big');c.textContent=t.dataset.cursor}else{c.classList.remove('big');c.textContent=''}});
   $$('[data-mag]').forEach(b=>{
-    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+    b.addEventListener('pointermove',e=>{const r=(b?.getBoundingClientRect?.()??__R0);b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
     b.addEventListener('pointerleave',()=>b.style.transform='');
   });
 }

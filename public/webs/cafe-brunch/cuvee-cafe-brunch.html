@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CUVÉE · Café &amp; Brunch</title>
@@ -615,7 +616,7 @@ const CONFIG = {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     top.classList.toggle('scrolled', scrollY > 8);
-    const r = res.getBoundingClientRect();
+    const r = (res?.getBoundingClientRect?.()??__R0);
     fab.classList.toggle('show', scrollY > innerHeight * .6 && !(r.top < innerHeight && r.bottom > 0));
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
