@@ -2,23 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PIZZAS, eur } from "./data";
-import { ING } from "./ingredients";
+import { ING, SPOTS } from "./ingredients";
 
 const N = PIZZAS.length;
 const mod = (i: number) => ((i % N) + N) % N;
-
-/**
- * Posición de los 6 ingredientes alrededor de la pizza activa:
- * [ángulo (grados), radio relativo, profundidad ("far" = desenfocado detrás, "near" = delante), tamaño].
- */
-const FLOAT_SLOTS: [number, number, "" | "far" | "near", number][] = [
-  [-162, 1.08, "", 96],
-  [-112, 1.02, "far", 70],
-  [-58, 1.0, "", 88],
-  [-8, 1.06, "near", 112],
-  [38, 1.0, "", 80],
-  [146, 1.04, "far", 66],
-];
 
 interface Props {
   /** true mientras hay un panel abierto: la mesa ignora rueda y teclado. */
@@ -31,7 +18,7 @@ interface Props {
   scroller: React.RefObject<HTMLDivElement | null>;
 }
 
-/** Portada de la pizzería: mesa giratoria con las 6 pizzas e ingredientes flotando según la pizza activa. */
+/** Portada de la pizzería: mesa giratoria con las 6 pizzas; los ingredientes de la pizza activa salen volando de ella. */
 export default function PizzaWheel({ locked, onMore, onMenu, scroller }: Props) {
   // idx es acumulado (puede pasar de 5 o bajar de 0) para que la mesa gire siempre por el camino corto.
   const [idx, setIdx] = useState(0);
@@ -40,20 +27,35 @@ export default function PizzaWheel({ locked, onMore, onMenu, scroller }: Props) 
   // Texto (nombre, número, precio) con un pequeño fundido al cambiar
   const [shown, setShown] = useState(0);
   const [swap, setSwap] = useState(false);
-  // Ingredientes flotantes: salen, se cambian y vuelven a entrar
-  const [floatK, setFloatK] = useState(0);
-  const [floatIn, setFloatIn] = useState(false);
+  // Ingredientes: vuelven a la pizza y desaparecen; después salen los de la nueva pizza.
+  // Mientras salen, una copia de la pizza (fcover) tapa el giro para que parezca que brotan de ella.
+  const [itemsK, setItemsK] = useState<number | null>(null);
+  const [go, setGo] = useState(false);
+  const [coverK, setCoverK] = useState(0);
+  const [coverOn, setCoverOn] = useState(false);
+  const first = useRef(true);
 
   useEffect(() => {
     setSwap(true);
-    setFloatIn(false);
     const t1 = setTimeout(() => { setShown(k); setSwap(false); }, 260);
+    return () => clearTimeout(t1);
+  }, [k]);
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
     let raf = 0;
-    const t2 = setTimeout(() => {
-      setFloatK(k);
-      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setFloatIn(true)); });
-    }, 350);
-    return () => { clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(raf); };
+    setGo(false);
+    setCoverOn(false);
+    timers.push(setTimeout(() => setItemsK(null), 400));
+    timers.push(setTimeout(() => {
+      setCoverK(k);
+      setCoverOn(true);
+      setItemsK(k);
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setGo(true)); });
+      timers.push(setTimeout(() => setCoverOn(false), 1500));
+    }, first.current ? 500 : 1150));
+    first.current = false;
+    return () => { timers.forEach(clearTimeout); cancelAnimationFrame(raf); };
   }, [k]);
 
   const stepBy = useCallback((d: number) => setIdx((i) => i + d), []);
@@ -167,30 +169,41 @@ export default function PizzaWheel({ locked, onMore, onMenu, scroller }: Props) 
         </div>
       </div>
 
-      {/* Ingredientes de la pizza activa flotando a su alrededor */}
-      <div className={`floaters${floatIn ? " in" : ""}`} aria-hidden>
-        {PIZZAS[floatK].floaters.map((t, i) => {
-          const [a, r, depth, sz] = FLOAT_SLOTS[i];
-          const rad = (a * Math.PI) / 180;
-          const size = `calc(var(--S) * ${(sz / 400).toFixed(3)})`;
-          return (
-            <div
-              key={`${floatK}-${i}`}
-              className={`fl ${depth}`}
-              style={{
-                left: `${50 + Math.cos(rad) * r * 29}%`,
-                top: `${50 + Math.sin(rad) * r * 29}%`,
-                width: size,
-                height: size,
-                "--d": `${(5 + i * 0.7).toFixed(1)}s`,
-                "--dl": `-${(i * 1.3).toFixed(1)}s`,
-                "--r0": `${((i * 47) % 360) - 90}deg`,
-              } as React.CSSProperties}
-            >
-              <svg viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: ING[t] }} />
-            </div>
-          );
-        })}
+      {/* Ingredientes reales de la pizza activa flotando a su alrededor */}
+      <div className="floaters" aria-hidden>
+        <div className={`fcover${coverOn ? " on" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={PIZZAS[coverK].image} alt="" />
+        </div>
+        {itemsK !== null &&
+          ING[itemsK].map((it, i) => {
+            const p = SPOTS[i];
+            const m = Math.max(it.w, it.h);
+            return (
+              <div
+                key={`${itemsK}-${i}`}
+                className={`fl${go ? " go" : ""}`}
+                style={{
+                  "--x": `${p.x}%`,
+                  "--y": `${p.y}%`,
+                  "--w": `calc(var(--S) * ${((p.s * it.w) / m).toFixed(3)})`,
+                  "--h": `calc(var(--S) * ${((p.s * it.h) / m).toFixed(3)})`,
+                  "--rot": `${p.r}deg`,
+                  "--b": `${p.b}px`,
+                  "--sd": `${i * 70}ms`,
+                  "--d": `${p.d}s`,
+                  "--dl": `${p.dl}s`,
+                  "--dx": `${p.dx}px`,
+                  "--dy": `${p.dy}px`,
+                  "--rr": `${p.rr}deg`,
+                  "--dir": p.dir,
+                } as React.CSSProperties}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={it.src} alt="" draggable={false} />
+              </div>
+            );
+          })}
       </div>
 
       <div className="h-info">

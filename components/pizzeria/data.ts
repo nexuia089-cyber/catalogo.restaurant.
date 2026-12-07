@@ -6,8 +6,6 @@ export interface Pizza {
   price: number;
   image: string;
   ingredients: string[];
-  /** Ingredientes que flotan alrededor de la pizza cuando está seleccionada (claves de ING). */
-  floaters: string[];
 }
 
 export interface Dish {
@@ -21,23 +19,17 @@ const img = (f: string) => `/images/pizzas/${f}.webp`;
 
 export const PIZZAS: Pizza[] = [
   { id: "p1", name: "Margherita", price: 11.5, image: img("margherita"),
-    ingredients: ["Tomate San Marzano DOP", "Mozzarella fior di latte", "Albahaca fresca", "Aceite de oliva virgen extra"],
-    floaters: ["basil", "mozz", "cherry", "basil", "mozz", "cherry"] },
+    ingredients: ["Tomate San Marzano DOP", "Mozzarella fior di latte", "Albahaca fresca", "Aceite de oliva virgen extra"] },
   { id: "p2", name: "Marinara", price: 9.5, image: img("marinara"),
-    ingredients: ["Tomate San Marzano DOP", "Ajo laminado", "Orégano de montaña", "Albahaca fresca", "Aceite de oliva"],
-    floaters: ["garlic", "oreg", "tomato", "garlic", "oreg", "oreg"] },
+    ingredients: ["Tomate San Marzano DOP", "Ajo laminado", "Orégano de montaña", "Albahaca fresca", "Aceite de oliva"] },
   { id: "p3", name: "Diavola", price: 13.5, image: img("diavola"),
-    ingredients: ["Tomate San Marzano DOP", "Mozzarella fior di latte", "Salami picante italiano", "Aceite de chile"],
-    floaters: ["pep", "chili", "flakes", "pep", "chili", "pep"] },
+    ingredients: ["Tomate San Marzano DOP", "Mozzarella fior di latte", "Salami picante italiano", "Aceite de chile"] },
   { id: "p4", name: "Quattro Formaggi", price: 13.9, image: img("quattro-formaggi"),
-    ingredients: ["Base blanca", "Mozzarella fior di latte", "Gorgonzola DOP", "Parmesano 24 meses", "Fontina"],
-    floaters: ["parm", "gorg", "corn", "parm", "corn", "gorg"] },
+    ingredients: ["Base blanca", "Mozzarella fior di latte", "Gorgonzola DOP", "Parmesano 24 meses", "Fontina"] },
   { id: "p5", name: "Prosciutto e Funghi", price: 13.5, image: img("prosciutto-funghi"),
-    ingredients: ["Tomate San Marzano DOP", "Mozzarella fior di latte", "Jamón cocido artesanal", "Champiñones frescos"],
-    floaters: ["mush", "prosc", "herb", "mush", "prosc", "herb"] },
+    ingredients: ["Tomate San Marzano DOP", "Mozzarella fior di latte", "Jamón cocido artesanal", "Champiñones frescos"] },
   { id: "p6", name: "Burrata e Prosciutto", price: 14.5, image: img("burrata-prosciutto"),
-    ingredients: ["Tomate San Marzano DOP", "Burrata de Apulia", "Prosciutto curado", "Rúcula", "Tomates cherry"],
-    floaters: ["ruc", "parm", "prosc", "ruc", "parm", "prosc"] },
+    ingredients: ["Tomate San Marzano DOP", "Burrata de Apulia", "Prosciutto curado", "Rúcula", "Tomates cherry"] },
 ];
 
 export const MENU: Record<string, Dish[]> = {

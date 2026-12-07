@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import CartPanel, { type Cart } from "./CartPanel";
 import { MENU, PIZZAS, eur } from "./data";
-import { ING_DEFS } from "./ingredients";
 import PizzaDrawer from "./PizzaDrawer";
 import PizzaWheel from "./PizzaWheel";
 import ReserveModal from "./ReserveModal";
@@ -70,10 +69,6 @@ export default function Pizzeria() {
 
   return (
     <div className="pz" ref={root}>
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
-        <defs dangerouslySetInnerHTML={{ __html: ING_DEFS }} />
-      </svg>
-
       {/* Barra superior: MENÚ, UBICACIÓN y CONTÁCTANOS */}
       <header className={scrolled ? "scrolled" : ""}>
         <a href="#pizzas" className="brand" aria-label="CUVÉE, inicio" onClick={(e) => { e.preventDefault(); goTo("pizzas"); }}>
