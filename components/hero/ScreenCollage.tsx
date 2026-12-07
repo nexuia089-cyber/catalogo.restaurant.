@@ -38,6 +38,7 @@ const SHOTS: Shot[] = [
 ];
 
 const ASPECT = 0.625; // alto / ancho de cada portada
+const GROW = 1.06; // tarjetas un poco más grandes que en la versión anterior
 
 /** Imagen con fondo de respaldo: si no carga, se queda el degradado en lugar de un icono roto. */
 function Photo({ src, className }: { src: string; className?: string }) {
@@ -55,7 +56,7 @@ function MiniNav() {
       <span className="font-serif tracking-wider text-cream" style={{ fontSize: "1.7cqw" }}>CUVÉE</span>
       <span className="flex gap-[1.4cqw]">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="h-[0.35cqw] w-[2.6cqw] rounded-full bg-cream/50" />
+          <span key={i} className="h-[0.35cqw] w-[2.6cqw] self-center rounded-full bg-cream/50" />
         ))}
         <span className="h-[1cqw] w-[3cqw] rounded-[0.2cqw] bg-[#c98b5a]" />
       </span>
@@ -92,6 +93,7 @@ export default function ScreenCollage() {
       style={{ perspective: "1600px", containerType: "inline-size" }}
     >
       {SHOTS.map((s, i) => {
+        const w = +(s.w * GROW).toFixed(1);
         const isHover = hover === s.id;
         const dimmed = hover !== null && !isHover;
         const rz = isHover ? s.rz * 0.6 : s.rz; // se endereza un poco al elevarse
@@ -104,10 +106,10 @@ export default function ScreenCollage() {
             style={{
               left: `${s.cx}%`,
               top: `${s.cy}%`,
-              width: `${s.w}%`,
+              width: `${w}%`,
               // Los márgenes en % se miden contra el ancho del contenedor: centran la tarjeta en (cx, cy).
-              marginLeft: `${-s.w / 2}%`,
-              marginTop: `${-(s.w * ASPECT) / 2}%`,
+              marginLeft: `${-w / 2}%`,
+              marginTop: `${-(w * ASPECT) / 2}%`,
               aspectRatio: `${1 / ASPECT}`,
               zIndex: isHover ? 10 : s.z,
               animationDelay: `${i * -1.7}s`,

@@ -13,12 +13,13 @@
 html { scroll-behavior: smooth; }
 
 /* Tamaños del hero ligados a la altura de la ventana para que en escritorio todo quepa en 100dvh. */
-.collage-size { width: min(100%, 700px); }
-.seal-size { width: 7rem; height: 7rem; }
+.collage-size { width: min(100%, 760px); }
+.seal-size { width: 8.5rem; height: 8.5rem; }
 @media (min-width: 1024px) {
-  /* alto disponible ≈ 100dvh − nav − sello − márgenes (≈ 15rem) */
-  .collage-size { width: min(100%, 700px, calc((100dvh - 15rem) * 1.09)); }
-  .seal-size { width: clamp(5rem, 16dvh, 9rem); height: clamp(5rem, 16dvh, 9rem); }
+  /* Tarjetas más grandes: el collage puede ocupar más alto de la ventana */
+  .collage-size { width: min(100%, 840px, calc((82dvh - 4.5rem) * 1.09)); }
+  /* Sello más grande */
+  .seal-size { width: clamp(6.5rem, 18dvh, 10.5rem); height: clamp(6.5rem, 18dvh, 10.5rem); }
 }
 body { background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans); }
 
@@ -43,7 +44,16 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .seal-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
+/* Iluminación de la portada: resplandor rubí que "respira" */
+@keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+.hero-glow { animation: breathe 12s ease-in-out infinite; }
+
+/* Tipografía dinámica del titular CUVÉE */
+.big-v { font-style: italic; color: var(--color-ruby-bright); letter-spacing: -0.04em; text-shadow: 0 0 38px rgba(232, 64, 95, 0.35); }
+.big-e { font-weight: 300; color: transparent; -webkit-text-stroke: 1.5px rgba(241, 233, 218, 0.9); paint-order: stroke; }
+@supports not (-webkit-text-stroke: 1px) { .big-e { color: rgba(241, 233, 218, 0.75); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .float-card, .seal-ring, .seal-dot { animation: none; }
+  .float-card, .seal-ring, .seal-dot, .hero-glow { animation: none; }
   html { scroll-behavior: auto; }
 }
