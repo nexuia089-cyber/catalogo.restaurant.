@@ -13,12 +13,13 @@
 html { scroll-behavior: smooth; }
 
 /* Tamaños del hero ligados a la altura de la ventana para que en escritorio todo quepa en 100dvh. */
-.collage-size { width: min(100%, 700px); }
-.seal-size { width: 7rem; height: 7rem; }
+.collage-size { width: min(100%, 760px); }
+.seal-size { width: 8.5rem; height: 8.5rem; }
 @media (min-width: 1024px) {
-  /* alto disponible ≈ 100dvh − nav − sello − márgenes (≈ 15rem) */
-  .collage-size { width: min(100%, 700px, calc((100dvh - 15rem) * 1.09)); }
-  .seal-size { width: clamp(5rem, 16dvh, 9rem); height: clamp(5rem, 16dvh, 9rem); }
+  /* Tarjetas más grandes: el collage puede ocupar más alto de la ventana */
+  .collage-size { width: min(100%, 840px, calc((82dvh - 4.5rem) * 1.09)); }
+  /* Sello más grande */
+  .seal-size { width: clamp(6.5rem, 18dvh, 10.5rem); height: clamp(6.5rem, 18dvh, 10.5rem); }
 }
 body { background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans); }
 
@@ -43,7 +44,35 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .seal-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
+/* Iluminación de la portada: resplandor rubí que "respira" */
+@keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+.hero-glow { animation: breathe 12s ease-in-out infinite; }
+
+/* Tipografía dinámica del titular CUVÉE */
+.big-v { font-style: italic; color: var(--color-ruby-bright); letter-spacing: -0.04em; text-shadow: 0 0 38px rgba(232, 64, 95, 0.35); }
+.big-e { font-weight: 300; color: transparent; -webkit-text-stroke: 1.5px rgba(241, 233, 218, 0.9); paint-order: stroke; }
+@supports not (-webkit-text-stroke: 1px) { .big-e { color: rgba(241, 233, 218, 0.75); } }
+
+/* Miniaturas vivas de la vista de categoría: iframe 1440×900 escalado; detrás, pulso + shimmer hasta que carga */
+.cat-screen {
+  position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #12100e;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9); isolation: isolate; clip-path: inset(0 round 10px);
+}
+.cat-screen iframe {
+  position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0;
+  transform-origin: 0 0; pointer-events: none; background: transparent;
+}
+.cat-screen::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(241, 233, 218, 0.07) 50%, transparent 75%) 0 0 / 250% 100% no-repeat,
+    radial-gradient(ellipse at 50% 45%, rgba(179, 32, 58, 0.1), transparent 65%);
+  animation: shimmer 1.6s ease-in-out infinite, cat-pulse 2.4s ease-in-out infinite; transition: opacity 0.2s ease;
+}
+.cat-screen.is-live::before { animation: none; opacity: 0; }
+@keyframes shimmer { from { background-position: 150% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
+@keyframes cat-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .float-card, .seal-ring, .seal-dot { animation: none; }
+  .float-card, .seal-ring, .seal-dot, .hero-glow, .cat-screen::before { animation: none; }
   html { scroll-behavior: auto; }
 }

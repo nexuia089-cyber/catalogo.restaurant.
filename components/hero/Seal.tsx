@@ -1,6 +1,6 @@
 /**
  * Sello circular. El anillo de texto (SVG textPath) gira despacio; "CUVÉE" queda fijo.
- * Va en flujo normal bajo el collage, en la esquina inferior derecha: nunca toca las portadas.
+ * Va bajo el collage, en la esquina inferior derecha, con un leve halo rubí.
  */
 export default function Seal() {
   const text = "EDICIÓN ÚNICA · LISTA PARA USAR · ";
@@ -8,7 +8,7 @@ export default function Seal() {
     <div
       aria-label="CUVÉE. Edición única, lista para usar"
       role="img"
-      className="pointer-events-none seal-size shrink-0 -rotate-12"
+      className="pointer-events-none seal-size shrink-0 -rotate-12 drop-shadow-[0_0_22px_rgba(232,64,95,0.22)]"
     >
       <svg viewBox="0 0 200 200" className="h-full w-full">
         <defs>

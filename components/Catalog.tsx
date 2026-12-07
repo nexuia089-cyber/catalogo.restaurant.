@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import CategoryCarousel from "./CategoryCarousel";
-import RestoreButton from "./RestoreButton";
+import { Info } from "lucide-react";
 
 const KEY = "carousel-index";
 
 /**
  * Vista del catálogo: una sola pantalla fija (sin scroll).
- * Encabezado centrado + carrusel infinito de categorías + botón discreto de restaurar (demo).
+ * Encabezado centrado + carrusel infinito de categorías + aviso de contenido de ejemplo.
  */
 export default function Catalog() {
   const [active, setActive] = useState(0);
@@ -39,9 +39,12 @@ export default function Catalog() {
         </div>
       </div>
 
-      <div className="pb-3 text-center">
-        <RestoreButton />
-      </div>
+      <p role="note" className="mx-auto flex max-w-[46rem] items-start justify-center gap-2.5 px-6 pb-3.5 text-left text-[13px] leading-normal text-[#a89f92]">
+        <Info size={16} aria-hidden className="mt-0.5 shrink-0 text-ruby-bright" />
+        <span>
+          <b className="font-medium text-cream">Todo el contenido mostrado es de ejemplo.</b> Cada página se adapta por completo a cada restaurante: nombre, carta, fotos, precios, horarios y contacto.
+        </span>
+      </p>
     </section>
   );
 }

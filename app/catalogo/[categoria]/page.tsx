@@ -1,12 +1,15 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import CategoryWebs from "@/components/CategoryWebs";
-import SiteNav from "@/components/SiteNav";
-import { CATEGORIES, categorySlug, getCategory } from "@/lib/catalog";
+import CategoryView from "@/components/CategoryView";
+import { CATEGORIES, CATEGORY_PAGES, categorySlug, getCategory } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ categoria: categorySlug(c) }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
+  const category = getCategory((await params).categoria);
+  return { title: category ? `CUVÉE · ${category}` : "CUVÉE · Categoría" };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ categoria: string }> }) {
@@ -15,14 +18,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!category) notFound();
 
   return (
-    <main className="min-h-dvh bg-ink pb-20">
-      <SiteNav />
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-10 md:px-14">
-        <Link href="/catalogo" className="inline-flex items-center gap-2 text-sm text-ruby transition hover:text-cream">
-          <ArrowLeft size={16} /> Volver al catálogo
-        </Link>
-      </div>
-      <CategoryWebs category={category} />
-    </main>
+    <div className="min-h-dvh bg-ink">
+      <CategoryView name={category} pages={CATEGORY_PAGES[category]} />
+    </div>
   );
 }
