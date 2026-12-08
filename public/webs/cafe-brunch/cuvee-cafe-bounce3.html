@@ -114,7 +114,7 @@ footer b{font-family:var(--disp);letter-spacing:-.01em;font-size:15px;opacity:1}
         <li><span>Lunes – Viernes</span><b data-cfg="h1">7:30 – 19:00</b></li>
         <li><span>Sábado</span><b data-cfg="h2">8:30 – 20:00</b></li>
         <li><span>Domingo</span><b data-cfg="h3">9:00 – 15:00</b></li></ul></div>
-      <div class="row"><h4>Contacto</h4><p><b data-cfg="tel">+34 600 000 000</b><br><span data-cfg="mail">hola@cuveecafe.example</span><br><span data-cfg="ig">@bouncecafe</span></p></div>
+      <div class="row"><h4>Contacto</h4><p><b data-cfg="tel">+34 600 000 000</b><br><span data-cfg="mail">hola@cuveecafe.example</span><br><span data-cfg="ig">@cuveecafe</span></p></div>
       <a class="go" id="go" target="_blank" rel="noopener" href="#">Cómo llegar en Google Maps ↗</a></div>
     <div class="map rv"><div class="ph2"><span>📍</span>Abrir ubicación en Google Maps</div><iframe id="mapf" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="mapchip" id="mapl" target="_blank" rel="noopener" href="#">Abrir mapa ↗</a></div>
   </div>
@@ -127,7 +127,7 @@ const CONFIG={
   brand:"CUVÉE",
   h1:"7:30 – 19:00",h2:"8:30 – 20:00",h3:"9:00 – 15:00",
   addr:"Calle del Grano 12<br>28001 Madrid",
-  mail:"hola@cuveecafe.example",tel:"+34 600 000 000",ig:"@bouncecafe"
+  mail:"hola@cuveecafe.example",tel:"+34 600 000 000",ig:"@cuveecafe"
 };
 document.title=CONFIG.brand+" · CUVÉE";
 document.querySelectorAll('[data-cfg]').forEach(e=>{const v=CONFIG[e.dataset.cfg];if(v!=null)e.innerHTML=v});
