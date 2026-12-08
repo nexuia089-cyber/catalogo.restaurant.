@@ -38,24 +38,26 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "Pizza napoletana", desc: "Mesa giratoria de pizzas con sus ingredientes flotando, carta y reservas.", href: "/pizzeria", icon: "pizza" },
   ],
   Asiático: [
-    { name: "Cocina asiática", desc: "Sushi, robata y cocina de autor, con reservas en línea.", href: "/webs/asiatico/index.html", icon: "bowl" },
+    { name: "Alta cocina asiática", desc: "Cocina asiática de autor, con carta y reservas.", href: "/webs/asiatico/asi.html", icon: "bowl" },
+    { name: "Cocina asiática", desc: "Sushi, robata y cocina de autor, con reservas en línea.", href: "/webs/asiatico/asia.html", icon: "bowl" },
     { name: "Asiático", desc: "Dim sum, sushi, ramen, woks, cócteles y sake.", href: "/webs/asiatico/asiatico.html", icon: "chopsticks" },
   ],
   Postres: [
+    { name: "Postres", desc: "Bar de postres fundentes, con carta y pedidos.", href: "/webs/postres/cuvee-postres.html", icon: "berry" },
     { name: "CUVÉE Fruit", desc: "Helados y postres fríos con fruta de temporada, sin atajos.", href: "/webs/postres/cuvee-fruit-postres2.html", icon: "berry" },
     { name: "Gelateria", desc: "Helado artesanal cada mañana, sorbetes, conos y toppings.", href: "/webs/postres/cuvee-heladeria.html", icon: "cone" },
-    { name: "Velours", desc: "Bar de postres fundentes, con carta y pedidos.", href: "/webs/postres/velours-postres.html", icon: "berry" },
   ],
   "Café & Brunch": [
-    { name: "Café & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "cup" },
-    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/index.html", icon: "croissant" },
+    { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup" },
+    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/brunch-matcha.html", icon: "croissant" },
   ],
   "Autor & Grill": [
     { name: "Autor & Grill", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },
     { name: "Brasas", desc: "Cortes madurados y cocina de autor al fuego vivo.", href: "/webs/autor-grill/cuvee-brasas-fuego.html", icon: "flame" },
-    { name: "Fuego Street", desc: "Street food: tacos, kebabs y burritos para llevar.", href: "/webs/autor-grill/fuego-street.html", icon: "flame" },
+    { name: "Street food", desc: "Tacos, kebabs y burritos para llevar.", href: "/webs/autor-grill/cuvee-street-food.html", icon: "flame" },
   ],
 };
+
 
 export interface Site {
   slug: string;

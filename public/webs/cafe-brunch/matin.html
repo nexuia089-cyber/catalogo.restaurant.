@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUVÉE · Café &amp; Brunch — Café de especialidad y horneados artesanales</title>
+<meta name="claude:search" content="CUVÉE Café &amp; Brunch, a specialty coffee shop and artisan bakery landing page. Scroll through parallax photo story, explore an interactive menu with four categories and expandable subcategories with product cards, then see opening hours, contact bento grid, social pills and a map. Warm cream, espresso brown and terracotta editorial design.">
+<meta name="description" content="CUVÉE · Café &amp; Brunch: cafetería de especialidad y horneados artesanales.">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#FAF5EE;--espresso:#2B1D14;--caramelo:#B8734B;--arena:#EFE5D8;--line:rgba(43,29,20,.14);--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--espresso);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+em{font-style:italic;color:var(--caramelo);font-weight:300}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramelo);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:99px;background:var(--espresso);color:var(--crema);font-weight:500;font-size:.9rem;border:1px solid var(--espresso);cursor:pointer;transition:.25s;font-family:var(--sans)}
+.btn:hover{background:var(--caramelo);border-color:var(--caramelo)}
+.btn.ghost{background:transparent;color:var(--espresso)}
+.btn.ghost:hover{background:var(--espresso);color:var(--crema)}
+/* NAV */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+.top.solid{background:rgba(250,245,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.6rem;letter-spacing:.18em;font-weight:500}
+.logo small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;color:var(--caramelo);margin-top:-.2rem}
+.nav{display:flex;align-items:center;gap:1.6rem;font-size:.78rem;letter-spacing:.16em;font-weight:500}
+.nav a:not(.btn):hover{color:var(--caramelo)}
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem 6vw;gap:1.6rem}
+.hero h1{font-size:clamp(3rem,6.4vw,6rem)}
+.hero h1 .s{font-family:var(--sans);font-weight:500;font-size:.28em;letter-spacing:.3em;display:block;margin-bottom:1rem;color:var(--caramelo)}
+.hero p.l{max-width:30rem;font-size:1.08rem;opacity:.85}
+.hero p.l i{font-family:var(--serif);font-size:1.2em}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-img{position:relative;overflow:hidden;background:var(--arena)}
+.hero-img img{position:absolute;inset:-6% 0;width:100%;height:112%;will-change:transform}
+.hero-img .tag{position:absolute;left:1.5rem;bottom:1.5rem;background:var(--crema);padding:.6rem 1.1rem;border-radius:99px;font-size:.78rem;display:flex;gap:.5rem;align-items:center}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:#5c8a4a;box-shadow:0 0 0 0 rgba(92,138,74,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px transparent}}
+/* SCROLL STORY */
+.story{padding:6rem 0}
+.row{max-width:1180px;margin:0 auto 7rem;padding:0 1.5rem;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.row.flip{grid-template-columns:1fr 1.1fr}.row.flip .ph{order:2}
+.ph{overflow:hidden;border-radius:240px 240px 8px 8px;aspect-ratio:4/5;background:var(--arena)}
+.row.flip .ph{border-radius:8px 8px 240px 240px}
+.ph{position:relative}.ph img{position:absolute;left:0;top:-10%;width:100%;height:120%;will-change:transform}
+.row h2{font-size:clamp(2rem,4vw,3.4rem);margin:.8rem 0 1rem}
+.row p{max-width:26rem;opacity:.85}
+.quote{text-align:center;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.8rem,4.4vw,3.6rem);max-width:900px;margin:0 auto 7rem;padding:0 1.5rem;line-height:1.2}
+.quote b{font-weight:500;font-style:normal;color:var(--caramelo)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1180px;margin:0 auto 7rem;padding:0 1.5rem}
+.strip div{overflow:hidden;border-radius:8px;aspect-ratio:3/4}
+.strip div:nth-child(2){margin-top:3rem}
+.strip img{width:100%;height:100%}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}
+.rv.in{opacity:1;transform:none}
+/* MENU */
+.menu{background:var(--arena);padding:6rem 1.5rem}
+.wrap{max-width:1180px;margin:auto}
+.menu h2,.visit h2{font-size:clamp(2.2rem,5vw,4rem);margin:.6rem 0 2.5rem}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.cat{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;color:#fff;text-align:left;background:var(--espresso);padding:0;transition:.3s}
+.cat img{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s;opacity:.85}
+.cat:hover img{transform:scale(1.07)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(43,29,20,.85))}
+.cat span{position:absolute;left:1.2rem;right:1.2rem;bottom:1.1rem;z-index:2;font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+.cat span i{display:block;font-family:var(--sans);font-style:normal;font-size:.7rem;letter-spacing:.18em;opacity:.8;margin-top:.4rem}
+.cat.on{border-color:var(--caramelo);box-shadow:0 12px 30px rgba(43,29,20,.3)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.panel.open{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.subs{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0 1.2rem}
+.sub{padding:.55rem 1.2rem;border-radius:99px;border:1px solid var(--espresso);background:transparent;cursor:pointer;font:500 .85rem var(--sans);color:var(--espresso);transition:.2s}
+.sub.on,.sub:hover{background:var(--espresso);color:var(--crema)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem;padding-bottom:.5rem}
+.card{background:var(--crema);border-radius:10px;overflow:hidden;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.card img{width:100%;aspect-ratio:4/3;background:var(--arena)}
+.card div{padding:1rem 1.1rem 1.2rem}
+.card h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;line-height:1.2}
+.card p{font-size:.84rem;opacity:.75;margin:.35rem 0 .7rem}
+.card b{font-weight:600;color:var(--caramelo)}
+/* BENTO */
+.visit{padding:6rem 1.5rem}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:1rem}
+.bx{background:var(--arena);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;overflow:hidden;position:relative}
+.bx h3{font-size:1.5rem}
+.bx.hrs{grid-column:span 2;grid-row:span 2;background:var(--espresso);color:var(--crema)}
+.bx.hrs h3 em{color:#e0a47f}
+.bx.photo{grid-column:span 2;padding:0;min-height:200px}
+.bx.photo img{position:absolute;inset:0;width:100%;height:100%}
+.bx.photo span{position:absolute;left:1rem;bottom:1rem;background:var(--crema);padding:.35rem .9rem;border-radius:99px;font-size:.75rem}
+.bx.wide{grid-column:span 2}
+.bx small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramelo);font-weight:600}
+.bx a.v{font-family:var(--serif);font-size:1.25rem}
+.hrs ul{list-style:none;font-size:.95rem}
+.hrs li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid rgba(250,245,238,.15)}
+.hrs li.today{color:#e8b896;font-weight:600}
+.hrs li.today::after{content:"HOY";font-size:.6rem;letter-spacing:.15em;background:var(--caramelo);color:#fff;padding:.1rem .5rem;border-radius:99px;margin-left:.6rem;align-self:center}
+.hrs li span:first-child{flex:1}
+.state{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;background:rgba(250,245,238,.12);padding:.35rem .9rem;border-radius:99px;width:max-content}
+.state.closed .dot{background:#c0553a;animation:none}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.pill{padding:.6rem 1.2rem;border-radius:99px;background:var(--crema);font-size:.88rem;font-weight:500;border:1px solid var(--line);transition:.2s}
+.pill:hover{background:var(--caramelo);color:#fff;border-color:var(--caramelo)}
+.mapbox{margin-top:1rem;border-radius:16px;overflow:hidden;position:relative;background:var(--arena);height:440px}
+.mapbox iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.9)}
+.mapbox .btn{position:absolute;right:1rem;bottom:1rem}
+footer{border-top:1px solid var(--line);padding:2.5rem 1.5rem;text-align:center;font-size:.8rem;opacity:.8}
+footer a{color:var(--caramelo);font-weight:600}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .hero-img{order:-1;height:62vh}
+ .hero-txt{padding:3rem 1.5rem 4rem}
+ .row,.row.flip{grid-template-columns:1fr;gap:1.8rem;margin-bottom:4.5rem}
+ .row.flip .ph{order:0}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ .bento{grid-template-columns:1fr 1fr}
+ .bx.hrs,.bx.photo,.bx.wide{grid-column:span 2}
+ .nav a:not(.btn){display:none}
+ .strip div:nth-child(2){margin-top:1.5rem}
+}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.bx.hrs,.bx.photo,.bx.wide{grid-column:auto}.mapbox{height:340px}.cat span{font-size:1.3rem}.strip{gap:.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+body{background:#F3EAE0}
+.hero{background:#F3EAE0}
+.bg-arena{background:#E8DAC8}.bg-crema{background:#F3EAE0}.bg-dark{background:#2B1D14;color:#F3EAE0}
+.bg-arena,.bg-crema,.bg-dark{padding:5rem 0 1rem}
+.story{padding:0}
+.row{margin-bottom:4rem}
+.quote{margin-bottom:4rem}
+.bg-dark em,.bg-dark .quote b{color:#C47D52}
+.bg-dark .box{background:rgba(243,234,224,.06);border-color:rgba(196,125,82,.45)}
+.bg-dark .ph{border-color:#C47D52}
+.bg-dark .strip{margin-bottom:4rem}
+.box{position:relative;background:#F3EAE0;border:1px solid rgba(184,115,75,.35);border-radius:18px;padding:2.4rem 2.2rem;overflow:hidden}
+.bg-arena .box{background:#F3EAE0}.bg-crema .box{background:#E8DAC8}
+.box>*{position:relative}
+.box .wm{position:absolute;right:.8rem;top:-1.2rem;font-family:var(--serif);font-weight:300;font-size:9rem;line-height:1;color:rgba(184,115,75,.13);pointer-events:none}
+.box h2{margin:.6rem 0 1rem}
+.box hr{border:0;height:1px;background:#C47D52;width:3.5rem;margin:0 0 1rem}
+.box p{max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.chips span{font-size:.72rem;letter-spacing:.08em;padding:.3rem .8rem;border:1px solid #C47D52;border-radius:99px;color:#C47D52;font-weight:500}
+.ph{border:2px solid rgba(196,125,82,.6);padding:0}
+.ph .badge{position:absolute;z-index:2;left:50%;bottom:1.2rem;transform:translateX(-50%);font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;background:#F3EAE0;color:#2B1D14;padding:.4rem 1rem;border-radius:99px;border:1px solid #C47D52;white-space:nowrap}
+.row.flip .ph .badge{bottom:auto;top:1.2rem}
+.menu{background:#E8DAC8}
+.menu .card{background:#F3EAE0}
+.visit{background:#F3EAE0}
+.bx{background:#E8DAC8}
+/* cursor */
+.cur,.cur-dot{position:fixed;left:0;top:0;z-index:999;pointer-events:none;border-radius:50%;display:none}
+.cur{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #C47D52;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#C47D52}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(196,125,82,.22);border-color:rgba(196,125,82,.5)}
+@media(hover:hover) and (pointer:fine){.has-cur .cur,.has-cur .cur-dot{display:block}}
+@media(max-width:900px){.box{padding:1.8rem 1.4rem}.box .wm{font-size:6rem}.bg-arena,.bg-crema,.bg-dark{padding-top:3rem}.row{margin-bottom:3rem}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
+<header class="top" id="top"><div class="top-in">
+  <a class="logo" href="#inicio">CUVÉE<small>Café &amp; Brunch</small></a>
+  <nav class="nav"><a href="#menu">MENÚ</a><a href="#ubicacion">UBICACIÓN</a><a class="btn" href="#ubicacion">Reservar mesa</a></nav>
+</div></header>
+
+<section class="hero" id="inicio">
+  <div class="hero-txt">
+    <h1><span class="s">CAFÉ DE ESPECIALIDAD · HORNEADOS</span>Mañanas <em>lentas</em>, café <em>recién</em> molido.</h1>
+    <p class="l">En CUVÉE el grano se muele al momento, el horno se enciende de madrugada y nadie tiene prisa. Ven por un espresso, quédate por un <i>croissant</i> todavía tibio.</p>
+    <div class="cta"><a class="btn" href="#menu">Ver el menú</a><a class="btn ghost" href="#ubicacion">Cómo llegar</a></div>
+  </div>
+  <div class="hero-img">
+    <img data-par="0.12" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1400&q=80" alt="Espresso cayendo en una taza desde la máquina">
+    <div class="tag"><span class="dot"></span> Espresso recién extraído</div>
+  </div>
+</section>
+
+<section class="story">
+ <div class="bg-arena">
+  <div class="row"><div class="ph rv l"><img data-par="0.08" src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=1000&q=80" alt="Latte art en taza blanca"><em class="badge">Latte art</em></div>
+    <div class="box rv r"><b class="wm" aria-hidden="true">01</b><span class="eyebrow">01 · La taza</span><h2>Un corazón de <em>espuma</em> para empezar.</h2><hr><p>Leche texturizada con calma, espresso de tueste medio y un dibujo que dura lo que tarda en enfriarse la conversación.</p><div class="chips"><span>Tueste medio</span><span>Leche entera o vegetal</span><span>07:30 AM</span></div></div></div>
+
+  <p class="quote rv">“El buen café no se bebe: <b>se espera</b>, se huele y luego se agradece.”</p>
+ </div>
+ <div class="bg-crema">
+  <div class="row flip"><div class="ph rv r"><img data-par="0.08" src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1000&q=80" alt="Granos de café tostados"><em class="badge">Origen</em></div>
+    <div class="box rv l"><b class="wm" aria-hidden="true">02</b><span class="eyebrow">02 · El grano</span><h2>Tostado de <em>origen</em>, molido al instante.</h2><hr><p>Trabajamos con pequeños productores y tostamos en lotes cortos. Cada grano se muele justo antes de caer en tu taza.</p><div class="chips"><span>Lotes cortos</span><span>Origen único</span><span>Molido al momento</span></div></div></div>
+
+ </div>
+ <div class="bg-dark">
+  <div class="row"><div class="ph rv l"><img data-par="0.08" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=80" alt="Croissants recién horneados"><em class="badge">Recién horneado</em></div>
+    <div class="box rv r"><b class="wm" aria-hidden="true">03</b><span class="eyebrow">03 · El horno</span><h2>Croissants que <em>crujen</em> al partirse.</h2><hr><p>Masa madre, mantequilla de verdad y paciencia. Salen del horno antes de que abra la puerta.</p><div class="chips"><span>Masa madre</span><span>48h de fermentación</span><span>06:00 AM</span></div></div></div>
+
+  <p class="quote rv">Pan caliente, <b>luz de mañana</b> y una mesa junto a la ventana.</p>
+  <div class="strip">
+    <div class="rv"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80" alt="Interior de la cafetería"></div>
+    <div class="rv"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80" alt="Café frío con hielo"></div>
+    <div class="rv"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80" alt="Ambiente del local"></div>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu"><div class="wrap">
+  <span class="eyebrow">El menú</span>
+  <h2>Elige un <em>rincón</em> de la carta.</h2>
+  <div class="cats" id="cats"></div>
+  <div class="panel" id="panel"><div>
+    <div class="subs" id="subs"></div>
+    <div class="cards" id="cards"></div>
+  </div></div>
+</div></section>
+
+<section class="visit" id="ubicacion"><div class="wrap">
+  <span class="eyebrow">Horarios · Redes · Ubicación</span>
+  <h2>Pasa cuando <em>quieras</em>.</h2>
+  <div class="bento">
+    <div class="bx hrs"><div><h3>Horarios de <em>hoy</em></h3></div><div class="state" id="state"><span class="dot"></span><span id="stateTxt">…</span></div><ul id="hours"></ul></div>
+    <div class="bx"><small>Teléfono</small><a class="v" href="tel:+34910000000">+34 910 000 000</a></div>
+    <div class="bx"><small>Correo</small><a class="v" href="mailto:hola@cuvee.cafe">hola@cuvee.cafe</a></div>
+    <div class="bx photo"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80" alt="Fachada y barra de CUVÉE"><span>Calle del Grano 12, Madrid</span></div>
+    <div class="bx wide"><small>Síguenos</small><div class="pills">
+      <a class="pill" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a class="pill" href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      <a class="pill" href="https://wa.me/34910000000" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="pill" href="https://ubereats.com" target="_blank" rel="noopener">Uber Eats</a></div></div>
+  </div>
+  <div class="mapbox">
+    <iframe title="Mapa de CUVÉE" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+del+Grano+12+Madrid&output=embed"></iframe>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Calle+del+Grano+12+Madrid">Abrir ruta</a>
+  </div>
+</div></section>
+
+<footer><a href="index.html">CUVÉE · Café &amp; Brunch</a> · Café de especialidad y horneados artesanales · © 2026</footer>
+
+<script>
+(function(){
+var U=function(id,w){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+(w||700)+'&q=75'};
+var FALLBACK=U('1495474472287-4d71bcdd2085',700);
+var MENU=[
+ {n:'Bebidas Calientes',img:'1509042239860-f550ce710b93',subs:{
+  'Espresso':[['Espresso','Doble shot de tueste medio','2,40','1514432324607-a09d9b4aefdd'],['Cortado','Espresso y un toque de leche','2,80','1447933601403-0c6688de566e']],
+  'Con leche':[['Flat White','Doble espresso, leche sedosa','3,80','1517256064527-09c73fc73e38'],['Cappuccino','Espresso, leche y espuma densa','3,60','1461023058943-07fcbe16d735']],
+  'Infusiones':[['Chai especiado','Té negro, canela, cardamomo, leche','4,20','1497935586351-b67a49e012bf']]}},
+ {n:'Bebidas Frías',img:'1556679343-c7306c1976bc',subs:{
+  'Iced Coffee':[['Iced Latte','Espresso, leche fría y hielo','4,20','1556679343-c7306c1976bc'],['Cold Brew','Infusión en frío 18 h','4,00','1461023058943-07fcbe16d735']],
+  'Matcha & Té frío':[['Iced Matcha Latte','Matcha ceremonial y leche','4,90','1515823064-d6e0c04616a7']],
+  'Smoothies':[['Smoothie de frutos rojos','Fresa, arándano, yogur, miel','5,20','1505252585461-04db1eb84625']]}},
+ {n:'Horneados',img:'1555507036-ab1f4038808a',subs:{
+  'Croissants':[['Croissant de mantequilla','Masa madre, 48 h de reposo','2,60','1555507036-ab1f4038808a'],['Pain au chocolat','Chocolate negro 70 %','3,00','1509440159596-0249088772ff']],
+  'Panes':[['Tostada de masa madre','Aguacate, huevo, aceite de oliva','7,50','1509440159596-0249088772ff']]}},
+ {n:'Postres',img:'1578985545062-69928b1d9587',subs:{
+  'Tartas':[['Tarta de queso','Horneada, base de galleta','5,20','1578985545062-69928b1d9587'],['Tarta de zanahoria','Nueces y frosting de queso','5,00','1565958011703-44f9829ba187']],
+  'Dulces':[['Cookie de chocolate','Mantequilla dorada, sal en escamas','2,80','1558961363-fa8fdf82db35'],['Donut glaseado','Masa brioche, glaseado de vainilla','3,20','1551024601-bec78aea704b']]}}
+];
+var $=function(id){return document.getElementById(id)};
+function img(id,alt,w){var i=new Image();i.loading='lazy';i.alt=alt;i.src=U(id,w);i.onerror=function(){i.onerror=null;i.src=FALLBACK};return i}
+
+/* ---- menú ---- */
+var cats=$('cats'),panel=$('panel'),subs=$('subs'),cards=$('cards'),cur=-1;
+if(cats&&panel&&subs&&cards){
+ MENU.forEach(function(c,i){
+  var b=document.createElement('button');b.className='cat';b.type='button';
+  b.appendChild(img(c.img,c.n));
+  var s=document.createElement('span');s.innerHTML=c.n+'<i>VER CARTA +</i>';b.appendChild(s);
+  b.onclick=function(){
+   if(cur===i){cur=-1;panel.classList.remove('open');b.classList.remove('on');return}
+   cur=i;[].forEach.call(cats.children,function(x){x.classList.remove('on')});b.classList.add('on');
+   renderSubs(c);panel.classList.add('open');
+   setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'nearest'})},300);
+  };
+  cats.appendChild(b);
+ });
+}
+function renderSubs(c){
+ subs.innerHTML='';var keys=Object.keys(c.subs);
+ keys.forEach(function(k,j){var b=document.createElement('button');b.type='button';b.className='sub';b.textContent=k;
+  b.onclick=function(){[].forEach.call(subs.children,function(x){x.classList.remove('on')});b.classList.add('on');renderCards(c.subs[k])};
+  subs.appendChild(b);if(j===0)b.click()});
+}
+function renderCards(list){
+ cards.innerHTML='';
+ list.forEach(function(p,i){var d=document.createElement('article');d.className='card';d.style.animationDelay=i*80+'ms';
+  d.appendChild(img(p[3],p[0],600));
+  var t=document.createElement('div');t.innerHTML='<h4>'+p[0]+'</h4><p>'+p[1]+'</p><b>'+p[2]+' €</b>';d.appendChild(t);cards.appendChild(d)});
+}
+
+/* ---- horarios ---- */
+var H=[['Domingo',9,15],['Lunes',8,19],['Martes',8,19],['Miércoles',8,19],['Jueves',8,19],['Viernes',8,20],['Sábado',9,20]];
+var hl=$('hours'),st=$('state'),stt=$('stateTxt');
+if(hl&&st&&stt){
+ var now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+ H.forEach(function(r,i){var li=document.createElement('li');if(i===d)li.className='today';
+  li.innerHTML='<span>'+r[0]+'</span><span>'+r[1]+':00 – '+r[2]+':00</span>';hl.appendChild(li)});
+ var open=h>=H[d][1]&&h<H[d][2];
+ st.classList.toggle('closed',!open);
+ stt.textContent=open?'Abierto ahora · cierra a las '+H[d][2]+':00':'Cerrado ahora';
+}
+
+/* ---- scroll: reveal, parallax, navbar ---- */
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ rv.forEach(function(el){if(!el)return;io.observe(el)});
+}else rv.forEach(function(el){if(el)el.classList.add('in')});
+
+var par=[].slice.call(document.querySelectorAll('[data-par]')),top=$('top'),tick=false;
+function frame(){
+ tick=false;
+ if(top)top.classList.toggle('solid',window.scrollY>40);
+ var vh=window.innerHeight;
+ par.forEach(function(el){
+  if(!el||!el.parentElement)return;
+  var r=(el?.parentElement?.getBoundingClientRect?.()??__R0);
+  if(!r||r.bottom<-100||r.top>vh+100)return;
+  var k=parseFloat(el.getAttribute('data-par'))||0.1,c=(r.top+r.height/2-vh/2);
+  el.style.transform='translate3d(0,'+(-c*k).toFixed(1)+'px,0)';
+ });
+}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+window.addEventListener('resize',frame);
+frame();
+
+/* ---- cursor con halo (solo escritorio) ---- */
+(function(){
+ var cur=$('cur'),dot=$('curDot');
+ if(!cur||!dot)return;
+ if(!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ document.documentElement.classList.add('has-cur');
+ var x=-100,y=-100,cx=-100,cy=-100,raf=0;
+ function loop(){
+  cx+=(x-cx)*.16;cy+=(y-cy)*.16;
+  cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';
+  raf=requestAnimationFrame(loop);
+ }
+ document.addEventListener('mousemove',function(e){
+  if(!e)return;x=e.clientX;y=e.clientY;
+  dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
+  if(!raf)loop();
+ },{passive:true});
+ var sel='a,button,.cat,.card,.ph,.pill,.sub,.bx';
+ document.addEventListener('mouseover',function(e){var t=e&&e.target;if(!t||!t.closest)return;if(t.closest(sel))cur.classList.add('big')});
+ document.addEventListener('mouseout',function(e){var t=e&&e.target;if(!t||!t.closest)return;if(t.closest(sel))cur.classList.remove('big')});
+ document.addEventListener('mouseleave',function(){cur.style.opacity=0;dot.style.opacity=0});
+ document.addEventListener('mouseenter',function(){cur.style.opacity=1;dot.style.opacity=1});
+})();
+})();
+</script>
+</body>
+</html>

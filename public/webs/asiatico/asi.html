@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Alta Cocina Asiática</title>
+<meta name="claude:search" content="Página de restaurante de alta cocina asiática en estética oscura con rojo laca y oro. Incluye portada editorial, un recorrido por scroll de cinco pilares (sushi, ramen, dim sum, wok, sake y té), carta con pestañas por categoría, modal de pedido y datos de ubicación. Parecida a una web de restaurante japonés o chino de lujo."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0C0B0A; --coal:#161311; --lacquer:#8B1A1A; --lacquer2:#A61C1C;
+  --gold:#C9A45C; --ivory:#F2EBE0; --mute:rgba(242,235,224,.62);
+  --serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --disp:'Playfair Display',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.photo{position:relative;background:var(--coal);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;background:linear-gradient(#0C0B0Af0,#0C0B0A00);transition:background .3s,padding .3s}
+.nav.solid{background:#0C0B0Aee;backdrop-filter:blur(8px);padding:14px 40px;border-bottom:1px solid #C9A45C33}
+.logo{font-family:var(--disp);font-size:1.5rem;letter-spacing:.32em;color:var(--ivory)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:13px 30px;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;background:var(--lacquer);border:1px solid var(--gold);color:var(--ivory)!important;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:var(--ink)!important}
+.btn.ghost{background:transparent}
+
+.frame{position:relative;padding:12px;border:1px solid #C9A45C88}
+.frame::before,.frame::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--gold);pointer-events:none;z-index:3}
+.frame::before{top:-5px;left:-5px;border-right:0;border-bottom:0}
+.frame::after{bottom:-5px;right:-5px;border-left:0;border-top:0}
+
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;padding:120px 40px 70px;background:radial-gradient(ellipse at 80% 40%,#8B1A1A55,transparent 60%),var(--ink);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:26px;border:1px solid #C9A45C33;pointer-events:none}
+.hero-kicker{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.hero-kicker i{width:54px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(3rem,7.4vw,7rem);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{display:block;color:var(--gold);font-style:italic;font-weight:500}
+.hero p{max-width:460px;margin:30px 0 40px;font-family:var(--serif);font-size:1.35rem;color:var(--mute);line-height:1.5}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-photo{height:min(78vh,720px);position:relative}
+.hero-photo .frame{height:100%}
+.hero-photo .photo{height:100%}
+.seal{position:absolute;left:-30px;bottom:-30px;width:80px;height:80px;background:var(--lacquer2);border:1px solid var(--gold);display:grid;place-items:center;transform:rotate(45deg);z-index:4}
+.seal span{transform:rotate(-45deg);font-family:var(--disp);font-size:1.6rem;color:var(--gold)}
+
+.story{position:relative;height:560vh;background:var(--coal)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:60px;padding:0 60px 0 90px}
+.glow{position:absolute;inset:0;pointer-events:none;transition:background 1s ease;background:radial-gradient(ellipse at 70% 50%,#8B1A1A77,transparent 62%)}
+.progress{position:absolute;left:38px;top:50%;transform:translateY(-50%);height:46vh;width:1px;background:#C9A45C44;z-index:3}
+.progress b{position:absolute;left:-1px;top:0;width:3px;height:0;background:var(--gold)}
+.progress span{position:absolute;left:14px;font-size:.62rem;letter-spacing:.1em;color:var(--mute);transform:translateY(-50%);transition:color .3s}
+.progress span.on{color:var(--gold)}
+.story-text{position:relative;z-index:2}
+.story-num{font-family:var(--disp);font-size:clamp(5rem,12vw,10rem);line-height:.9;color:transparent;-webkit-text-stroke:1px #C9A45C88}
+.story-text h2{font-family:var(--disp);font-weight:500;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.05;margin:10px 0 18px}
+.story-text p{font-family:var(--serif);font-size:1.3rem;color:var(--mute);max-width:440px;line-height:1.5}
+.swap{transition:opacity .45s ease,transform .45s ease}
+.swap.out{opacity:0;transform:translateY(16px)}
+.story-photo{position:relative;height:72vh}
+.story-photo .frame,.story-photo .photo{height:100%}
+.story-photo .photo img{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 1.6s ease}
+.story-photo .photo img.on{opacity:1;transform:scale(1)}
+.tint{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;transition:background .9s;background:#8B1A1A88}
+
+.menu{padding:130px 0 120px;background:var(--ink)}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-head h2{font-family:var(--disp);font-weight:500;font-size:clamp(2.4rem,5vw,4.4rem);margin:12px 0 16px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px}
+.orn i{width:70px;height:1px;background:var(--gold)}
+.orn b{width:9px;height:9px;background:var(--lacquer2);border:1px solid var(--gold);transform:rotate(45deg)}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 4px;margin-bottom:56px;border-bottom:1px solid #C9A45C33}
+.tab{position:relative;padding:16px 24px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.tab::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
+.tab:hover{color:var(--ivory)}
+.tab.on{color:var(--gold)}
+.tab.on::after{transform:scaleX(1)}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:34px 40px;animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.dish{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;padding:14px;border:1px solid #C9A45C26;background:linear-gradient(135deg,#161311,#0C0B0A);transition:border-color .3s}
+.dish:hover{border-color:#C9A45C99}
+.dish .photo{height:150px;border:1px solid #C9A45C66}
+.dish .photo img{transition:transform .8s}
+.dish:hover .photo img{transform:scale(1.07)}
+.dish-top{display:flex;align-items:baseline;gap:10px}
+.dish h3{font-family:var(--disp);font-weight:500;font-size:1.2rem;line-height:1.2}
+.dish .dots{flex:1;border-bottom:1px dotted #C9A45C66;transform:translateY(-4px);min-width:12px}
+.dish .price{font-family:var(--serif);font-size:1.4rem;color:var(--gold);font-weight:500;white-space:nowrap}
+.dish p{margin-top:8px;font-family:var(--serif);font-size:1.08rem;color:var(--mute);line-height:1.4}
+.note{text-align:center;margin-top:46px;font-size:.78rem;letter-spacing:.14em;color:var(--mute)}
+
+.band{padding:100px 24px;text-align:center;background:linear-gradient(180deg,var(--lacquer),#5d1010);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.band h2{font-family:var(--disp);font-weight:500;font-size:clamp(2rem,4.4vw,3.6rem);margin:12px 0}
+.band p{font-family:var(--serif);font-size:1.3rem;color:#f2ebe0cc;margin-bottom:34px}
+.band .btn{background:var(--ink)}
+.band .btn:hover{background:var(--gold)}
+
+.loc{padding:120px 0 40px;background:var(--coal)}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;border:1px solid #C9A45C55;background:#C9A45C33}
+.loc-col{padding:38px 30px;background:var(--ink)}
+.loc-col h4{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:400}
+.loc-col p,.loc-col li{font-family:var(--serif);font-size:1.18rem;color:var(--ivory);list-style:none;line-height:1.7}
+.loc-col li span{color:var(--mute)}
+.loc-col a:hover{color:var(--gold)}
+.foot{margin-top:70px;padding:30px 0 40px;border-top:1px solid #C9A45C33;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+
+.modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:#0C0B0Ae6;backdrop-filter:blur(6px);padding:20px}
+.modal.on{display:grid}
+.modal-box{position:relative;width:min(520px,100%);padding:46px 40px;background:var(--coal);border:1px solid var(--gold);animation:fadeUp .4s ease both}
+.modal-box h3{font-family:var(--disp);font-weight:500;font-size:2rem;margin:8px 0 10px}
+.modal-box p{font-family:var(--serif);font-size:1.15rem;color:var(--mute);margin-bottom:24px}
+.modal-x{position:absolute;top:14px;right:18px;font-size:1.8rem;color:var(--gold)}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;margin-bottom:12px;border:1px solid #C9A45C66;transition:background .25s,border-color .25s}
+.opt:hover{background:var(--lacquer);border-color:var(--gold)}
+.opt strong{font-family:var(--disp);font-weight:500;font-size:1.1rem}
+.opt span{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* CURSOR sello oriental */
+.cur-dot,.cur-ring{display:none}
+@media (hover:hover) and (pointer:fine){
+  body.has-cursor,body.has-cursor *{cursor:none!important}
+  .cur-dot,.cur-ring{display:block;position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+  .cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--lacquer2);box-shadow:0 0 0 1px var(--gold)}
+  .cur-ring{width:0;height:0}
+  .cur-ring .dm{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:1px solid var(--gold);transition:width .3s,height .3s,left .3s,top .3s,border-radius .3s,background .3s}
+  .cur-ring span{position:absolute;left:-30px;top:-8px;width:60px;text-align:center;font-size:.58rem;letter-spacing:.24em;color:var(--gold);opacity:0;transition:opacity .25s}
+  .cur-ring.btnh .dm{left:-27px;top:-27px;width:54px;height:54px;background:#C9A45C26}
+  .cur-ring.view .dm{left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;background:#0C0B0A66;border-color:#C9A45Ccc}
+  .cur-ring.view span{opacity:1}
+}
+
+@media (max-width:900px){
+  .nav{padding:16px 20px}.nav-links a:not(.btn){display:none}
+  .hero{grid-template-columns:1fr;padding:110px 22px 60px}
+  .hero-photo{height:52vh}.seal{left:-8px;bottom:-24px}
+  .stage{grid-template-columns:1fr;gap:18px;padding:80px 22px 20px;align-content:center}
+  .story-photo{height:38vh;order:-1}.story-num{font-size:4rem}.story-text p{font-size:1.1rem}
+  .progress{left:10px;height:30vh}.progress span{display:none}
+  .dish{grid-template-columns:110px 1fr}.dish .photo{height:110px}
+  .panel.on{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"><i class="dm" id="curDm"></i><span>VER</span></div>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="logo">CUVÉE</a>
+  <nav class="nav-links">
+    <a href="#especialidades">Especialidades</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#pedir" class="btn" data-open-order>Pedir</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div>
+    <div class="hero-kicker"><i></i><span class="eyebrow">CUVÉE · Alta Cocina Asiática</span></div>
+    <h1>El arte del<em>sabor oriental</em></h1>
+    <p>Sushi de autor, ramen de larga cocción y brasas de wok, servidos con el rigor de una mesa formal.</p>
+    <div class="hero-cta">
+      <a href="#especialidades" class="btn">Ver especialidades</a>
+      <button class="btn ghost" data-open-order>Pedir ahora</button>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="frame">
+      <div class="photo" data-view><img data-ph="1579871494447-9811cf80d66c" data-w="1200" alt="Roll de sushi de autor CUVÉE"></div>
+    </div>
+    <div class="seal"><span>味</span></div>
+  </div>
+</section>
+
+<section class="story" id="pilares">
+  <div class="stage">
+    <div class="glow" id="glow"></div>
+    <div class="progress" id="progress"><b id="progressFill"></b></div>
+    <div class="story-text">
+      <div class="swap" id="swap">
+        <div class="story-num" id="sNum">01</div>
+        <h2 id="sTitle">Sushi de Autor</h2>
+        <p id="sDesc"></p>
+      </div>
+    </div>
+    <div class="story-photo">
+      <div class="frame">
+        <div class="photo" data-view id="sPhotos"><div class="tint" id="sTint"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="especialidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">CUVÉE · Carta</span>
+      <h2>Nuestras Especialidades</h2>
+      <div class="orn"><i></i><b></b><i></i></div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panels"></div>
+    <p class="note">Platos y precios provisionales</p>
+  </div>
+</section>
+
+<section class="band" id="pedir">
+  <span class="eyebrow">A domicilio o para recoger</span>
+  <h2>Su mesa, donde usted esté</h2>
+  <p>Haga su pedido y lo preparamos al momento.</p>
+  <button class="btn" data-open-order>Pedir</button>
+</section>
+
+<section class="loc" id="ubicacion">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:40px">
+      <span class="eyebrow">CUVÉE · Alta Cocina Asiática</span>
+      <h2>Ubicación y Horarios</h2>
+      <div class="orn"><i></i><b></b><i></i></div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-col"><h4>Dirección</h4><p>Calle Ejemplo 123<br>Ciudad, País</p></div>
+      <div class="loc-col"><h4>Horarios</h4><ul><li>Lun – Jue <span>· 13:00 – 23:00</span></li><li>Vie – Sáb <span>· 13:00 – 00:30</span></li><li>Domingo <span>· 13:00 – 22:00</span></li></ul></div>
+      <div class="loc-col"><h4>Contacto</h4><p><a href="tel:+000000000">+00 000 000 000</a><br><a href="mailto:hola@cuvee.example">hola@cuvee.example</a></p></div>
+      <div class="loc-col"><h4>Redes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <div class="foot"><span>CUVÉE · Alta Cocina Asiática</span><span>Datos de contacto provisionales</span></div>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pedir">
+  <div class="modal-box">
+    <button class="modal-x" id="modalX" aria-label="Cerrar">×</button>
+    <span class="eyebrow">CUVÉE</span>
+    <h3>Realizar un pedido</h3>
+    <p>Elija cómo desea recibir su selección.</p>
+    <a class="opt" href="tel:+000000000"><strong>Llamar al restaurante</strong><span>Teléfono</span></a>
+    <a class="opt" href="#"><strong>Pedir por WhatsApp</strong><span>Mensaje</span></a>
+    <a class="opt" href="#"><strong>Recoger en local</strong><span>En 25 min</span></a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var BASE='https://images.unsplash.com/photo-';
+  function src(id,w){return BASE+id+'?auto=format&fit=crop&w='+(w||800)+'&q=75';}
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function mkImg(id,w,alt){
+    var im=new Image(); im.loading='lazy'; im.alt=alt||''; im.src=src(id,w);
+    im.onerror=function(){im.style.visibility='hidden';};
+    return im;
+  }
+
+  $$('img[data-ph]').forEach(function(im){
+    if(!im) return;
+    im.src=src(im.getAttribute('data-ph'),parseInt(im.getAttribute('data-w'),10)||900);
+  });
+
+  var nav=$('#nav');
+  function onNav(){ if(!nav) return; nav.classList.toggle('solid',window.scrollY>60); }
+
+  var PILARES=[
+    {t:'Sushi de Autor',d:'Pescado de lonja, arroz shari templado a mano y cortes de precisión japonesa.',ph:'1579871494447-9811cf80d66c',tint:'#8B1A1A99'},
+    {t:'Ramen Artesanal',d:'Caldos de doce horas, fideos al momento y un huevo marinado en su punto.',ph:'1569718212165-3a8278d5f624',tint:'#C9A45C66'},
+    {t:'Dim Sum & Baos',d:'Masas finas al vapor en cestas de bambú, rellenas y plegadas una a una.',ph:'1563245372-f21724e3856d',tint:'#8B1A1A88'},
+    {t:'Wok & Brasas',d:'Fuego vivo, wok a máxima temperatura y el aliento ahumado del wok hei.',ph:'1512058564366-18510be2db19',tint:'#A61C1C99'},
+    {t:'Sake & Té Ceremonial',d:'Junmai servidos fríos y tés de ceremonia para cerrar la mesa con calma.',ph:'1515823064-d6e0c04616a7',tint:'#C9A45C66'}
+  ];
+  var story=$('#pilares'), photos=$('#sPhotos'), tint=$('#sTint'), sNum=$('#sNum'), sTitle=$('#sTitle'),
+      sDesc=$('#sDesc'), swap=$('#swap'), prog=$('#progress'), fill=$('#progressFill'), glow=$('#glow');
+  var pImgs=[], marks=[], cur=-1, swapT=null;
+  if(photos){
+    PILARES.forEach(function(p){
+      var im=mkImg(p.ph,1100,p.t); photos.insertBefore(im,tint||null); pImgs.push(im);
+    });
+  }
+  if(prog){
+    PILARES.forEach(function(p,i){
+      var s=document.createElement('span'); s.textContent='0'+(i+1);
+      s.style.top=(i/(PILARES.length-1)*100)+'%'; prog.appendChild(s); marks.push(s);
+    });
+  }
+  function setPilar(i){
+    if(i===cur) return;
+    var first=(cur===-1); cur=i;
+    var p=PILARES[i]; if(!p) return;
+    pImgs.forEach(function(im,k){ if(im) im.classList.toggle('on',k===i); });
+    marks.forEach(function(m,k){ if(m) m.classList.toggle('on',k===i); });
+    if(tint) tint.style.background=p.tint;
+    if(glow) glow.style.background='radial-gradient(ellipse at 70% 50%,'+(i%2?'#C9A45C33':'#8B1A1A77')+',transparent 62%)';
+    function apply(){
+      if(sNum) sNum.textContent='0'+(i+1);
+      if(sTitle) sTitle.textContent=p.t;
+      if(sDesc) sDesc.textContent=p.d;
+      if(swap) swap.classList.remove('out');
+    }
+    if(!swap || first){ apply(); return; }
+    swap.classList.add('out');
+    clearTimeout(swapT);
+    swapT=setTimeout(apply,260);
+  }
+  function onStory(){
+    if(!story) return;
+    var r=(story?.getBoundingClientRect?.()??__R0), total=story.offsetHeight-window.innerHeight;
+    if(total<=0) return;
+    var pr=Math.min(1,Math.max(0,-r.top/total));
+    if(fill) fill.style.height=(pr*100)+'%';
+    setPilar(Math.min(PILARES.length-1,Math.floor(pr*PILARES.length)));
+  }
+
+  var MENU=[
+   {k:'Nigiris',items:[
+    ['Nigiri de Salmón','Dos piezas de salmón madurado sobre arroz shari con wasabi fresco.',8.5,'1615361200141-f45040f367be'],
+    ['Nigiri de Atún Rojo','Atún rojo en corte limpio, toque de soja ahumada.',10,'1617196034796-73dfa7b1fd56'],
+    ['Tabla Nigiri Mixta','Selección de ocho piezas del día, elegidas por el chef.',26,'1553621042-f6e147245754'],
+    ['Nigiri Aburi','Salmón soplado a la llama con salsa teriyaki y sésamo.',9.5,'1611143669185-af224c5e3252']]},
+   {k:'Makis & Uramakis',items:[
+    ['California Roll','Cangrejo, aguacate y pepino, cubierto de sésamo tostado.',12,'1579871494447-9811cf80d66c'],
+    ['Maki de Atún Picante','Atún rojo, pepino y mayonesa de shichimi en nori.',13,'1617196035154-1e7e6e28b0db'],
+    ['Uramaki de Aguacate','Aguacate cremoso por fuera, relleno de tempura crujiente.',11,'1564489563601-c53cfc451e93'],
+    ['Maki de Salmón','Salmón fresco y cebollino, enrollado a mano.',10,'1553621042-f6e147245754']]},
+   {k:'Sashimi',items:[
+    ['Sashimi Moriawase','Atún, salmón, pez limón y vieira con daikon y shiso.',29,'1562802378-063ec186a863'],
+    ['Sashimi de Salmón','Seis láminas de salmón con jengibre encurtido.',16,'1615361200141-f45040f367be'],
+    ['Sashimi de Atún','Seis láminas de atún rojo con wasabi rallado.',19,'1617196034796-73dfa7b1fd56'],
+    ['Tataki de Atún','Sellado, con ponzu cítrico y sésamo negro.',18,'1562802378-063ec186a863']]},
+   {k:'Rolls Especiales',items:[
+    ['Uramaki Arcoíris','Cangrejo y pepino cubierto de atún, salmón y aguacate.',19,'1582450871972-ab5ca641643d'],
+    ['Dragon Roll','Langostino en tempura, anguila glaseada y aguacate.',20,'1564489563601-c53cfc451e93'],
+    ['Roll Imperial','Salmón, trufa y hojas de oro comestibles.',24,'1579871494447-9811cf80d66c'],
+    ['Spicy Tuna Roll','Atún picante, crujiente de arroz y chile fresco.',17,'1617196035154-1e7e6e28b0db']]},
+   {k:'Ramen',items:[
+    ['Ramen Tonkotsu','Caldo cremoso de cerdo, panceta, huevo marinado y cebollino.',16,'1569718212165-3a8278d5f624'],
+    ['Ramen Miso','Caldo de miso con maíz, brotes y mantequilla.',15,'1557872943-16a5ac26437e'],
+    ['Ramen Shoyu','Caldo claro de soja, pollo y alga nori.',15,'1557872943-16a5ac26437e'],
+    ['Yakisoba de Langostinos','Fideos al wok con langostinos y verduras.',19,'1512058564366-18510be2db19']]},
+   {k:'Dim Sum & Entrantes',items:[
+    ['Dim Sum al Vapor','Har gow y siu mai en cesta de bambú.',12,'1563245372-f21724e3856d'],
+    ['Gyozas de Wagyu','Seis empanadillas a la plancha con ponzu.',13,'1534422298391-e4f8c172dddb'],
+    ['Gyozas de Verduras','Cinco piezas crujientes con salsa agridulce.',9,'1496116218417-1a781b1c416c'],
+    ['Bao de Cerdo','Pan al vapor, cerdo lacado y pepino encurtido.',11,'1563245372-f21724e3856d']]}
+  ];
+  var tabs=$('#tabs'), panels=$('#panels');
+  function showTab(i){
+    if(!tabs || !panels) return;
+    $$('.tab',tabs).forEach(function(t,k){ t.classList.toggle('on',k===i); t.setAttribute('aria-selected',k===i?'true':'false'); });
+    $$('.panel',panels).forEach(function(p,k){ p.classList.toggle('on',k===i); });
+  }
+  if(tabs && panels){
+    MENU.forEach(function(c,i){
+      var b=document.createElement('button'); b.className='tab'; b.setAttribute('role','tab'); b.textContent=c.k;
+      b.addEventListener('click',function(){showTab(i);}); tabs.appendChild(b);
+      var pn=document.createElement('div'); pn.className='panel';
+      c.items.forEach(function(it){
+        var d=document.createElement('article'); d.className='dish';
+        var ph=document.createElement('div'); ph.className='photo'; ph.setAttribute('data-view','1');
+        ph.appendChild(mkImg(it[3],400,it[0]));
+        var tx=document.createElement('div');
+        tx.innerHTML='<div class="dish-top"><h3></h3><span class="dots"></span><span class="price"></span></div><p></p>';
+        var h=$('h3',tx), pr=$('.price',tx), pp=$('p',tx);
+        if(h) h.textContent=it[0];
+        if(pr) pr.textContent=it[2].toFixed(2).replace('.',',')+' €';
+        if(pp) pp.textContent=it[1];
+        d.appendChild(ph); d.appendChild(tx); pn.appendChild(d);
+      });
+      panels.appendChild(pn);
+    });
+    showTab(0);
+  }
+
+  var modal=$('#modal');
+  function openM(e){ if(e) e.preventDefault(); if(modal) modal.classList.add('on'); }
+  function closeM(){ if(modal) modal.classList.remove('on'); }
+  $$('[data-open-order]').forEach(function(b){ if(b) b.addEventListener('click',openM); });
+  var mxBtn=$('#modalX'); if(mxBtn) mxBtn.addEventListener('click',closeM);
+  if(modal) modal.addEventListener('click',function(e){ if(e.target===modal) closeM(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeM(); });
+
+  var dot=$('#curDot'), ring=$('#curRing'), dm=$('#curDm');
+  var fine=window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine && dot && ring && dm){
+    document.body.classList.add('has-cursor');
+    var mx=-100,my=-100,rx=-100,ry=-100,rot=45,rotT=45;
+    document.addEventListener('mousemove',function(e){
+      mx=e.clientX; my=e.clientY;
+      dot.style.transform='translate('+mx+'px,'+my+'px)';
+      var t=e.target;
+      var onBtn=!!(t && t.closest && t.closest('a,button,.tab,.opt'));
+      var onView=!!(t && t.closest && t.closest('[data-view]'));
+      ring.classList.toggle('btnh',onBtn);
+      ring.classList.toggle('view',onView && !onBtn);
+      rotT=onBtn?90:45;
+    });
+    (function loop(){
+      rx+=(mx-rx)*.16; ry+=(my-ry)*.16; rot+=(rotT-rot)*.14;
+      ring.style.transform='translate('+rx+'px,'+ry+'px)';
+      dm.style.transform='rotate('+rot+'deg)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  var tick=false;
+  window.addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){ onNav(); onStory(); tick=false; });
+  },{passive:true});
+  window.addEventListener('resize',onStory);
+  onNav(); onStory();
+})();
+</script>
+</body>
+</html>

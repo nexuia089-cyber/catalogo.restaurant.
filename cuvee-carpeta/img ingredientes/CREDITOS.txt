@@ -1,0 +1,80 @@
+CRÉDITOS DE LAS IMÁGENES DE INGREDIENTES
+Fuente: Wikimedia Commons (licencias libres)
+Todas las imágenes se han recortado al contenido y reducido de tamaño para la web.
+
+albahaca.png
+  Origen: https://commons.wikimedia.org/wiki/File:Basil_2.png
+  Autor: Tiia Monto
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Cambios: se quitó la maceta (recorte inferior con fundido a transparente) y se redujo a 474x600.
+
+perejil.png
+  Origen: https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_leaves.png
+  Autor: Andrikkos (subido originalmente en la Wikipedia en griego)
+  Licencia: Dominio público
+  Cambios: recortado y reducido a 600x339.
+
+guindilla.png
+  Origen: https://commons.wikimedia.org/wiki/File:Jalape%C3%B1o_red.png
+  Autor: Tiia Monto
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Cambios: recortado y reducido a 600x174.
+
+nueces.png
+  Origen: https://commons.wikimedia.org/wiki/File:Walnuss3.png
+  Autor: no indicado en Commons (subido por el usuario Liberal Freemason)
+  Licencia: Dominio público
+  Cambios: recortado; se mantiene su tamaño original (242x302).
+
+--- Fotos con fondo liso: fondo eliminado por nosotros (recorte por color con bordes suavizados) ---
+
+tomate-cherry.png (600x355)
+  Origen: https://commons.wikimedia.org/wiki/File:Tomates_cerises_Luc_Viatour.jpg
+  Autor: Luc Viatour
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Cambios: fondo blanco y sombras eliminados, recortado y reducido.
+
+ajo.png (365x600)
+  Origen: https://commons.wikimedia.org/wiki/File:Knoblauch_frisch.jpg
+  Autor: Bierfaß
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Cambios: fondo blanco eliminado, recortado y reducido.
+
+oregano.png (216x306)
+  Origen: https://commons.wikimedia.org/wiki/File:S_oregano.png
+  Autor: Akhil Madhu
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Cambios: fondo blanco eliminado y recortado.
+
+salami.png (600x419)
+  Origen: https://commons.wikimedia.org/wiki/File:Salami_aka.jpg
+  Autor: André Karwath (Aka)
+  Licencia: CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/)
+  Cambios: fondo blanco y sombras eliminados, recortado y reducido.
+
+gorgonzola.png (531x396)  [queso azul Blue Stilton, usado en lugar de gorgonzola]
+  Origen: https://commons.wikimedia.org/wiki/File:Blue_Stilton_01.jpg
+  Autor: Coyau
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Cambios: fondo blanco y tabla de pizarra eliminados, recortado y reducido.
+
+parmesano.png (600x258)
+  Origen: https://commons.wikimedia.org/wiki/File:Parmigiano_Reggiano.jpg
+  Autor: Tiia Monto
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Cambios: fondo blanco eliminado, recortado y reducido.
+
+rucula.png (204x600)
+  Origen: https://commons.wikimedia.org/wiki/File:Eruca_sativa.jpg
+  Autor: Whut
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Cambios: fondo blanco eliminado, recortado y reducido.
+
+champinon.png (600x307)
+  Origen: https://commons.wikimedia.org/wiki/File:Baby-Port-Mushrooms.jpg
+  Autor: Evan-Amos
+  Licencia: Dominio público
+  Cambios: fondo blanco eliminado, recortado y reducido.
+
+Nota: las licencias CC BY-SA obligan a citar al autor y la licencia allí
+donde se publiquen las imágenes (por ejemplo, en el pie de página de la web).

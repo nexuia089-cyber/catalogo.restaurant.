@@ -4,8 +4,8 @@
 <script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FUEGO STREET · Tacos, Kebabs y Burritos</title>
-<meta name="claude:search" content="Web de un local de street food llamado FUEGO STREET con tacos, kebabs y burritos. Hero interactivo con efecto 3D al mover el ratón, bloque de contacto y pedidos en Uber Eats, y un menú a pantalla completa con transición de cortina y pestañas animadas. Estilo cartel oscuro con rojo fuego y mostaza.">
+<title>CUVÉE · Street Food · Tacos, Kebabs y Burritos</title>
+<meta name="claude:search" content="Web de un local de street food llamado CUVÉE Street Food con tacos, kebabs y burritos. Hero interactivo con efecto 3D al mover el ratón, bloque de contacto y pedidos en Uber Eats, y un menú a pantalla completa con transición de cortina y pestañas animadas. Estilo cartel oscuro con rojo fuego y mostaza.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -77,6 +77,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 footer{text-align:center;color:#ffffff55;font-size:.8rem;padding:0 0 100px}
 /* floating uber */
 .float{position:fixed;z-index:60;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fire);color:#fff;padding:16px 26px;border-radius:99px;font-family:'Anton';font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 34px #ff450088;white-space:nowrap;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.float{display:none}body.lock .float{display:block}
 .float:hover{transform:translateX(-50%) translateY(-4px) scale(1.05)}
 /* menu view */
 .menuv{position:fixed;inset:0;z-index:50;background:var(--cream);color:var(--c);overflow-y:auto;visibility:hidden;-webkit-overflow-scrolling:touch}
@@ -111,6 +112,72 @@ footer{text-align:center;color:#ffffff55;font-size:.8rem;padding:0 0 100px}
 .curtain.in i{transform:scaleY(1)}
 .curtain.out i{transform:scaleY(0);transform-origin:top}
 .curtain.in{pointer-events:all}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(44px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.sec{padding:80px 5vw;max-width:1280px;margin:auto}
+.kicker{display:inline-block;color:var(--c);background:var(--mus);font-weight:800;font-size:.75rem;letter-spacing:.14em;padding:6px 12px;border-radius:6px;transform:rotate(-2deg);margin-bottom:16px;text-transform:uppercase}
+.big{font-size:clamp(2.6rem,7vw,6rem);line-height:.92}
+.big span{color:var(--fire)}
+/* kebab */
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.kbimg{position:relative;height:min(78vh,640px);border-radius:28px;overflow:hidden;border:3px solid var(--mus);background:linear-gradient(160deg,#6a1f06,#1c1c1c)}
+.kbimg img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.kbimg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#121212cc,transparent 45%)}
+.kbimg b{position:absolute;z-index:2;left:18px;bottom:16px;font-family:'Anton';font-size:1.5rem;text-transform:uppercase;font-weight:400}
+.kbtx p{color:#ffffffc4;line-height:1.65;margin:18px 0;font-size:1.05rem;max-width:34em}
+.pts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.pts span{border:2px solid var(--fire);color:#fff;padding:9px 14px;border-radius:99px;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:14px;margin-top:30px}
+.gal figure{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(135deg,#6a1f06,#2b1a12);border:2px solid #ffffff1f;transition:transform .4s cubic-bezier(.3,1.6,.5,1),border-color .3s}
+.gal figure:nth-child(1){grid-row:span 2;grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gal figure:hover{transform:translateY(-5px) rotate(-.5deg);border-color:var(--fire)}
+.gal figure:hover img{transform:scale(1.1)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,#000c);font-family:'Anton';text-transform:uppercase;font-size:1.2rem}
+.gcta{text-align:center;margin-top:34px}
+/* bento */
+.bento{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:30px}
+.bc{background:var(--c2);border:1px solid #ffffff14;border-radius:26px;padding:24px;position:relative;transition:transform .3s cubic-bezier(.3,1.6,.5,1),border-color .3s}
+.bc:hover{transform:translateY(-4px);border-color:var(--fire)}
+.bc h3{font-size:1.5rem;color:var(--mus);margin-bottom:12px}
+.bc small{display:block;color:#ffffff90;font-size:.72rem;letter-spacing:.14em;font-weight:800;margin-bottom:8px}
+.bc .v{font-size:1.15rem;font-weight:800;word-break:break-word;padding-right:48px}
+.arr{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:var(--fire);display:grid;place-items:center;font-weight:800;transition:transform .3s}
+.bc:hover .arr{transform:rotate(45deg) scale(1.1);background:var(--mus);color:var(--c)}
+.hrs{grid-row:span 3;background:linear-gradient(160deg,#2a1208,#1c1c1c 60%)}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:99px;margin-bottom:18px;background:#ffffff14}
+.state::before{content:"";width:10px;height:10px;border-radius:50%;background:#888}
+.state.open{background:#1f8f4a33;color:#6dffa4}.state.open::before{background:#38e07b;box-shadow:0 0 0 0 #38e07b;animation:pulse2 1.8s infinite}
+.state.closed{background:#ff450033;color:#ff9a78}.state.closed::before{background:var(--fire)}
+@keyframes pulse2{70%{box-shadow:0 0 0 9px #38e07b00}}
+.days{list-style:none}
+.days li{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px dashed #ffffff22;font-weight:600}
+.days li span:last-child{color:#ffffffb0}
+.days li.today{background:var(--fire);border-radius:14px;border-bottom:0;padding:13px 14px;margin:4px 0;font-weight:800}
+.days li.today span:last-child{color:#fff}
+.days li.today em{font-style:normal;background:var(--mus);color:var(--c);font-size:.65rem;letter-spacing:.12em;padding:3px 8px;border-radius:6px;margin-left:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.addr{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center}
+.addr .pic{height:120px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#6a1f06,#2b1a12)}
+.addr .pic img{width:100%;height:100%;object-fit:cover}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills a{padding:11px 18px;border-radius:99px;border:2px solid #ffffff44;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;transition:all .25s}
+.pills a:hover{background:var(--fire);border-color:var(--fire);transform:translateY(-3px) rotate(-2deg)}
+.pills a.u{background:var(--mus);border-color:var(--mus);color:var(--c)}
+/* map */
+.mapw{position:relative;margin-top:14px;height:min(62vh,520px);border-radius:28px;overflow:hidden;border:3px solid var(--fire);background:radial-gradient(circle at 50% 50%,#3a1a0e,#121212)}
+.mapw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.8) contrast(.95)}
+.mapw .mbtn{position:absolute;z-index:2;left:18px;bottom:18px;padding:14px 20px;font-size:1rem}
+.mapw .mlab{position:absolute;z-index:1;inset:0;display:grid;place-items:center;font-family:'Anton';font-size:1.6rem;color:#ffffff55;text-transform:uppercase;text-align:center;padding:20px}
+@media(max-width:820px){
+ .kb{grid-template-columns:1fr}.kbimg{height:52vh}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal figure:nth-child(1){grid-column:span 2}
+ .bento{grid-template-columns:1fr}.hrs{grid-row:auto}.sec{padding:56px 18px}
+}
+@media(max-width:480px){.two{grid-template-columns:1fr}.addr{grid-template-columns:1fr}.addr .pic{height:150px}}
 /* mobile */
 @media(max-width:820px){
  .hero{grid-template-columns:1fr;padding-top:84px;gap:34px;text-align:left}
@@ -126,7 +193,7 @@ footer{text-align:center;color:#ffffff55;font-size:.8rem;padding:0 0 100px}
 <body>
 
 <header class="top">
-  <a class="logo" href="#">FUEGO<b>STREET</b></a>
+  <a class="logo" href="#">CUVÉE<b>STREET</b></a>
   <nav class="nav">
     <button class="pill ghost" data-open-menu>Menú</button>
     <a class="pill hot" data-uber target="_blank" rel="noopener">Uber Eats</a>
@@ -146,8 +213,8 @@ footer{text-align:center;color:#ffffff55;font-size:.8rem;padding:0 0 100px}
   </div>
   <div class="stage" id="stage">
     <div class="tilt" id="tilt">
-      <div class="ph main"><img data-img="taco" alt="French tacos con queso fundido"></div>
-      <div class="ph b"><img data-img="fries" alt="Patatas fritas crujientes"></div>
+      <div class="ph main"><img data-img="frtaco" alt="French taco partido por la mitad con carne, patatas y queso fundido"></div>
+      <div class="ph b"><img data-img="fries2" alt="Patatas con queso"></div>
       <div class="ph a"><img data-img="kebab" alt="Kebab de ternera"></div>
       <div class="sticker">100% casero</div>
     </div>
@@ -156,33 +223,67 @@ footer{text-align:center;color:#ffffff55;font-size:.8rem;padding:0 0 100px}
 
 <div class="marq"><div id="mq"></div></div>
 
-<section class="info" id="info">
-  <div class="card">
-    <h3>Dónde estamos</h3>
-    <p id="addr"></p>
-    <p id="hours"></p>
-    <a class="btn mus" id="maps" target="_blank" rel="noopener">Abrir en Google Maps</a>
-  </div>
-  <div class="card red">
-    <h3>Pide ya</h3>
-    <p>Directo a tu puerta con Uber Eats. Caliente y crujiente.</p>
-    <a class="btn" data-uber target="_blank" rel="noopener">Pedir en Uber Eats</a>
-  </div>
-  <div class="card">
-    <h3>Contacto rápido</h3>
-    <p id="tel"></p>
-    <a class="btn mus" id="wa" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
-  <div class="card">
-    <h3>Síguenos</h3>
-    <p>Novedades, ofertas y mucha salsa.</p>
-    <div class="soc">
-      <a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.3 5.8a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z"/></svg></a>
-      <a id="tt" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.4a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9.3a6.2 6.2 0 106.1 6.1V8.9a7.6 7.6 0 004.4 1.4V7.1a4.4 4.4 0 01-5.2-5.1z"/></svg></a>
+<section class="sec" id="kebab">
+  <div class="kb">
+    <div class="kbimg rv"><img data-img="spit" data-par alt="Kebab recién cortado del asador vertical"><b>Del asador a tu mano</b></div>
+    <div class="kbtx rv">
+      <span class="kicker">Nuestra casa</span>
+      <h2 class="big">Carne al fuego, <span>sin prisas</span></h2>
+      <p>En CUVÉE Street Food no hay atajos. Marinamos la carne cada día con nuestra mezcla de especias, la montamos en el asador vertical y la cortamos en el momento, cuando está dorada por fuera y jugosa por dentro.</p>
+      <p>Las salsas son caseras, hechas en la cocina cada mañana. Y todo se prepara al momento: tu kebab, tu french taco o tu burrito salen de la plancha directos a tus manos.</p>
+      <div class="pts"><span>Marinada diaria</span><span>Salsas caseras</span><span>Al momento</span></div>
+      <button class="btn menu" data-open-menu>Ver menú →</button>
     </div>
   </div>
 </section>
-<footer>© FUEGO STREET · Datos de ejemplo editables en el bloque CONFIG del código</footer>
+
+<section class="sec" id="fotos">
+  <span class="kicker rv">Se te va a antojar</span>
+  <h2 class="big rv">Mira <span>qué pinta</span></h2>
+  <div class="gal">
+    <figure class="rv"><img data-img="frtaco" alt="French taco por dentro"><figcaption>French Taco por dentro</figcaption></figure>
+    <figure class="rv"><img data-img="sliced" alt="Dürüm de kebab"><figcaption>Kebab / Dürüm</figcaption></figure>
+    <figure class="rv"><img data-img="fries" alt="Patatas con queso"><figcaption>Patatas con queso</figcaption></figure>
+    <figure class="rv"><img data-img="sauce2" alt="Salsas caseras"><figcaption>Salsas caseras</figcaption></figure>
+  </div>
+  <div class="gcta rv"><button class="btn uber" data-open-menu>Abrir el menú completo</button></div>
+</section>
+
+<section class="sec" id="info">
+  <span class="kicker rv">Horarios y contacto</span>
+  <h2 class="big rv">Ven a <span>vernos</span></h2>
+  <div class="bento">
+    <div class="bc hrs rv">
+      <div class="state" id="state">…</div>
+      <h3>Horarios</h3>
+      <ul class="days" id="days"></ul>
+    </div>
+    <div class="two rv">
+      <a class="bc" id="telc"><span class="arr">↗</span><small>TELÉFONO</small><div class="v" id="tel"></div></a>
+      <a class="bc" id="mailc"><span class="arr">↗</span><small>CORREO</small><div class="v" id="mail"></div></a>
+    </div>
+    <div class="bc addr rv">
+      <div><small>DIRECCIÓN</small><div class="v" id="addr" style="padding-right:0"></div><p style="color:#ffffff90;margin-top:8px;font-size:.9rem">Recogida en local y reparto</p></div>
+      <div class="pic"><img data-img="plate" alt="Nuestro local"></div>
+    </div>
+    <div class="bc rv">
+      <small>REDES</small>
+      <div class="pills">
+        <a id="ig" target="_blank" rel="noopener">Instagram</a>
+        <a id="tt" target="_blank" rel="noopener">TikTok</a>
+        <a id="fb" target="_blank" rel="noopener">Facebook</a>
+        <a id="wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="u" data-uber target="_blank" rel="noopener">Uber Eats</a>
+      </div>
+    </div>
+  </div>
+  <div class="mapw rv" id="mapw">
+    <div class="mlab">📍 Mapa de ubicación</div>
+    <iframe id="map" title="Mapa de CUVÉE Street Food" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn mus mbtn" id="maps" target="_blank" rel="noopener">Abrir en Google Maps</a>
+  </div>
+</section>
+<footer>© CUVÉE Street Food · Datos de ejemplo editables en el bloque CONFIG del código</footer>
 </main>
 
 <!-- MENU VIEW -->
@@ -202,42 +303,45 @@ footer{text-align:center;color:#ffffff55;font-size:.8rem;padding:0 0 100px}
 const CONFIG = {
   uber: "https://www.ubereats.com/es",                 // EDITAR: enlace de tu local en Uber Eats
   address: "Calle Ejemplo 12, 28000 Madrid",           // EDITAR: dirección
-  hours: "Lun–Dom · 12:00 – 00:00",                   // EDITAR: horario
+  email: "hola@cuveestreetfood.com",                       // EDITAR: correo
+  facebook: "https://facebook.com/cuveestreetfood",        // EDITAR
+  hoursList: [["Lunes","12:00","00:00"],["Martes","12:00","00:00"],["Miércoles","12:00","00:00"],["Jueves","12:00","00:00"],["Viernes","12:00","01:00"],["Sábado","12:00","01:00"],["Domingo","12:00","00:00"]], // EDITAR: [día, abre, cierra]
   phone: "+34 600 000 000",                            // EDITAR: teléfono
   whatsapp: "34600000000",                             // EDITAR: número WhatsApp sin + ni espacios
-  instagram: "https://instagram.com/fuegostreet",      // EDITAR
-  tiktok: "https://tiktok.com/@fuegostreet",           // EDITAR
+  instagram: "https://instagram.com/cuveestreetfood",      // EDITAR
+  tiktok: "https://tiktok.com/@cuveestreetfood",           // EDITAR
   marquee: ["RECIÉN HECHO","SALSAS CASERAS","PEDIDOS EN UBER EATS","TACOS · KEBABS · BURRITOS"]
 };
 /* Fotos de Unsplash (libres). Cambia el ID por tus propias fotos cuando quieras. */
 const U=(id,w=700)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
 const P={
- taco:"1565299585323-38d6b0865b47", taco2:"1551504734-5ee1c4a1479b",
- kebab:"1529006557810-274b9b2fc783", kebab2:"1599974579688-8dbdd335c77f",
- burrito:"1626700051175-6818013e1d4f", burrito2:"1613514785940-daed07799d9b",
- fries:"1573080496219-bb080dd4f877", fries2:"1630384060421-cb20d0e0649d",
- plate:"1504674900247-0877df9cc836",
- sauce:"1472476443507-c7a5948772fc", sauce2:"1589533610925-1cffb0a7f1d6",
- cola:"1622483767028-3f66f32aef97", lemon:"1513558161293-cdaf765ed2fd", drink:"1544145945-f90425340c7e"
+ frtaco:"1773620494884-940e0db95e46",            /* wraps con patatas: French tacos */
+ taco:"1767769355285-969adddf654c", taco2:"1739909445251-fbfa358effb4", taco3:"1773620494884-940e0db95e46",
+ spit:"1756362847925-71c792d6729c",              /* asador vertical de kebab */
+ kebab:"1529006557810-274b9b2fc783", kebab2:"1699728088614-7d1d4277414b", gyro:"1530469912745-a215c6b256ea", sliced:"1596995804697-27d11d43652e",
+ burrito:"1731090389603-d63060ee08a6", burrito2:"1626700051175-6818013e1d4f", wrap:"1760888549051-f1109fb8de8c",
+ fries:"1700835880456-2e5519fa54d6", fries2:"1639744210631-209fce3e256c", fries3:"1771818708792-d671ae9b4b46", plate:"1555939594-58d7cb561ad1",
+ sauce:"1563599175592-c58dc214deff", sauce2:"1734989435134-7e4885259231",
+ cola:"1624552184280-9e9631bbeee9", lemon:"1581636625402-29b2a704ef13", drink:"1544241907-f3f1f5ded15a"
 };
 const MENU={
  "Tacos":[
-  ["French Tacos Clásico","Tortilla crujiente, carne, patatas y salsa de queso.","7,50 €",P.taco],
+  ["French Tacos Clásico","Tortilla crujiente, carne, patatas y salsa de queso.","7,50 €",P.frtaco],
   ["Cheddar Bomb","Doble cheddar fundido, bacon crujiente y salsa fuego.","8,90 €",P.taco2],
   ["Pollo Crujiente","Pollo rebozado, lechuga, cheddar y salsa de ajo.","8,50 €",P.taco2],
-  ["Mixto XXL","Ternera y pollo, patatas dentro y doble queso.","10,90 €",P.taco]],
+  ["Mixto XXL","Ternera y pollo, patatas dentro y doble queso.","10,90 €",P.taco2]],
  "Kebabs":[
   ["Kebab Ternera","Carne a la brasa, cebolla, tomate y salsa blanca.","7,00 €",P.kebab],
   ["Kebab Mixto","Ternera y pollo con ensalada fresca y salsa a elegir.","7,90 €",P.kebab2],
-  ["Dürüm Pollo","Pollo marinado en pan fino a la plancha.","7,50 €",P.kebab],
+  ["Dürüm Pollo","Pollo marinado en pan fino a la plancha.","7,50 €",P.sliced],
   ["Plato con Patatas","Carne, patatas fritas, ensalada y pan caliente.","9,50 €",P.plate]],
  "Burritos":[
   ["Burrito de Carne","Ternera, arroz, frijoles, queso y guacamole.","8,50 €",P.burrito],
   ["Pollo Chipotle","Pollo, maíz, pico de gallo y chipotle ahumado.","8,50 €",P.burrito2],
   ["Veggie Fuego","Verduras a la plancha, frijoles y salsa picante.","7,90 €",P.burrito],
-  ["Burrito Bowl","Todo el burrito en bol, sin tortilla y con nachos.","9,00 €",P.burrito2]],
+  ["Burrito Bowl","Todo el burrito en bol, sin tortilla y con nachos.","9,00 €",P.wrap]],
  "Menús / Combos":[
-  ["Combo Tacos","French tacos + patatas + bebida.","11,90 €",P.taco],
+  ["Combo Tacos","French tacos + patatas + bebida.","11,90 €",P.frtaco],
   ["Combo Kebab","Kebab a elegir + patatas + bebida.","10,90 €",P.kebab],
   ["Combo Burrito","Burrito + nachos + bebida.","11,50 €",P.burrito],
   ["Pack Dúo","2 platos + 2 patatas + 2 bebidas.","21,90 €",P.fries2]],
@@ -255,13 +359,32 @@ const MENU={
 /* ================================================================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 $$('[data-uber]').forEach(a=>a.href=CONFIG.uber);
-$('#addr').textContent="📍 "+CONFIG.address; $('#hours').textContent="🕒 "+CONFIG.hours;
-$('#maps').href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.address);
-$('#tel').textContent="📞 "+CONFIG.phone;
-$('#wa').href="https://wa.me/"+CONFIG.whatsapp; $('#ig').href=CONFIG.instagram; $('#tt').href=CONFIG.tiktok;
+$('#addr').textContent=CONFIG.address;
+const q=encodeURIComponent(CONFIG.address);
+$('#maps').href="https://www.google.com/maps/search/?api=1&query="+q;
+$('#map').src="https://www.google.com/maps?q="+q+"&output=embed";
+$('#tel').textContent=CONFIG.phone; $('#telc').href="tel:"+CONFIG.phone.replace(/\s/g,'');
+$('#mail').textContent=CONFIG.email; $('#mailc').href="mailto:"+CONFIG.email;
+$('#wa').href="https://wa.me/"+CONFIG.whatsapp; $('#ig').href=CONFIG.instagram; $('#tt').href=CONFIG.tiktok; $('#fb').href=CONFIG.facebook;
+/* horarios: Abierto/Cerrado + HOY */
+(function(){
+  const now=new Date(), di=(now.getDay()+6)%7, mins=now.getHours()*60+now.getMinutes();
+  const tm=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+  const L=CONFIG.hoursList;
+  $('#days').innerHTML=L.map((d,i)=>`<li class="${i==di?'today':''}"><span>${d[0]}${i==di?'<em>HOY</em>':''}</span><span>${d[1]} – ${d[2]}</span></li>`).join('');
+  const inR=(d,m,carry)=>{const[,o,c]=L[d];let a=tm(o),b=tm(c);if(b<=a)b+=1440;return carry?(m+1440>=a&&m+1440<b):(m>=a&&m<b)};
+  const open=inR(di,mins,false)||inR((di+6)%7,mins,true);
+  const st=$('#state');st.className='state '+(open?'open':'closed');st.textContent=open?'Abierto ahora':'Cerrado ahora';
+})();
 const m=CONFIG.marquee.map(t=>`<span>${t}</span><i>✦</i>`).join('');
 $('#mq').innerHTML=m+m+m+m;
 $$('[data-img]').forEach(i=>{i.src=U(P[i.dataset.img],900);i.onerror=()=>i.remove()});
+/* reveal + parallax */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+const par=$$('[data-par]');let tk=false;
+function onS(){tk=false;par.forEach(p=>{const r=(p?.parentElement?.getBoundingClientRect?.()??__R0),h=innerHeight;const t=(r.top+r.height/2-h/2)/h;p.style.transform=`translateY(${t*-9}%) scale(1.04)`})}
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
 /* tilt 3D */
 const tilt=$('#tilt'),stage=$('#stage');
