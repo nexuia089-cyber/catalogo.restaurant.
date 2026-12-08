@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CUVÉE · Bar de postres fundentes</title>
-<meta name="claude:search" content="Plantilla web de CUVÉE · Bar de postres fundentes. Selector de cuatro sabores (chocolate, pistacho, frutos rojos y caramelo) que cambia la paleta de toda la página, menú a pantalla completa con pestañas, modal de ubicación y barra de pedidos. Diseño editorial oscuro con fotografía real.">
+<meta name="claude:search" content="Plantilla web de CUVÉE · Bar de postres fundentes con panel de contacto. Selector de cuatro sabores (chocolate, pistacho, frutos rojos y caramelo) que cambia la paleta de toda la página, menú a pantalla completa con pestañas, modal de ubicación y barra de pedidos. Diseño editorial oscuro con fotografía real.">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +112,7 @@ img{display:block}
 .tab{font-size:12px;letter-spacing:.2em;padding:0 0 16px;white-space:nowrap;opacity:.55;transition:opacity .3s;text-transform:uppercase}
 .tab.on,.tab:hover{opacity:1}
 .ink{position:absolute;bottom:-1px;height:2px;background:var(--ac);transition:left .5s var(--ease),width .5s var(--ease)}
-.grid-wrap{flex:1;overflow-y:auto;padding:28px clamp(18px,4vw,56px) 130px;-webkit-overflow-scrolling:touch}
+.grid-wrap{flex:1;overflow-y:auto;padding:28px clamp(18px,4vw,56px) 40px;-webkit-overflow-scrolling:touch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,26px)}
 .card{opacity:0;transform:translateY(24px);animation:up .7s var(--ease) var(--cd,0s) forwards}
 @keyframes up{to{opacity:1;transform:none}}
@@ -122,11 +123,6 @@ img{display:block}
 .card h3{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.05}
 .card .pr{font-family:var(--serif);font-size:22px;color:var(--ac)}
 .card p{font-size:13px;opacity:.65;margin-top:4px}
-.mbar{position:absolute;left:0;right:0;bottom:0;padding:14px clamp(14px,4vw,56px) calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;background:linear-gradient(transparent,var(--bg2) 38%)}
-.mbar a{flex:1;max-width:320px;text-align:center;font-size:12px;letter-spacing:.2em;padding:15px 12px;border-radius:99px;font-weight:500;transition:transform .3s}
-.mbar a:hover{transform:translateY(-2px)}
-.mbar .u{background:var(--ac);color:var(--bg2)}
-.mbar .w{border:1px solid var(--ac);background:var(--bg2)}
 
 /* ---------- Ubicación ---------- */
 #loc{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,5,3,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
@@ -147,6 +143,26 @@ img{display:block}
 .soc a:hover{background:var(--ac);color:var(--bg2)}
 .soc svg{width:17px;height:17px;fill:currentColor}
 
+
+/* ---------- Contacto ---------- */
+#contact{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,5,3,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#contact.open{opacity:1;visibility:visible;transition:opacity .4s}
+.cbox{position:relative;width:min(640px,100%);max-height:92vh;overflow:auto;padding:clamp(28px,5vw,48px);background:var(--bg);border-radius:10px;border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);transform:translateY(30px) scale(.97);transition:transform .6s var(--ease)}
+#contact.open .cbox{transform:none}
+.cbox .brand{font-family:var(--serif);letter-spacing:.34em;font-size:15px;color:var(--ac)}
+.cbox h3{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,58px);line-height:1;margin:10px 0 8px}
+.cbox h3 em{color:var(--ac)}
+.cbox .lead{font-size:14px;opacity:.72;max-width:44ch}
+.crow{display:grid;gap:0;margin:26px 0 22px;border-top:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
+.crow a.item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--tx) 14%,transparent);transition:padding .35s var(--ease),color .3s}
+.crow a.item:hover{padding-left:10px;color:var(--ac)}
+.crow small{font-size:11px;letter-spacing:.2em;color:var(--ac)}
+.crow b{font-family:var(--serif);font-weight:500;font-size:clamp(20px,3.4vw,28px)}
+.cbox .handle{font-size:13px;opacity:.8;margin-bottom:14px}
+.vis{display:block;text-align:center;font-size:12px;letter-spacing:.22em;font-weight:500;padding:16px 20px;border-radius:99px;background:var(--ac);color:var(--bg2);transition:transform .35s var(--ease),box-shadow .35s}
+.vis:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--ac)}
+.cbox .soc{margin-top:18px;justify-content:center}
+.cbox .x{position:absolute;top:10px;right:16px;font-size:26px}
 
 /* ---------- Móvil ---------- */
 @media(max-width:640px){
@@ -179,7 +195,7 @@ img{display:block}
     <nav class="nav" aria-label="Principal">
       <button class="lnk" id="openMenu">MENÚ</button>
       <button class="lnk" id="openLoc">UBICACIÓN</button>
-      <a class="cta" href="https://www.ubereats.com" target="_blank" rel="noopener">PEDIR</a>
+      <button class="cta" id="openContact" type="button">CONTACTO</button>
     </nav>
   </header>
 
@@ -204,9 +220,26 @@ img{display:block}
     <div class="mtitle"><h2>La carta <em>fundente</em></h2><p>Hecho cada mañana, servido tibio. Todo se pide en pequeño o para compartir.</p></div>
     <div class="tabs" id="tabs"><span class="ink" id="ink"></span></div>
     <div class="grid-wrap"><div class="grid" id="grid"></div></div>
-    <div class="mbar">
-      <a class="u" href="https://www.ubereats.com" target="_blank" rel="noopener">PEDIR EN UBER EATS</a>
-      <a class="w" href="https://wa.me/34600000000?text=Hola%20CUV%C3%89E%2C%20quiero%20encargar..." target="_blank" rel="noopener">ENCARGAR POR WHATSAPP</a>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div id="contact" role="dialog" aria-modal="true" aria-label="Contacto" aria-hidden="true">
+  <div class="cbox">
+    <button class="x" id="closeContact" aria-label="Cerrar">×</button>
+    <div class="brand">CUVÉE</div>
+    <h3>Hablemos de <em>postres</em></h3>
+    <p class="lead">Encargos, eventos o simplemente decirnos hola. Respondemos cada día.</p>
+    <div class="crow">
+      <a class="item" href="mailto:hola@cuvee.com"><small>CORREO</small><b>hola@cuvee.com</b></a>
+      <a class="item" href="tel:+34910482619"><small>TELÉFONO</small><b>+34 910 482 619</b></a>
+    </div>
+    <p class="handle">Síguenos como <strong>@cuvee.postres</strong> en Instagram y TikTok.</p>
+    <a class="vis" href="https://www.instagram.com/cuvee.postres" target="_blank" rel="noopener">VER Y VISITAR REDES SOCIALES</a>
+    <div class="soc">
+      <a href="https://www.instagram.com/cuvee.postres" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1014.5 12 2.5 2.5 0 0012 9.5zM17.5 5.8a1.2 1.2 0 11-1.2 1.2 1.2 1.2 0 011.2-1.2z"/></svg></a>
+      <a href="https://www.tiktok.com/@cuvee.postres" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16 2h-3v13a3 3 0 11-3-3v-3a6 6 0 106 6V9a7 7 0 004 1V7a4 4 0 01-4-4z"/></svg></a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.4v3.3h2.8V22z"/></svg></a>
     </div>
   </div>
 </div>
@@ -223,9 +256,9 @@ img{display:block}
         <dt>LUN–JUE</dt><dd>12:00 – 22:00</dd>
         <dt>VIE–SÁB</dt><dd>12:00 – 00:30</dd>
         <dt>DOM</dt><dd>13:00 – 21:00</dd>
-        <dt>TELÉFONO</dt><dd>+34 600 000 000</dd>
+        <dt>TELÉFONO</dt><dd><a href="tel:+34910482619">+34 910 482 619</a></dd>
       </dl>
-      <div class="soc"><a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1014.5 12 2.500 2.500 0 0012 9.500zM17.500 5.800a1.200 1.200 0 11-1.200 1.200 1.200 1.200 0 011.200-1.200z"/></svg></a><a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Tiktok"><svg viewBox="0 0 24 24"><path d="M16 2h-3v13a3 3 0 11-3-3v-3a6 6 0 106 6V9a7 7 0 004 1V7a4 4 0 01-4-4z"/></svg></a><a href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="Whatsapp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.600 15L2 22l5.200-1.400A10 10 0 1012 2zm5.200 14.100c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg></a></div>
+      <div class="soc"><a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1014.5 12 2.500 2.500 0 0012 9.500zM17.500 5.800a1.200 1.200 0 11-1.200 1.200 1.200 1.200 0 011.200-1.200z"/></svg></a><a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Tiktok"><svg viewBox="0 0 24 24"><path d="M16 2h-3v13a3 3 0 11-3-3v-3a6 6 0 106 6V9a7 7 0 004 1V7a4 4 0 01-4-4z"/></svg></a><a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.400v3.300h2.800V22z"/></svg></a></div>
       <a class="cta" style="text-align:center;margin-top:auto" href="https://www.google.com/maps/search/?api=1&query=Madrid" target="_blank" rel="noopener">CÓMO LLEGAR</a>
     </div>
   </div>
@@ -322,7 +355,7 @@ const nx=$("#next"),pv=$("#prev");
 if(nx)nx.onclick=()=>go(cur+1,1);if(pv)pv.onclick=()=>go(cur-1,-1);
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){closeAll()}
-  if((menu&&menu.classList.contains("open"))||(loc&&loc.classList.contains("open")))return;
+  if((menu&&menu.classList.contains("open"))||(loc&&loc.classList.contains("open"))||(contact&&contact.classList.contains("open")))return;
   if(e.key==="ArrowRight")go(cur+1,1);if(e.key==="ArrowLeft")go(cur-1,-1);
 });
 
@@ -401,11 +434,15 @@ function closeMenu(){
   mT1=setTimeout(()=>{menu.classList.remove("open","closing");menu.setAttribute("aria-hidden","true")},850)}
 {const om=$("#openMenu"),cm=$("#closeMenu");if(om)om.onclick=openMenu;if(cm)cm.onclick=closeMenu;}
 /* La cortina cubre, el panel aparece y la cortina se retira hacia abajo */
-const loc=$("#loc");
-$("#openLoc").onclick=()=>loc.classList.add("open");
-$("#closeLoc").onclick=()=>loc.classList.remove("open");
-loc.addEventListener("click",e=>{if(e.target===loc)loc.classList.remove("open")});
-function closeAll(){if(loc)loc.classList.remove("open");if(menu&&menu.classList.contains("open"))closeMenu()}
+const loc=$("#loc"),contact=$("#contact");
+function setOpen(el,on){if(!el)return;el.classList.toggle("open",on);el.setAttribute("aria-hidden",on?"false":"true")}
+{const ol=$("#openLoc"),cl=$("#closeLoc"),oc=$("#openContact"),cc=$("#closeContact");
+ if(ol)ol.onclick=()=>{setOpen(contact,false);setOpen(loc,true)};
+ if(cl)cl.onclick=()=>setOpen(loc,false);
+ if(oc)oc.onclick=()=>{setOpen(loc,false);setOpen(contact,true)};
+ if(cc)cc.onclick=()=>setOpen(contact,false);
+ [loc,contact].forEach(el=>{if(el)el.addEventListener("click",e=>{if(e.target===el)setOpen(el,false)})})}
+function closeAll(){setOpen(loc,false);setOpen(contact,false);if(menu&&menu.classList.contains("open"))closeMenu()}
 
 paint(0);fill(0);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);

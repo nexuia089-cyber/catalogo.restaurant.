@@ -43,7 +43,7 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "Asiático", desc: "Dim sum, sushi, ramen, woks, cócteles y sake.", href: "/webs/asiatico/asiatico.html", icon: "chopsticks" },
   ],
   Postres: [
-    { name: "Postres", desc: "Bar de postres fundentes, con carta y pedidos.", href: "/webs/postres/cuvee-postres.html", icon: "berry" },
+    { name: "Postres", desc: "Bar de postres fundentes, con carta y contacto.", href: "/webs/postres/cuvee-postres.html", icon: "berry" },
     { name: "CUVÉE Fruit", desc: "Helados y postres fríos con fruta de temporada, sin atajos.", href: "/webs/postres/cuvee-fruit-postres2.html", icon: "berry" },
     { name: "Gelateria", desc: "Helado artesanal cada mañana, sorbetes, conos y toppings.", href: "/webs/postres/cuvee-heladeria.html", icon: "cone" },
   ],
