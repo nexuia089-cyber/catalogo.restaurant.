@@ -49,3 +49,8 @@ No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático,
 1. Abrir cada página tocada, en escritorio y en móvil, y comprobar que no hay 404 ni errores de consola.
 2. Ejecutar `npx next build`, que debe pasar.
 3. Hacer commit y push directo a `main`, sin Pull Requests.
+
+## 6. Artefactos de vista previa
+
+- No se crea un Artefacto nuevo cada vez que se hace un cambio. Si ya existe un Artefacto para esa página en el chat, se actualiza siempre ese mismo Artefacto (mismo ID y mismo título fijo, sin renombrarlo) para que se guarden como versiones dentro de una sola miniatura.
+- Cuando solo se edita directamente un archivo `.html` del repositorio, el cambio se aplica al archivo sin generar Artefactos duplicados de vista previa, a menos que el usuario lo pida expresamente.
