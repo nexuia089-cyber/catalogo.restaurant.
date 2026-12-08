@@ -88,13 +88,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tab.on{color:var(--gold)}
 .tab.on::after{transform:scaleX(1)}
 .panel{display:none}
-.panel.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:34px 40px;animation:fadeUp .6s ease both}
+.panel.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:34px 40px;animation:fadeUp .6s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .dish{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;padding:14px;border:1px solid #C9A45C26;background:linear-gradient(135deg,#161311,#0C0B0A);transition:border-color .3s}
 .dish:hover{border-color:#C9A45C99}
 .dish .photo{height:150px;border:1px solid #C9A45C66}
 .dish .photo img{transition:transform .8s}
 .dish:hover .photo img{transform:scale(1.07)}
+.dish>div{min-width:0}
 .dish-top{display:flex;align-items:baseline;gap:10px}
 .dish h3{font-family:var(--disp);font-weight:500;font-size:1.2rem;line-height:1.2}
 .dish .dots{flex:1;border-bottom:1px dotted #C9A45C66;transform:translateY(-4px);min-width:12px}
@@ -152,6 +153,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .dish{grid-template-columns:110px 1fr}.dish .photo{height:110px}
   .panel.on{grid-template-columns:1fr}
 }
+
+.esp-head{background:var(--coal);text-align:center;padding:110px 24px 50px;border-top:1px solid #C9A45C33}
+.esp-head h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:clamp(2.6rem,6vw,5rem);margin:12px 0 14px;color:var(--ivory)}
+.esp-head p{font-family:var(--serif);font-size:1.25rem;color:var(--mute);margin-top:14px}
+.m-cards{display:none}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap}
+@media (max-width:768px){
+  .esp-head{padding:70px 20px 30px}
+  .story{height:auto;padding:0 0 60px}
+  .stage{display:none}
+  .m-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .m-cards::-webkit-scrollbar{display:none}
+  .m-card{flex:0 0 78%;min-width:0;scroll-snap-align:center;border:1px solid #C9A45C88;background:var(--ink);padding:8px}
+  .m-card .photo{height:190px}
+  .m-card b{display:block;font-family:var(--disp);font-weight:500;color:var(--gold);font-size:.8rem;letter-spacing:.2em;margin:12px 6px 2px}
+  .m-card h3{font-family:var(--disp);font-weight:500;font-size:1.35rem;margin:0 6px 6px}
+  .m-card p{font-family:var(--serif);font-size:1rem;color:var(--mute);line-height:1.35;margin:0 6px 8px}
+  .menu{padding:70px 0 70px}
+  .sec-head{margin-bottom:28px}
+  .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -28px 28px;padding:0 18px;gap:0;-webkit-overflow-scrolling:touch}
+  .tab{padding:14px 18px;flex:0 0 auto}.tab::after{left:18px;right:18px}
+  .panel.on{grid-template-columns:1fr;gap:12px}
+  .dish{grid-template-columns:84px 1fr;gap:14px;padding:10px}
+  .dish .photo{height:84px}
+  .dish h3{font-size:1.02rem}.dish .price{font-size:1.15rem}.dish p{font-size:.95rem;margin-top:4px}
+  .band{padding:70px 22px}.loc{padding:70px 0 30px}
+}
 </style>
 </head>
 <body>
@@ -161,7 +190,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <header class="nav" id="nav">
   <a href="#inicio" class="logo">CUVÉE</a>
   <nav class="nav-links">
-    <a href="#especialidades">Especialidades</a>
+    <a href="#menu">Menú</a>
     <a href="#ubicacion">Ubicación</a>
     <a href="#pedir" class="btn" data-open-order>Pedir</a>
   </nav>
@@ -185,6 +214,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 </section>
 
+<div class="esp-head" id="especialidades">
+  <span class="eyebrow">CUVÉE · Alta Cocina Asiática</span>
+  <h2>Especialidades</h2>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <p>Cinco pilares de nuestra cocina</p>
+</div>
 <section class="story" id="pilares">
   <div class="stage">
     <div class="glow" id="glow"></div>
@@ -202,13 +237,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
+  <div class="m-cards" id="mCards"></div>
 </section>
 
-<section class="menu" id="especialidades">
+<section class="menu" id="menu">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">CUVÉE · Carta</span>
-      <h2>Nuestras Especialidades</h2>
+      <h2>Menú</h2>
       <div class="orn"><i></i><b></b><i></i></div>
     </div>
     <div class="tabs" id="tabs" role="tablist"></div>
@@ -294,6 +330,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       s.style.top=(i/(PILARES.length-1)*100)+'%'; prog.appendChild(s); marks.push(s);
     });
   }
+  var mc=$('#mCards');
+  if(mc){
+    PILARES.forEach(function(p,i){
+      var c=document.createElement('article'); c.className='m-card';
+      var ph=document.createElement('div'); ph.className='photo'; ph.appendChild(mkImg(p.ph,700,p.t));
+      var n=document.createElement('b'); n.textContent='0'+(i+1);
+      var h=document.createElement('h3'); h.textContent=p.t;
+      var d=document.createElement('p'); d.textContent=p.d;
+      c.appendChild(ph); c.appendChild(n); c.appendChild(h); c.appendChild(d); mc.appendChild(c);
+    });
+  }
   function setPilar(i){
     if(i===cur) return;
     var first=(cur===-1); cur=i;
@@ -323,36 +370,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   }
 
   var MENU=[
-   {k:'Nigiris',items:[
+   {k:'Sushi',items:[
     ['Nigiri de Salmón','Dos piezas de salmón madurado sobre arroz shari con wasabi fresco.',8.5,'1615361200141-f45040f367be'],
-    ['Nigiri de Atún Rojo','Atún rojo en corte limpio, toque de soja ahumada.',10,'1617196034796-73dfa7b1fd56'],
     ['Tabla Nigiri Mixta','Selección de ocho piezas del día, elegidas por el chef.',26,'1553621042-f6e147245754'],
-    ['Nigiri Aburi','Salmón soplado a la llama con salsa teriyaki y sésamo.',9.5,'1611143669185-af224c5e3252']]},
-   {k:'Makis & Uramakis',items:[
     ['California Roll','Cangrejo, aguacate y pepino, cubierto de sésamo tostado.',12,'1579871494447-9811cf80d66c'],
     ['Maki de Atún Picante','Atún rojo, pepino y mayonesa de shichimi en nori.',13,'1617196035154-1e7e6e28b0db'],
-    ['Uramaki de Aguacate','Aguacate cremoso por fuera, relleno de tempura crujiente.',11,'1564489563601-c53cfc451e93'],
-    ['Maki de Salmón','Salmón fresco y cebollino, enrollado a mano.',10,'1553621042-f6e147245754']]},
-   {k:'Sashimi',items:[
-    ['Sashimi Moriawase','Atún, salmón, pez limón y vieira con daikon y shiso.',29,'1562802378-063ec186a863'],
-    ['Sashimi de Salmón','Seis láminas de salmón con jengibre encurtido.',16,'1615361200141-f45040f367be'],
-    ['Sashimi de Atún','Seis láminas de atún rojo con wasabi rallado.',19,'1617196034796-73dfa7b1fd56'],
-    ['Tataki de Atún','Sellado, con ponzu cítrico y sésamo negro.',18,'1562802378-063ec186a863']]},
-   {k:'Rolls Especiales',items:[
     ['Uramaki Arcoíris','Cangrejo y pepino cubierto de atún, salmón y aguacate.',19,'1582450871972-ab5ca641643d'],
-    ['Dragon Roll','Langostino en tempura, anguila glaseada y aguacate.',20,'1564489563601-c53cfc451e93'],
-    ['Roll Imperial','Salmón, trufa y hojas de oro comestibles.',24,'1579871494447-9811cf80d66c'],
-    ['Spicy Tuna Roll','Atún picante, crujiente de arroz y chile fresco.',17,'1617196035154-1e7e6e28b0db']]},
+    ['Sashimi Moriawase','Atún, salmón, pez limón y vieira con daikon y shiso.',29,'1562802378-063ec186a863']]},
    {k:'Ramen',items:[
     ['Ramen Tonkotsu','Caldo cremoso de cerdo, panceta, huevo marinado y cebollino.',16,'1569718212165-3a8278d5f624'],
     ['Ramen Miso','Caldo de miso con maíz, brotes y mantequilla.',15,'1557872943-16a5ac26437e'],
-    ['Ramen Shoyu','Caldo claro de soja, pollo y alga nori.',15,'1557872943-16a5ac26437e'],
-    ['Yakisoba de Langostinos','Fideos al wok con langostinos y verduras.',19,'1512058564366-18510be2db19']]},
-   {k:'Dim Sum & Entrantes',items:[
-    ['Dim Sum al Vapor','Har gow y siu mai en cesta de bambú.',12,'1563245372-f21724e3856d'],
-    ['Gyozas de Wagyu','Seis empanadillas a la plancha con ponzu.',13,'1534422298391-e4f8c172dddb'],
-    ['Gyozas de Verduras','Cinco piezas crujientes con salsa agridulce.',9,'1496116218417-1a781b1c416c'],
-    ['Bao de Cerdo','Pan al vapor, cerdo lacado y pepino encurtido.',11,'1563245372-f21724e3856d']]}
+    ['Ramen Shoyu','Caldo claro de soja, pollo y alga nori.',15,'1557872943-16a5ac26437e']]},
+   {k:'Arroz',items:[
+    ['Yakimeshi de Langostinos','Arroz salteado al wok con langostinos, huevo y cebollino.',16,'1512058564366-18510be2db19'],
+    ['Donburi de Salmón','Cuenco de arroz con salmón marinado, aguacate y sésamo.',15,'1611143669185-af224c5e3252'],
+    ['Chirashi','Arroz shari cubierto de pescado variado del día.',22,'1562802378-063ec186a863']]},
+   {k:'Bebidas',items:[
+    ['Sake Junmai Frío','Sake servido bien frío, de notas limpias y florales.',7,'1560963689-b5682b6b39ac'],
+    ['Matcha Latte','Matcha ceremonial con leche espumada.',4.5,'1515823064-d6e0c04616a7'],
+    ['Limonada de Yuzu','Cítrica, fresca y burbujeante.',4,'1513558161293-cdaf765ed2fd']]}
   ];
   var tabs=$('#tabs'), panels=$('#panels');
   function showTab(i){
