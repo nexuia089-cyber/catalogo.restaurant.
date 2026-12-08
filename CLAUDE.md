@@ -2,34 +2,32 @@
 
 Estas reglas son obligatorias para cualquier cambio en el proyecto.
 
-## 1. Cada plantilla vive en la carpeta de su categoría
+## 1. Fuente única: `public/webs/<categoria>/`
 
-| Categoría | Carpeta (sitio estático) | Carpeta en Next.js (`public/webs/`) |
-| --- | --- | --- |
-| Italiano | `italiano/` | `public/webs/italiano/` |
-| Asiático | `asiatico/` | `public/webs/asiatico/` |
-| Postres | `postres/` | `public/webs/postres/` |
-| Café & Brunch | `cafe/` | `public/webs/cafe-brunch/` |
-| Autor & Grill | `brasas/` | `public/webs/autor-grill/` |
+Las plantillas solo existen en `public/webs/<categoria>/`. Es la única fuente de verdad: lo que hay ahí es exactamente lo que se ve en producción.
 
-- Toda plantilla nueva o editada se guarda directamente dentro de la carpeta de su categoría.
-- No se dejan archivos HTML sueltos en la raíz. En la raíz solo están `index.html` (catálogo principal), `categoria.html`, `cuvee-principal.html` (redirige a `index.html`) y las carpetas de imágenes compartidas (`img pizza/`, `img ingredientes/`, `videos/`).
-- No se mueven ni se borran las carpetas de imágenes, como `postres/postresimg/` y `postres/postresimg-nuevos/`.
-- No se revierte la organización por carpetas de categoría.
-- El sitio estático se guarda en la carpeta local del usuario (`cuvee-carpeta`) y se replica en este repositorio, en `cuvee-carpeta/`.
+| Categoría | Carpeta |
+| --- | --- |
+| Italiano | `public/webs/italiano/` |
+| Asiático | `public/webs/asiatico/` |
+| Postres | `public/webs/postres/` |
+| Café & Brunch | `public/webs/cafe-brunch/` |
+| Autor & Grill | `public/webs/autor-grill/` |
+
+- Toda plantilla nueva o editada se guarda directamente en `public/webs/<categoria>/`.
+- Nunca se crean ni se mantienen copias en la raíz del repositorio (`italiano/`, `asiatico/`, `postres/`, `cafe/`, `brasas/`, `cuvee-carpeta/`…), ni se sincronizan copias con la carpeta local del usuario. Si el usuario trae una plantilla desde su PC, se copia a `public/webs/<categoria>/` y desde ese momento solo se edita ahí.
+- Las imágenes propias de una plantilla van dentro de su carpeta de categoría, con rutas relativas a la plantilla (por ejemplo `./img-pizza/diavola.webp`, `./postresimg/...`). Se usan formatos ligeros (WebP o JPEG), nunca PNG de varios MB.
+- No se mueven ni se borran las carpetas de imágenes existentes, como `public/webs/postres/postresimg/` y `public/webs/postres/postresimg-nuevos/`.
+- Los nombres de archivo no llevan espacios.
 
 ## 2. Todo cambio se refleja de inmediato en el catálogo
 
 Al añadir, renombrar o quitar una plantilla, en el mismo cambio hay que actualizar:
 
-- `index.html`: el bloque `CONFIG`, en el array `pages` de su categoría.
-- `categoria.html`: el objeto `CATEGORIAS`.
-- `lib/catalog.ts`: el objeto `CATEGORY_PAGES` del sitio Next.js.
-- `public/images/previews/<nombre>.jpg`: la captura de portada (960×600, JPEG ligero) que muestra la tarjeta de la categoría. Se regenera con `node scripts/previews.mjs`.
+- `lib/catalog.ts`: el objeto `CATEGORY_PAGES`, con `href: "/webs/<categoria>/<archivo>.html"`.
+- `public/images/previews/<archivo>.jpg`: la captura de portada (960×600, JPEG ligero) que muestra la tarjeta de la categoría. Se regenera con `node scripts/previews.mjs`.
 
 La vista de categoría nunca monta las plantillas en `<iframe>`: en iPhone, varias páginas vivas a la vez cierran la pestaña por falta de memoria. Cada tarjeta muestra la captura y la plantilla solo se abre al tocarla.
-
-Los enlaces y las vistas previas usan solo rutas relativas limpias, como `./cafe/matin.html`. Un espacio en el nombre se escribe `%20`. Nunca se usan rutas absolutas ni `C:\...`, para que todo funcione igual en local (`file://`) y en GitHub Pages.
 
 No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático, Postres, Café & Brunch, Autor & Grill):
 
