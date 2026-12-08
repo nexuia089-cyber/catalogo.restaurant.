@@ -50,6 +50,8 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
   "Café & Brunch": [
     { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup" },
     { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/brunch-matcha.html", icon: "croissant" },
+    { name: "Café & Bakery", desc: "Espresso, cafés fríos, especiales y pastelería.", href: "/webs/cafe-brunch/cuvee-cafe-bounce3.html", icon: "cup" },
+    { name: "Horno & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "croissant" },
   ],
   "Autor & Grill": [
     { name: "Autor & Grill", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },

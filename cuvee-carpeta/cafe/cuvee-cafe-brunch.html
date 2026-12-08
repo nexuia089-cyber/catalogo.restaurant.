@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>window.__R0=Object.freeze({top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0});/* CUVÉE: rect vacío si un elemento no existe */</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUVÉE · Café &amp; Brunch</title>
+  <meta name="description" content="Café de especialidad, horno propio y brunch sin prisa.">
+  <meta name="theme-color" content="#fdfaf3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/*
+VOICE   luminoso, cálido y artesanal: aire, calma y pequeños detalles que se mueven
+IDEA    la carta de un café de barrio pasada a limpio, con sellos y líneas finas de imprenta
+PICTURE carrusel de fotos con la central destacada; foto grande con etiqueta en píldora junto a la carta
+COLOUR  crema muy claro de fondo, tarjetas crema cálido, texto y botones negro carbón
+TYPE    Poppins (titulares 500–600, texto 400); precios en negrita
+LAYOUT  móvil primero; carta en dos columnas (foto + lista) desde 860px
+*/
+
+/* ===== Colores y tipografía: cámbialos aquí ===== */
+:root{
+  color-scheme:light;
+  --bg:#fdfaf3;        /* fondo general */
+  --card:#fbf3e1;      /* tarjetas crema */
+  --white:#fffdf8;
+  --ink:#111110;       /* texto y botones */
+  --mute:#57524a;      /* texto secundario */
+  --line:#ebe1cc;      /* líneas finas */
+  --open:#2f7a46;
+  --closed:#b0463a;
+  --r:36px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5.4vw,48px);font-weight:500;line-height:1.12}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:10px}
+
+/* Barra de progreso de lectura */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--white);font:600 16px/1 var(--font);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s var(--ease),color .3s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--white);border-radius:inherit;transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(17,17,16,.55)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn .ar{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost::before{background:var(--ink);transform:translateY(101%)}
+.btn-ghost:hover{color:var(--white)}
+.btn-ghost:hover::before{transform:none}
+.btn-sm{min-height:44px;padding:0 22px;font-size:15px}
+.btn-block{width:100%}
+.round{width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:500 22px/1 var(--font);transition:border-color .2s,transform .2s}
+.round:hover{border-color:var(--ink);transform:scale(1.06)}
+.round:active{transform:scale(.94)}
+
+/* ===== Cabecera ===== */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.top.scrolled{border-color:var(--line)}
+.top-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);min-height:68px}
+.logo{font:700 21px/1 var(--font);letter-spacing:.08em;text-decoration:none}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;color:var(--mute);padding:10px 0;position:relative;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:48px;height:48px;margin-left:auto;border:0;background:none;cursor:pointer;position:relative;color:var(--ink)}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+.burger span:first-child{top:19px}.burger span:last-child{top:27px}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* ===== Portada ===== */
+.hero{position:relative;max-width:1060px;margin:auto;text-align:center;padding:clamp(44px,8vw,96px) max(5vw,20px) clamp(28px,4vw,48px)}
+.badge-line{display:flex;justify-content:center;margin-bottom:22px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(38px,8vw,88px);line-height:1.1;letter-spacing:-.035em;padding-bottom:.06em;overflow-wrap:break-word}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:word .9s var(--ease) forwards}
+@keyframes word{to{opacity:1;transform:none}}
+.lead{font-size:clamp(17px,2.1vw,20px);color:var(--mute);margin:20px auto 32px;max-width:40ch;animation:fadeUp .9s .45s var(--ease) both}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:fadeUp .9s .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+.stamp{position:absolute;right:max(2vw,8px);top:clamp(24px,5vw,56px);width:clamp(84px,11vw,124px);height:auto;animation:fadeUp 1s .8s var(--ease) both}
+.stamp text{font:500 10.5px/1 var(--font);letter-spacing:.14em;fill:var(--ink);text-transform:uppercase}
+.stamp .spin{transform-origin:60px 60px;animation:spin 22s linear infinite}
+.stamp .cup{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Carrusel ===== */
+.gallery{position:relative;--sw:min(70vw,410px);padding-bottom:clamp(36px,5vw,64px);animation:fadeUp 1.1s .3s var(--ease) both}
+.track{display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - var(--sw)/2);scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 var(--sw);aspect-ratio:4/5;scroll-snap-align:center;margin:0;border-radius:var(--r);overflow:hidden;background:var(--card);
+  transform:scale(var(--s,.86));opacity:var(--o,.75);will-change:transform;box-shadow:0 30px 50px -36px rgba(17,17,16,calc(var(--sh,0)*.6))}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - (var(--s,.86) - .86) * .85)) translateX(var(--px,0));user-select:none;-webkit-user-drag:none}
+.slide figcaption{position:absolute;left:16px;bottom:16px;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(6px);font-size:14px;font-weight:500;opacity:calc((var(--s,.86) - .86) / .14);transform:translateY(calc((1 - (var(--s,.86) - .86) / .14) * 10px))}
+.arrow{position:absolute;top:calc(50% - 32px);z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(6px);box-shadow:0 8px 22px -10px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--ease)}
+.arrow:hover{transform:scale(1.08)}
+.arrow:active{transform:scale(.94)}
+.arrow svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.prev{left:calc(50% - var(--sw)/2 - 26px)}
+.next{right:calc(50% - var(--sw)/2 - 26px)}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.dots button{width:26px;height:40px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:7px;height:7px;border-radius:99px;background:#d9cfbb;transition:width .4s var(--ease),background .3s}
+.dots button[aria-selected=true]::after{width:24px;background:var(--ink)}
+
+/* Respaldo elegante mientras no haya foto */
+.ph-empty{background:linear-gradient(150deg,#f6ecd6,#fbf3e1 55%,#f1e6cf)}
+.ph-empty img{display:none}
+.ph-empty::after{content:attr(data-alt);position:absolute;inset:auto 16px 50% 16px;transform:translateY(50%);text-align:center;font-weight:500;color:var(--mute);font-size:15px}
+
+/* ===== Cinta de palabras ===== */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--white)}
+.marquee-in{display:flex;width:max-content;gap:0;animation:slide 38s linear infinite;font-size:clamp(18px,2.4vw,26px);font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.marquee-in span{display:inline-flex;align-items:center;gap:26px;padding-right:26px}
+.marquee-in span::after{content:"";width:8px;height:8px;border:1.5px solid var(--ink);border-radius:50%}
+.marquee:hover .marquee-in{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ===== Secciones ===== */
+.band{padding:clamp(60px,9vw,120px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.tint{background:linear-gradient(180deg,var(--bg),#faf1df 40%,var(--bg))}
+.head{text-align:center;margin-bottom:clamp(26px,4vw,44px)}
+.head p,.sub{color:var(--mute);max-width:52ch;margin:14px auto 0;font-size:17px}
+.sub{margin-left:0}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:14px}
+.eyebrow::before,.head .eyebrow::after{content:"";width:28px;height:1px;background:currentColor}
+.head .eyebrow{justify-content:center}
+
+/* ===== Carta ===== */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px;margin-bottom:28px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:500 15px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.tabs button:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.photo:hover img{transform:scale(1.05)}
+.pill{position:absolute;top:18px;left:18px;z-index:1;background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.8);padding:9px 20px;border-radius:999px;font-weight:600;font-size:16px}
+.list{background:var(--card);border-radius:var(--r);padding:clamp(24px,4vw,52px);transition:box-shadow .5s var(--ease)}
+.list:hover{box-shadow:0 30px 60px -40px rgba(17,17,16,.35)}
+.list h3{font-size:clamp(24px,3vw,32px);font-weight:500;margin-bottom:6px}
+.list .kick{color:var(--mute);font-size:15px;margin-bottom:8px}
+.dish{position:relative;padding:18px 12px;margin:0 -12px;border-radius:18px;transition:background .35s,transform .35s var(--ease)}
+.dish::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:1px;background:rgba(17,17,16,.08)}
+.dish:last-child::after{display:none}
+.dish:hover{background:rgba(255,253,248,.75);transform:translateX(4px)}
+.dish-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dish b{font-size:18px;font-weight:600}
+.dots-line{flex:1;border-bottom:1.5px dotted #cfc3aa;transform:translateY(-4px);min-width:16px}
+.price{font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dish p{color:var(--mute);font-size:15.5px;margin-top:6px;max-width:46ch}
+.tag{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:500;padding:3px 11px;border:1px solid var(--ink);border-radius:99px}
+.tag.soft{border-color:#cbbd9f;color:var(--mute)}
+.note{text-align:center;color:var(--mute);font-size:14px;margin-top:26px}
+.menu.swap .photo{animation:fadeUp .7s var(--ease) both}
+.menu.swap .list{animation:fadeUp .7s .08s var(--ease) both}
+.menu.swap .dish{animation:fadeUp .6s var(--ease) both;animation-delay:calc(.15s + var(--i) * 60ms)}
+
+/* ===== Reservas ===== */
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card.soft{background:var(--card);border-color:transparent}
+.card.soft:hover{transform:translateY(-4px);box-shadow:0 26px 50px -34px rgba(17,17,16,.35)}
+.card h3{margin-bottom:14px}
+.facts{list-style:none;padding:0;margin:26px 0 0}
+.facts li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--line)}
+.facts span{color:var(--mute)}
+.facts a{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s var(--ease)}
+.facts a:hover{background-size:100% 1.5px}
+.form{display:grid;gap:16px;position:relative;box-shadow:0 30px 60px -44px rgba(17,17,16,.4)}
+.field{display:grid;gap:6px}
+.field label,.lbl{font-size:14px;font-weight:500}
+input,select,textarea{font:16px/1.4 var(--font);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;min-height:52px;width:100%;transition:border-color .25s,box-shadow .25s}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(17,17,16,.06)}
+.invalid{border-color:var(--closed);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.only-res{display:grid;gap:16px}
+.only-con{display:none}
+.form.contact .only-res{display:none}
+.form.contact .only-con{display:inline}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .45s var(--ease)}
+.form.contact .seg::before{transform:translateX(100%)}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer;z-index:1}
+.seg span{position:relative;display:grid;place-items:center;min-height:44px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute);transition:color .35s}
+.seg input:checked+span{color:var(--white)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper output{font-weight:600;font-size:22px;min-width:2ch;text-align:center}
+.stepper output.pop{animation:pop .3s var(--ease)}
+@keyframes pop{50%{transform:scale(1.25)}}
+.err{color:var(--closed);font-size:14px}
+.err:empty{display:none}
+.done{position:absolute;inset:0;background:var(--white);border-radius:28px;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:24px;animation:fadeUp .5s var(--ease) both}
+.done[hidden]{display:none}
+.done svg{width:64px;height:64px;fill:none;stroke:var(--open);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.done svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .25s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done p{color:var(--mute);max-width:32ch}
+
+/* ===== Horarios y mapa ===== */
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.status.open::before{background:var(--open);animation:ring 2s infinite}
+.status.closed::before{background:var(--closed)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(47,122,70,.35)}100%{box-shadow:0 0 0 10px rgba(47,122,70,0)}}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(17,17,16,.07);font-variant-numeric:tabular-nums}
+.hours li:last-child{border-bottom:0}
+.hours span:last-child{white-space:nowrap}
+.hours .today{font-weight:600}
+.hours .today span:first-child::after{content:"hoy";margin-left:10px;font-size:12px;font-weight:500;padding:2px 9px;border:1px solid var(--ink);border-radius:99px;vertical-align:2px}
+.map-card{display:grid;gap:16px;align-content:start}
+.map{border-radius:20px;overflow:hidden;aspect-ratio:5/3}
+.map svg{width:100%;height:100%}
+.pulse{transform-origin:0 -9px;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.4);opacity:.3}to{transform:scale(1.6);opacity:0}}
+address{font-style:normal;line-height:1.55}
+
+/* ===== Pie ===== */
+.foot{background:var(--card);padding:56px max(5vw,16px) calc(100px + env(safe-area-inset-bottom))}
+.foot-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+.muted{color:var(--mute);margin-top:14px;font-size:15px}
+.muted a{text-decoration:none}
+.social{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
+.social a{width:48px;height:48px;border-radius:50%;background:var(--white);display:grid;place-items:center;transition:transform .35s var(--ease),background .3s,color .3s}
+.social a:hover{transform:translateY(-3px) rotate(-6deg);background:var(--ink);color:var(--white)}
+.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sign{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(17,17,16,.08);font-size:13px;color:var(--mute);text-align:center}
+
+/* ===== Botón flotante (móvil) ===== */
+.fab{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transform:translateY(150%);transition:transform .5s var(--ease)}
+.fab.show{transform:none}
+
+/* ===== Aparición al hacer scroll ===== */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ===== Móvil ===== */
+@media (max-width:759px){
+  .hide-sm{display:none}
+  .burger{display:block}
+  .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:6px max(5vw,16px) 22px;border-bottom:1px solid var(--line);transform:translateY(-10px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility .3s}
+  .nav.open{opacity:1;transform:none;visibility:visible}
+  .nav a{font-size:24px;font-weight:500;color:var(--ink);padding:16px 0;border-bottom:1px solid var(--line)}
+  .nav a::after{display:none}
+  .arrow{width:44px;height:44px}
+  .prev{left:10px}.next{right:10px}
+  .pill{top:14px;left:14px;font-size:15px;padding:7px 16px}
+  .stamp{display:none}
+  .cta .btn{flex:1 1 100%}
+  :root{--r:28px}
+}
+@media (max-width:380px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Tableta y escritorio ===== */
+@media (min-width:760px){
+  .fab{display:none}
+  .foot{padding-bottom:40px}
+  .tabs{justify-content:center}
+}
+@media (min-width:860px){
+  .menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .menu.flip .photo{order:2}
+  .photo{aspect-ratio:4/5;position:sticky;top:100px}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:start}
+  .two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+}
+@media (min-width:1100px){.gallery{--sw:400px}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
+}
+
+</style>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<!--
+  CÓMO EDITAR
+  · Nombre del restaurante cliente, textos, precios, horarios, contacto y fotos:
+    objeto CONFIG al inicio del <script> del final de este archivo (CONFIG.client = nombre del local).
+  · Colores y tipografía: variables al inicio del <style> de este archivo.
+  · Los textos de este HTML son solo el respaldo si el JS no carga.
+-->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="#inicio" data-client>CUVÉE</a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#menu">La carta</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn-sm hide-sm" href="#reservas"><span data-t="navBtn">Apartar mesa</span></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- PORTADA -->
+  <section class="hero" id="inicio">
+    <p class="badge-line"><span class="badge" data-t="heroBadge">Tostado de especialidad · Horno propio</span></p>
+    <h1 id="heroTitle" data-t="heroTitle">Café que abraza, pan que despierta</h1>
+    <p class="lead" data-t="heroSub">Granos de origen, masas horneadas al amanecer y un brunch sin prisa, todos los días.</p>
+    <div class="cta">
+      <a class="btn" href="#menu"><span data-t="heroBtn">Descubrir la carta</span><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#reservas"><span data-t="heroBtn2">Apartar mesa</span></a>
+    </div>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+      <g class="spin"><text><textPath href="#circ" id="stampText">recién tostado · recién horneado · </textPath></text></g>
+      <path d="M48 66c0 7 5 11 12 11s12-4 12-11V54H48zM72 58h3a4 4 0 0 1 0 8h-3M54 46c-2-3 2-4 0-7M61 46c-2-3 2-4 0-7M68 46c-2-3 2-4 0-7" class="cup"/>
+    </svg>
+  </section>
+
+  <!-- CARRUSEL -->
+  <section class="gallery" aria-roledescription="carrusel" aria-label="Galería">
+    <div class="track" id="track" tabindex="0"></div>
+    <button class="arrow prev" id="prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow next" id="next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="dots" id="dots" role="tablist" aria-label="Elegir foto"></div>
+  </section>
+
+  <!-- Cinta de palabras -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
+
+  <!-- CARTA -->
+  <section class="band" id="menu">
+    <div class="head reveal">
+      <span class="eyebrow">La carta</span>
+      <h2 data-t="menuTitle">Pequeña, honesta y de temporada</h2>
+      <p data-t="menuIntro">Del primer espresso al último cruasán: pocas cosas, muy bien hechas.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Secciones de la carta" id="tabs"></div>
+    <div class="menu" id="menuBox" aria-live="polite"></div>
+    <p class="note">Precios orientativos. Cambiamos a bebida vegetal sin coste.</p>
+  </section>
+
+  <!-- RESERVAS Y CONTACTO -->
+  <section class="band tint" id="reservas">
+    <div class="two">
+      <div class="reveal">
+        <span class="eyebrow">Reservas</span>
+        <h2 data-t="resTitle">Guárdate un rincón</h2>
+        <p class="sub" data-t="resSub">Te apartamos mesa para hasta 8 personas. ¿Cumpleaños, reunión o algo más grande? Cuéntanoslo y lo preparamos contigo.</p>
+        <ul class="facts" id="facts"></ul>
+      </div>
+
+      <form class="card form reveal" id="form" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Tipo de solicitud">
+          <label><input type="radio" name="tipo" value="reserva" checked><span>Apartar mesa</span></label>
+          <label><input type="radio" name="tipo" value="contacto"><span>Escribirnos</span></label>
+        </div>
+        <div class="field">
+          <label for="f-name">¿Cómo te llamas?</label>
+          <input id="f-name" name="nombre" autocomplete="name" placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label for="f-tel">Teléfono o correo</label>
+          <input id="f-tel" name="contacto" autocomplete="tel" placeholder="Para confirmarte">
+        </div>
+        <div class="only-res">
+          <div class="row">
+            <div class="field">
+              <label for="f-date">Día</label>
+              <input id="f-date" type="date" name="fecha">
+            </div>
+            <div class="field">
+              <label for="f-time">Hora</label>
+              <select id="f-time" name="hora"></select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="ppl-l">¿Cuántos venís?</span>
+            <div class="stepper" role="group" aria-labelledby="ppl-l">
+              <button type="button" class="round" data-step="-1" aria-label="Una persona menos">−</button>
+              <output id="ppl" aria-live="polite">2</output>
+              <button type="button" class="round" data-step="1" aria-label="Una persona más">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg"><span class="only-res">Algo que debamos saber (opcional)</span><span class="only-con">Tu mensaje</span></label>
+          <textarea id="f-msg" name="mensaje" rows="3" placeholder="Alergias, una sorpresa, carrito de bebé…"></textarea>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-block" type="submit" id="submit">Apartar mi mesa</button>
+
+        <div class="done" id="done" hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
+          <h3 id="done-t">¡Listo!</h3>
+          <p id="done-p"></p>
+          <button type="button" class="btn btn-ghost" id="again">Hacer otra solicitud</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- HORARIOS Y UBICACIÓN -->
+  <section class="band" id="visitanos">
+    <div class="head reveal">
+      <span class="eyebrow">Visítanos</span>
+      <h2 data-t="visitTitle">Te esperamos con la cafetera encendida</h2>
+      <p><span class="status" id="status">Horario</span></p>
+    </div>
+    <div class="two even">
+      <div class="card soft reveal">
+        <h3>Horarios</h3>
+        <ul class="hours" id="hours"></ul>
+      </div>
+      <div class="card soft map-card reveal">
+        <div class="map" role="img" aria-label="Mapa de la ubicación de referencia">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="240" fill="#efeadf"/>
+            <rect x="250" y="18" width="124" height="84" rx="14" fill="#dfe8d3"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M-10 150 L410 120" stroke-width="18"/>
+              <path d="M120 -10 L150 250" stroke-width="10"/>
+              <path d="M300 -10 L280 250" stroke-width="10"/>
+              <path d="M-10 60 L410 40" stroke-width="6"/>
+              <path d="M-10 215 L410 200" stroke-width="6"/>
+              <path d="M30 -10 L60 250" stroke-width="6"/>
+            </g>
+            <g transform="translate(210 130)">
+              <circle cy="-9" r="22" fill="#111" opacity=".08" class="pulse"/>
+              <ellipse cy="22" rx="12" ry="4" fill="#000" opacity=".15"/>
+              <path d="M0 22c-12-14-18-22-18-31a18 18 0 1 1 36 0c0 9-6 17-18 31z" fill="#111"/>
+              <circle r="7" cy="-9" fill="#fdfaf3"/>
+            </g>
+          </svg>
+        </div>
+        <address id="address"></address>
+        <a class="btn btn-ghost btn-block" id="maplink" href="#" rel="noopener" target="_blank">Ver cómo llegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="logo" href="#inicio" data-client>CUVÉE</a>
+      <p class="muted" id="footInfo"></p>
+    </div>
+    <ul class="social" id="social" aria-label="Redes sociales"></ul>
+  </div>
+  <p class="sign"><span data-studio>CUVÉE</span>: Diseño Único</p>
+</footer>
+
+<a class="fab" href="#reservas" id="fab">Apartar mesa</a>
+
+<script>
+/* =====================================================================
+   CONFIG — edita aquí el nombre del local, textos, precios, horarios,
+   contacto y fotos. No hace falta tocar nada más.
+   ===================================================================== */
+const CONFIG = {
+  client: 'CUVÉE',     // ← nombre del restaurante cliente (cabecera, pie y título de la pestaña)
+  studio: 'CUVÉE',     // ← firma del estudio en el pie: "CUVÉE: Diseño Único"
+
+  texts: {
+    heroBadge: 'Tostado de especialidad · Horno propio',
+    heroTitle: 'Café que abraza, pan que despierta',
+    heroSub: 'Granos de origen, masas horneadas al amanecer y un brunch sin prisa, todos los días.',
+    heroBtn: 'Descubrir la carta',
+    heroBtn2: 'Apartar mesa',
+    navBtn: 'Apartar mesa',
+    menuTitle: 'Pequeña, honesta y de temporada',
+    menuIntro: 'Del primer espresso al último cruasán: pocas cosas, muy bien hechas.',
+    resTitle: 'Guárdate un rincón',
+    resSub: 'Te apartamos mesa para hasta 8 personas. ¿Cumpleaños, reunión o algo más grande? Cuéntanoslo y lo preparamos contigo.',
+    visitTitle: 'Te esperamos con la cafetera encendida'
+  },
+  stamp: 'recién tostado · recién horneado · ',
+  marquee: ['Espresso de origen', 'Cruasanes al amanecer', 'Brunch sin prisa', 'Matcha ceremonial', 'Masa madre', 'Cold brew de 18 h'],
+  currency: n => n.toFixed(2).replace('.', ',') + ' $',     // formato de precio: 4,00 $
+
+  // Fotos: [archivo en img/, id de Unsplash, texto alternativo]
+  // Las fotos se cargan desde Unsplash (el nombre de archivo no se usa en esta versión de un solo archivo).
+  photos: {
+    interior:   ['interior.webp',   '1783196721411-dda9a98f630d', 'Salón luminoso con mesas junto a la ventana'],
+    croissants: ['croissants.webp', '1763207291761-e27bb059d851', 'Cruasanes recién horneados'],
+    latteart:   ['latteart.webp',   '1761783768352-e7f42bfa9988', 'Taza con arte latte'],
+    iced:       ['iced.webp',       '1592663527359-cf6642f54cff', 'Café helado con leche'],
+    brunch:     ['brunch.webp',     '1783307525039-b92506474dc8', 'Tostada de aguacate con tomate'],
+    matcha:     ['matcha.webp',     '1515823064-d6e0c04616a7',    'Matcha latte en taza de cerámica'],
+    cafes:      ['cafes.webp',      '1514432324607-a09d9b4aefdd', 'Taza de café recién servida'],
+    bebidas:    ['bebidas.webp',    '1461023058943-07fcbe16d735', 'Latte helado en vaso'],
+    pastry:     ['pastry.webp',     '1542372147193-a7aca54189cd', 'Cruasán y café en la mesa']
+  },
+  // Carrusel: [foto, texto de la etiqueta]
+  carousel: [['interior', 'Luz de mañana'], ['croissants', 'Del horno, cada día'], ['latteart', 'Leche texturizada al momento'], ['brunch', 'Brunch hasta las 15:00'], ['iced', 'Para los días de sol'], ['matcha', 'Matcha batido a mano']],
+
+  // Carta: [nombre, descripción, precio, insignia opcional]
+  menu: [
+    { id: 'cafes', name: 'Cafés de barra', kick: 'Nuestro blend, tostado en pequeños lotes.', photo: 'cafes', label: 'Cortado de la casa', items: [
+      ['Espresso', 'Corto, denso y con final de cacao. Para empezar con calma.', 2.5],
+      ['Cortado', 'Un espresso con una nube de leche, en vaso pequeño.', 3, 'Favorito'],
+      ['Flat white', 'Doble ristretto y leche sedosa, sin espuma de sobra.', 4],
+      ['Cappuccino', 'El de siempre, con cacao espolvoreado si te apetece.', 4],
+      ['Filtrado del día', 'Origen rotativo en V60. Pregunta qué hay hoy en barra.', 4.5, 'Origen único']
+    ] },
+    { id: 'lattes', name: 'Lattes de autor', kick: 'Recetas propias, endulzadas con mesura.', photo: 'matcha', label: 'Matcha de Uji', items: [
+      ['Matcha de Uji', 'Matcha batido a mano con leche de avena.', 4.75, 'Vegano'],
+      ['Chai de la casa', 'Especias que infusionamos nosotros: canela, cardamomo y clavo.', 4.5],
+      ['Latte de miel y lavanda', 'Floral y suave, con miel de la sierra.', 4.75, 'Temporada'],
+      ['Latte de caramelo y sal', 'Caramelo hecho aquí con un pellizco de flor de sal.', 4.75],
+      ['Mocha 70 %', 'Chocolate negro de verdad y un doble espresso.', 4.5]
+    ] },
+    { id: 'bebidas', name: 'Para refrescar', kick: 'Bebidas frías y sin cafeína.', photo: 'bebidas', label: 'Latte helado', items: [
+      ['Latte helado', 'Espresso doble y leche fría sobre mucho hielo.', 4.25],
+      ['Cold brew', 'Dieciocho horas en frío: limpio, dulce y sin amargor.', 4, 'Favorito'],
+      ['Tónica espresso', 'Espresso sobre tónica y piel de naranja.', 4.5, 'Nuevo'],
+      ['Limonada de jengibre', 'Limón exprimido, jengibre fresco y hierbabuena.', 3.75],
+      ['Zumo del día', 'Naranja recién exprimida o el combinado de temporada.', 3.5]
+    ] },
+    { id: 'brunch', name: 'Horno y brunch', kick: 'Hasta las 15:00, también los domingos.', photo: 'brunch', label: 'Tostada de aguacate', items: [
+      ['Cruasán de mantequilla', 'Tres días de laminado. Crujiente, aireado y con olor a mañana.', 3, 'Del horno'],
+      ['Tostada de aguacate', 'Masa madre, aguacate, tomate asado y semillas tostadas.', 9.5],
+      ['Huevos turcos', 'Yogur con ajo, huevos poché y mantequilla de pimentón.', 10.5, 'Nuevo'],
+      ['Brioche francés', 'Frutos rojos, yogur griego y sirope de arce.', 8.5],
+      ['Tarta del día', 'Lo que salga del horno esa mañana. Pregunta en barra.', 4.5]
+    ] }
+  ],
+
+  // Horarios de lunes a domingo: [día, apertura, cierre]
+  hours: [['Lunes', '07:30', '19:00'], ['Martes', '07:30', '19:00'], ['Miércoles', '07:30', '19:00'], ['Jueves', '07:30', '20:00'], ['Viernes', '07:30', '21:00'], ['Sábado', '08:30', '21:00'], ['Domingo', '08:30', '16:00']],
+
+  contact: {
+    address: 'Calle de la Ribera, 24',          // ← dirección de referencia
+    city: '28001 Madrid, España',
+    phone: '+34 910 000 000',
+    email: 'hola@cuvee.cafe',
+    whatsapp: '34600000000',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Calle+de+la+Ribera+24+Madrid'
+  },
+  social: {
+    Instagram: 'https://instagram.com/',
+    TikTok: 'https://tiktok.com/',
+    Facebook: 'https://facebook.com/',
+    WhatsApp: 'https://wa.me/34600000000'
+  }
+};
+
+/* ===================================================================== */
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nombre del local y textos */
+  $$('[data-client]').forEach(el => el.textContent = CONFIG.client);
+  $$('[data-studio]').forEach(el => el.textContent = CONFIG.studio);
+  $$('[data-t]').forEach(el => { const t = CONFIG.texts[el.dataset.t]; if (t) el.textContent = t; });
+  document.title = `${CONFIG.client} · Café & Brunch`;
+  $('#stampText').textContent = CONFIG.stamp.repeat(2);
+
+  // Título de portada: entra palabra a palabra
+  const h1 = $('#heroTitle');
+  h1.setAttribute('aria-label', h1.textContent);
+  h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w" aria-hidden="true" style="animation-delay:${0.08 + i * 0.07}s">${esc(w)}</span>`).join(' ');
+
+  // Cinta de palabras (duplicada para que el bucle sea continuo)
+  const words = CONFIG.marquee.map(w => `<span>${esc(w)}</span>`).join('');
+  $('#marquee').innerHTML = words + words;
+
+  /* Fotos: primero img/, luego Unsplash; si ninguna carga, respaldo limpio */
+  const photo = (key, w) => {
+    const [file, id, alt] = CONFIG.photos[key];
+    const remote = `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+    return `<img src="${remote}" alt="${esc(alt)}" loading="lazy" decoding="async" draggable="false">`;
+  };
+  const wire = root => $$('img', root).forEach(img => {
+    img.addEventListener('error', () => {
+      if (img.dataset.remote) { const r = img.dataset.remote; img.removeAttribute('data-remote'); img.src = r; }
+      else { const p = img.parentElement; p.dataset.alt = img.alt; p.classList.add('ph-empty'); }
+    });
+  });
+
+  /* Cabecera, progreso y navegación */
+  const top = $('#top'), burger = $('#burger'), nav = $('#nav'), fab = $('#fab'), res = $('#reservas'), bar = $('#progress');
+  const setNav = o => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+  burger.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+  $$('a', nav).forEach(a => a.addEventListener('click', () => setNav(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    top.classList.toggle('scrolled', scrollY > 8);
+    const r = (res?.getBoundingClientRect?.()??__R0);
+    fab.classList.toggle('show', scrollY > innerHeight * .6 && !(r.top < innerHeight && r.bottom > 0));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const links = $$('.nav a');
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const s = $(a.hash); if (s) spy.observe(s); });
+
+  /* Aparición escalonada al hacer scroll */
+  const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  $$('.two').forEach(g => $$('.reveal', g).forEach((el, i) => el.style.setProperty('--d', `${i * 0.12}s`)));
+  $$('.reveal').forEach(el => rev.observe(el));
+
+  /* Carrusel: escala, opacidad y parallax según la distancia al centro */
+  const track = $('#track'), dots = $('#dots');
+  track.innerHTML = CONFIG.carousel.map(([k, cap]) => `<figure class="slide">${photo(k, 820)}<figcaption>${esc(cap)}</figcaption></figure>`).join('');
+  wire(track);
+  const slides = $$('.slide', track);
+  dots.innerHTML = slides.map((_, i) => `<button role="tab" aria-label="Foto ${i + 1} de ${slides.length}" aria-selected="false"></button>`).join('');
+  const dotBtns = $$('button', dots);
+  let cur = 0, raf = 0;
+  const paint = () => {
+    raf = 0;
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    slides.forEach((s, i) => {
+      const off = (s.offsetLeft + s.offsetWidth / 2 - mid) / s.offsetWidth, d = Math.min(Math.abs(off), 1.2);
+      const k = Math.max(0, 1 - d);
+      s.style.setProperty('--s', (0.86 + 0.14 * k).toFixed(4));
+      s.style.setProperty('--o', (0.7 + 0.3 * k).toFixed(3));
+      s.style.setProperty('--sh', k.toFixed(3));
+      s.style.setProperty('--px', `${(-off * 6).toFixed(2)}%`);
+      if (Math.abs(off) < bd) { bd = Math.abs(off); best = i; }
+    });
+    if (best !== cur) { cur = best; }
+    dotBtns.forEach((b, i) => b.setAttribute('aria-selected', i === cur));
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  track.addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  const centerOf = s => s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2;
+  const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: centerOf(slides[cur]), behavior: reduce ? 'auto' : 'smooth' }); };
+  requestAnimationFrame(() => { track.scrollLeft = centerOf(slides[1]); cur = 1; paint(); });
+
+  let timer = null, resume = null;
+  const play = () => { if (!reduce && !timer) timer = setInterval(() => go(cur + 1), 4200); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const pause = () => { stop(); clearTimeout(resume); resume = setTimeout(play, 7000); };
+  $('#prev').addEventListener('click', () => { go(cur - 1); pause(); });
+  $('#next').addEventListener('click', () => { go(cur + 1); pause(); });
+  dotBtns.forEach((b, i) => b.addEventListener('click', () => { go(i); pause(); }));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); pause(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); pause(); }
+  });
+  ['wheel', 'touchstart'].forEach(ev => track.addEventListener(ev, pause, { passive: true }));
+  track.addEventListener('mouseenter', stop);
+  track.addEventListener('mouseleave', play);
+  // Arrastrar con el ratón en escritorio
+  let dragX = null, startLeft = 0;
+  track.addEventListener('pointerdown', e => { pause(); if (e.pointerType !== 'mouse') return; dragX = e.clientX; startLeft = track.scrollLeft; track.classList.add('drag'); track.setPointerCapture(e.pointerId); });
+  track.addEventListener('pointermove', e => { if (dragX !== null) track.scrollLeft = startLeft - (e.clientX - dragX); });
+  const endDrag = () => { if (dragX === null) return; dragX = null; track.classList.remove('drag'); go(cur); };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  const vis = new IntersectionObserver(([e]) => e.isIntersecting ? play() : stop());
+  vis.observe(track);
+
+  /* Carta con pestañas */
+  const tabs = $('#tabs'), box = $('#menuBox');
+  tabs.innerHTML = CONFIG.menu.map((c, i) => `<button role="tab" id="t-${c.id}" aria-controls="menuBox" aria-selected="${i === 0}" data-id="${c.id}">${esc(c.name)}</button>`).join('');
+  const show = id => {
+    const i = Math.max(0, CONFIG.menu.findIndex(c => c.id === id)), c = CONFIG.menu[i];
+    box.setAttribute('aria-labelledby', 't-' + c.id);
+    box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+    box.classList.toggle('flip', i % 2 === 1);
+    box.innerHTML = `
+      <div class="photo">${photo(c.photo, 1100)}<span class="pill">${esc(c.label)}</span></div>
+      <div class="list"><h3>${esc(c.name)}</h3><p class="kick">${esc(c.kick)}</p>
+        ${c.items.map(([n, d, p, tag], j) => `<div class="dish" style="--i:${j}">
+          <div class="dish-h"><b>${esc(n)}</b><span class="dots-line"></span><span class="price">${CONFIG.currency(p)}</span></div>
+          <p>${esc(d)}</p>${tag ? `<span class="tag${tag === 'Vegano' || tag === 'Temporada' ? ' soft' : ''}">${esc(tag)}</span>` : ''}
+        </div>`).join('')}
+      </div>`;
+    wire(box);
+    $$('button', tabs).forEach(b => b.setAttribute('aria-selected', b.dataset.id === c.id));
+    try { localStorage.setItem('cuvee-tab', c.id); } catch (e) {}
+  };
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    show(b.dataset.id);
+    b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const bs = $$('button', tabs), i = bs.indexOf(document.activeElement);
+    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length]; n.focus(); n.click();
+  });
+  let saved = null; try { saved = localStorage.getItem('cuvee-tab'); } catch (e) {}
+  show(saved || CONFIG.menu[0].id);
+
+  /* Contacto, dirección y redes */
+  const C = CONFIG.contact, tel = C.phone.replace(/\s/g, '');
+  $('#facts').innerHTML = `
+    <li><span>Llámanos</span><a href="tel:${tel}">${esc(C.phone)}</a></li>
+    <li><span>Escríbenos</span><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">Abrir chat</a></li>`;
+  $('#address').innerHTML = `<b>${esc(C.address)}</b><br>${esc(C.city)}<br><a href="tel:${tel}">${esc(C.phone)}</a>`;
+  $('#maplink').href = C.maps;
+  $('#footInfo').innerHTML = `${esc(C.address)} · ${esc(C.city)}<br><a href="tel:${tel}">${esc(C.phone)}</a> · <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
+  const ICON = {
+    Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+    TikTok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5"/>',
+    Facebook: '<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.8 1.9-1.8H18V2.6c-.4-.1-1.6-.2-3-.2-3 0-4.6 1.8-4.6 5v2.1H7.5V13h2.9v8"/>',
+    WhatsApp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/>'
+  };
+  $('#social').innerHTML = Object.entries(CONFIG.social).map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${ICON[n] || ''}</svg></a></li>`).join('');
+
+  /* Horarios y estado "abierto ahora" */
+  const H = CONFIG.hours, now = new Date(), today = (now.getDay() + 6) % 7;
+  const mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+  $('#hours').innerHTML = H.map(([d, a, c], i) => `<li class="${i === today ? 'today' : ''}"><span>${d}</span><span>${a} – ${c}</span></li>`).join('');
+  const nowM = now.getHours() * 60 + now.getMinutes(), [, oa, oc] = H[today], st = $('#status');
+  if (nowM >= mins(oa) && nowM < mins(oc)) { st.textContent = `Abierto ahora · hasta las ${oc}`; st.classList.add('open'); }
+  else { st.textContent = `Ahora cerrado · abrimos ${nowM < mins(oa) ? 'hoy a las ' + oa : 'mañana a las ' + H[(today + 1) % 7][1]}`; st.classList.add('closed'); }
+
+  /* Reservas y contacto */
+  const form = $('#form'), date = $('#f-date'), time = $('#f-time'), ppl = $('#ppl'), err = $('#err');
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  date.min = ymd(now); date.value = ymd(now);
+  const max = new Date(now); max.setDate(max.getDate() + 60); date.max = ymd(max);
+  const fillTimes = () => {
+    const [y, m, d] = date.value.split('-').map(Number); if (!y) return;
+    const [, a, c] = H[(new Date(y, m - 1, d).getDay() + 6) % 7];
+    const isToday = date.value === ymd(new Date()), n = new Date(), minNow = n.getHours() * 60 + n.getMinutes() + 30;
+    const opts = [];
+    for (let t = mins(a); t <= mins(c) - 60; t += 30) if (!isToday || t >= minNow) opts.push(`${pad(t / 60 | 0)}:${pad(t % 60)}`);
+    const prev = time.value;
+    time.innerHTML = opts.length ? opts.map(o => `<option${o === prev ? ' selected' : ''}>${o}</option>`).join('') : '<option value="">Hoy ya no quedan horas</option>';
+  };
+  date.addEventListener('change', fillTimes); fillTimes();
+  let people = 2;
+  $$('[data-step]', form).forEach(b => b.addEventListener('click', () => {
+    people = Math.min(8, Math.max(1, people + +b.dataset.step)); ppl.textContent = people;
+    ppl.classList.remove('pop'); void ppl.offsetWidth; ppl.classList.add('pop');
+  }));
+  const setMode = () => {
+    const c = form.tipo.value === 'contacto';
+    form.classList.toggle('contact', c);
+    $('#submit').textContent = c ? 'Enviar mensaje' : 'Apartar mi mesa';
+    $('#f-msg').placeholder = c ? 'Cuéntanos qué necesitas' : 'Alergias, una sorpresa, carrito de bebé…';
+    err.textContent = '';
+  };
+  $$('input[name=tipo]', form).forEach(r => r.addEventListener('change', setMode));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const c = form.tipo.value === 'contacto';
+    const need = [$('#f-name'), $('#f-tel'), ...(c ? [$('#f-msg')] : [date, time])];
+    const bad = need.filter(f => !f.value.trim());
+    need.forEach(f => f.classList.remove('invalid'));
+    void form.offsetWidth;
+    bad.forEach(f => f.classList.add('invalid'));
+    if (bad.length) { err.textContent = 'Nos falta algún dato: revisa los campos marcados.'; bad[0].focus(); return; }
+    err.textContent = '';
+    const name = $('#f-name').value.trim().split(' ')[0];
+    const nice = new Date(date.value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('#done-t').textContent = c ? `¡Gracias, ${name}!` : `¡Te guardamos el sitio, ${name}!`;
+    $('#done-p').textContent = c ? 'Hemos recibido tu mensaje. Te contestamos muy pronto.'
+      : `${people} ${people === 1 ? 'persona' : 'personas'}, ${nice} a las ${time.value}. Te lo confirmamos por ${$('#f-tel').value.includes('@') ? 'correo' : 'teléfono'}.`;
+    $('#done').hidden = false; $('#again').focus();
+  });
+  $('#again').addEventListener('click', () => {
+    form.reset(); people = 2; ppl.textContent = 2; date.value = ymd(new Date()); fillTimes(); setMode();
+    $('#done').hidden = true; $('#f-name').focus();
+  });
+  $$('input,textarea,select', form).forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
+}
+
+</script>
+</body>
+</html>
