@@ -25,6 +25,9 @@ Al añadir, renombrar o quitar una plantilla, en el mismo cambio hay que actuali
 - `index.html`: el bloque `CONFIG`, en el array `pages` de su categoría.
 - `categoria.html`: el objeto `CATEGORIAS`.
 - `lib/catalog.ts`: el objeto `CATEGORY_PAGES` del sitio Next.js.
+- `public/images/previews/<nombre>.jpg`: la captura de portada (960×600, JPEG ligero) que muestra la tarjeta de la categoría. Se regenera con `node scripts/previews.mjs`.
+
+La vista de categoría nunca monta las plantillas en `<iframe>`: en iPhone, varias páginas vivas a la vez cierran la pestaña por falta de memoria. Cada tarjeta muestra la captura y la plantilla solo se abre al tocarla.
 
 Los enlaces y las vistas previas usan solo rutas relativas limpias, como `./cafe/matin.html`. Un espacio en el nombre se escribe `%20`. Nunca se usan rutas absolutas ni `C:\...`, para que todo funcione igual en local (`file://`) y en GitHub Pages.
 

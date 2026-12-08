@@ -18,36 +18,38 @@ const ICONS: Record<PageIcon, React.ReactNode> = {
   knife: <><path d="M3 21 15.5 8.5" /><path d="M14 10 19.5 4.5c1.5 1.5 1.5 4-.3 5.8L16 13.5" /><path d="M6 15l3 3" /></>,
 };
 
+/** Nombre de la captura de portada de cada página: "/webs/postres/cuvee-postres.html" → "cuvee-postres". */
+function previewSlug(href: string) {
+  return href.replace(/^\/webs\/[^/]+\//, "").replace(/\.html$/, "").replace(/^\//, "");
+}
+
 /**
- * Miniatura viva: la propia web en un iframe de 1440×900 escalado al ancho de la tarjeta.
- * Detrás queda un fondo con pulso/shimmer hasta que la web pinta.
+ * Miniatura ligera: una captura estática (960×600, JPEG) de la portada de la web.
+ * La web real (public/webs/...) solo se abre al tocar la tarjeta, así nunca hay varias páginas vivas a la vez.
  */
-function Screen({ src, priority }: { src: string; priority: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.4);
-  const [live, setLive] = useState(false);
-
+function Screen({ href, alt, priority }: { href: string; alt: string; priority: boolean }) {
+  const img = useRef<HTMLImageElement>(null);
+  const [ready, setReady] = useState(false);
+  // Si la imagen ya estaba en caché, puede cargar antes de que React escuche onLoad.
   useEffect(() => {
-    const el = ref.current;
+    const el = img.current;
     if (!el) return;
-    setScale(el.clientWidth / 1440);
-    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / 1440));
-    ro.observe(el);
-    return () => ro.disconnect();
+    if (el.complete) setReady(true);
   }, []);
-
   return (
-    <div ref={ref} className={`cat-screen${live ? " is-live" : ""}`}>
-      <iframe
-        src={src}
-        title=""
-        tabIndex={-1}
-        aria-hidden
-        scrolling="no"
+    <div className={`cat-screen${ready ? " is-live" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={img}
+        src={`/images/previews/${previewSlug(href)}.jpg`}
+        alt={alt}
+        width={960}
+        height={600}
         loading={priority ? "eager" : "lazy"}
-        sandbox="allow-scripts allow-same-origin"
-        style={{ transform: `scale(${scale})` }}
-        onLoad={() => setLive(true)}
+        decoding="async"
+        fetchPriority={priority ? "high" : "low"}
+        onLoad={() => setReady(true)}
+        onError={() => setReady(true)}
       />
     </div>
   );
@@ -57,7 +59,7 @@ function Screen({ src, priority }: { src: string; priority: boolean }) {
 export default function CategoryView({ name, pages }: { name: string; pages: CategoryPage[] }) {
   return (
     <>
-      <header className="sticky top-0 z-20 flex items-center gap-3.5 border-b border-cream/[0.07] bg-[rgba(5,3,4,0.86)] px-[clamp(16px,4vw,56px)] py-[22px] backdrop-blur-[10px]">
+      <header className="sticky top-0 z-20 flex items-center gap-3.5 border-b border-cream/[0.07] bg-[rgba(5,3,4,0.94)] px-[clamp(16px,4vw,56px)] py-[22px] min-[761px]:bg-[rgba(5,3,4,0.86)] min-[761px]:backdrop-blur-[10px]">
         <nav aria-label="Ruta" className="flex items-baseline gap-3.5 whitespace-nowrap font-serif text-[clamp(22px,2.6vw,30px)] leading-none">
           <Link href="/catalogo" aria-label="CUVÉE, volver al catálogo" className="tracking-[0.12em] text-ruby transition-colors hover:text-ruby-bright">
             CUVÉE
@@ -71,7 +73,7 @@ export default function CategoryView({ name, pages }: { name: string; pages: Cat
         {pages.map((p, i) => (
           <a key={p.href} href={p.href} aria-label={`${p.name}: ${p.desc}`} data-cursor className="group block min-w-0 outline-none">
             <div className="relative rounded-[clamp(18px,2.4vw,34px)] border border-transparent bg-[#0f0a0b] p-[clamp(14px,3.4%,44px)] transition-colors duration-300 group-hover:border-ruby-bright group-focus-visible:border-ruby-bright">
-              <Screen src={p.href} priority={i < 2} />
+              <Screen href={p.href} alt={`Portada de ${p.name}`} priority={i < 2} />
             </div>
             <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3.5">
               <span aria-hidden className="grid h-[52px] w-[52px] place-items-center rounded-[14px] border border-ruby/40 bg-[#170d0f] text-ruby-bright">

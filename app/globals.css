@@ -53,15 +53,16 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 .big-e { font-weight: 300; color: transparent; -webkit-text-stroke: 1.5px rgba(241, 233, 218, 0.9); paint-order: stroke; }
 @supports not (-webkit-text-stroke: 1px) { .big-e { color: rgba(241, 233, 218, 0.75); } }
 
-/* Miniaturas vivas de la vista de categoría: iframe 1440×900 escalado; detrás, pulso + shimmer hasta que carga */
+/* Miniaturas de la vista de categoría: captura estática de la portada; detrás, pulso + shimmer hasta que carga */
 .cat-screen {
   position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #12100e;
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9); isolation: isolate; clip-path: inset(0 round 10px);
 }
-.cat-screen iframe {
-  position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0;
-  transform-origin: 0 0; pointer-events: none; background: transparent;
+.cat-screen img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  opacity: 0; transition: opacity 0.4s ease;
 }
+.cat-screen.is-live img { opacity: 1; }
 .cat-screen::before {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(100deg, transparent 25%, rgba(241, 233, 218, 0.07) 50%, transparent 75%) 0 0 / 250% 100% no-repeat,
@@ -71,6 +72,11 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 .cat-screen.is-live::before { animation: none; opacity: 0; }
 @keyframes shimmer { from { background-position: 150% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
 @keyframes cat-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+/* En móvil, sin sombra grande ni brillo animado en cada tarjeta: menos trabajo de GPU con muchas tarjetas a la vez. */
+@media (max-width: 760px) {
+  .cat-screen { box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.9); clip-path: none; }
+  .cat-screen::before { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .float-card, .seal-ring, .seal-dot, .hero-glow, .cat-screen::before { animation: none; }
