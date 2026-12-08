@@ -82,3 +82,14 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
   .float-card, .seal-ring, .seal-dot, .hero-glow, .cat-screen::before { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Catálogo principal: fondo oscuro con rejilla fina y resplandor carmesí, y serif editorial. */
+.catalogo-bg {
+  background:
+    radial-gradient(55% 45% at 100% 40%, rgba(150, 16, 30, 0.32), transparent 70%),
+    radial-gradient(50% 45% at 0% 70%, rgba(150, 16, 30, 0.28), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 120px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 120px 100%,
+    #070506;
+}
+.cat-serif { font-family: var(--cat-serif), var(--font-serif); }

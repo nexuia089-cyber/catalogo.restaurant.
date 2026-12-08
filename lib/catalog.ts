@@ -9,13 +9,16 @@ export const categorySlug = (c: Category) =>
 
 export const getCategory = (slug: string) => CATEGORIES.find((c) => categorySlug(c) === slug);
 
-/** Imagen de portada de cada categoría (la que ve el carrusel principal). */
+/**
+ * Portada de cada categoría en el carrusel principal: captura vertical (512×800, JPEG ligero) de una web real de public/webs.
+ * Italiano: ruota-pizzeria · Asiático: asiatico · Postres: cuvee-postres · Café & Brunch: cuvee-cafe-bounce3 · Autor & Grill: cuvee-street-food.
+ */
 export const CATEGORY_COVERS: Record<Category, string> = {
-  Italiano: "/images/pizza.jpg",
-  Asiático: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=75",
-  Postres: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=75",
-  "Café & Brunch": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=75",
-  "Autor & Grill": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=75",
+  Italiano: "/images/covers/italiano.jpg",
+  Asiático: "/images/covers/asiatico.jpg",
+  Postres: "/images/covers/postres.jpg",
+  "Café & Brunch": "/images/covers/cafe-brunch.jpg",
+  "Autor & Grill": "/images/covers/autor-grill.jpg",
 };
 
 /** Icono de línea de cada página en la vista de categoría. */

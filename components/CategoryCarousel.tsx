@@ -16,7 +16,7 @@ function placement(d: number) {
   if (a > 2) {
     return { transform: `translateX(calc(var(--cw) * ${sign * 2.6})) scale(0.6)`, opacity: 0, visible: false };
   }
-  const x = [0, 1.12, 1.95][a];
+  const x = [0, 1.18, 2.12][a];
   const scale = [1.14, 0.88, 0.76][a];
   const rot = [0, 24, 34][a] * -sign; // gira hacia el centro
   const z = [0, -90, -180][a];
@@ -66,7 +66,7 @@ export default function CategoryCarousel({ active, onChange }: Props) {
   useEffect(() => { prevOffsets.current = offsets; });
 
   return (
-    <div className="[--cw:clamp(150px,min(20vw,calc((100dvh-15rem)/1.95)),280px)]">
+    <div className="[--cw:clamp(150px,min(20vw,calc((100dvh-19rem)/1.95)),300px)]">
       <div
         role="group"
         aria-roledescription="carrusel"
@@ -93,18 +93,39 @@ export default function CategoryCarousel({ active, onChange }: Props) {
 
           const face = (
             <span
-              className={`@container relative block h-full w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#3a1119] to-[#120709] transition-[border-color,box-shadow] duration-500 ${
+              className={`@container relative flex h-full w-full flex-col overflow-hidden rounded-[18px] bg-[#120c0d] transition-[border-color,box-shadow] duration-500 ${
                 isCenter
-                  ? "border-2 border-[#ff2a4d] shadow-[0_0_0_1px_rgba(255,42,77,0.5),0_0_40px_6px_rgba(220,30,60,0.45)]"
-                  : "border border-ruby/40 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)]"
+                  ? "border-2 border-[#e5323f] shadow-[0_0_0_1px_rgba(229,50,63,0.45),0_0_46px_8px_rgba(229,50,63,0.42)]"
+                  : "border border-white/15 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.95)]"
               }`}
             >
-              {/* Imagen propia de cada categoría; si no carga queda el degradado rubí */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={CATEGORY_COVERS[category]} alt="" loading="eager" draggable={false} onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 h-full w-full object-cover" />
-              <span className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/70" />
-              <span className="absolute inset-0 flex items-center justify-center px-[6cqw] text-center font-serif uppercase leading-[1.05] tracking-wide text-cream [text-shadow:0_2px_18px_rgba(0,0,0,0.85)]" style={{ fontSize: "15cqw" }}>
-                {category}
+              {/* Barra de ventana web sutil */}
+              <span aria-hidden className="flex h-[7cqw] shrink-0 items-center gap-[1.6cqw] border-b border-white/10 bg-[#1b1516] px-[4cqw]">
+                <i className="h-[2.2cqw] w-[2.2cqw] rounded-full bg-white/25" />
+                <i className="h-[2.2cqw] w-[2.2cqw] rounded-full bg-white/25" />
+                <i className="h-[2.2cqw] w-[2.2cqw] rounded-full bg-white/25" />
+              </span>
+              {/* Captura real de una web de la categoría */}
+              <span className="relative block min-h-0 flex-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={CATEGORY_COVERS[category]}
+                  alt=""
+                  width={512}
+                  height={800}
+                  loading={Math.abs(d) <= 1 ? "eager" : "lazy"}
+                  decoding="async"
+                  draggable={false}
+                  onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black via-black/80 to-transparent" />
+                <span
+                  className="absolute inset-x-0 bottom-0 px-[6cqw] pb-[8cqw] text-center cat-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
+                  style={{ fontSize: category.length > 9 ? "13cqw" : "15cqw" }}
+                >
+                  {category}
+                </span>
               </span>
             </span>
           );
@@ -148,11 +169,11 @@ export default function CategoryCarousel({ active, onChange }: Props) {
           );
         })}
 
-        <button onClick={() => go(-1)} aria-label="Anterior" className="absolute left-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-ruby/60 bg-black/50 p-2 text-cream transition hover:bg-ruby/30 md:left-8">
-          <ChevronLeft size={20} />
+        <button onClick={() => go(-1)} aria-label="Anterior" className="absolute left-3 top-1/2 z-30 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#e5323f]/70 bg-black/60 text-[#f4efe8] transition hover:bg-[#e5323f]/25 md:left-8 md:h-14 md:w-14">
+          <ChevronLeft size={22} />
         </button>
-        <button onClick={() => go(1)} aria-label="Siguiente" className="absolute right-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-ruby/60 bg-black/50 p-2 text-cream transition hover:bg-ruby/30 md:right-8">
-          <ChevronRight size={20} />
+        <button onClick={() => go(1)} aria-label="Siguiente" className="absolute right-3 top-1/2 z-30 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#e5323f]/70 bg-black/60 text-[#f4efe8] transition hover:bg-[#e5323f]/25 md:right-8 md:h-14 md:w-14">
+          <ChevronRight size={22} />
         </button>
       </div>
     </div>
