@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import SiteNav from "@/components/SiteNav";
 import "./como-funciona.css";
+import { versioned } from "@/lib/assets";
 
 export const metadata: Metadata = { title: "Cómo funciona — CUVÉE" };
 
@@ -79,7 +80,7 @@ function Thumbs() {
     <div className="hw-visual hw-thumbs" aria-hidden>
       {shots.map(([src, cls]) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt="" width={960} height={600} loading="lazy" decoding="async" className={`hw-thumb ${cls}`} />
+        <img key={src} src={versioned(src)} alt="" width={960} height={600} loading="lazy" decoding="async" className={`hw-thumb ${cls}`} />
       ))}
     </div>
   );

@@ -25,7 +25,13 @@ Las plantillas solo existen en `public/webs/<categoria>/`. Es la única fuente d
 Al añadir, renombrar o quitar una plantilla, en el mismo cambio hay que actualizar:
 
 - `lib/catalog.ts`: el objeto `CATEGORY_PAGES`, con `href: "/webs/<categoria>/<archivo>.html"`.
-- `public/images/previews/<archivo>.jpg`: la captura de portada (960×600, JPEG ligero) que muestra la tarjeta de la categoría. Se regenera con `node scripts/previews.mjs`.
+- `public/images/previews/<archivo>.jpg`: la captura de portada (960×600, JPEG ligero) que muestra la tarjeta de la categoría.
+- `public/images/covers/<categoria>.jpg`: la portada vertical (512×800) del carrusel principal, si cambia la web que la usa (ver `COVERS` en `scripts/previews.mjs` y `CATEGORY_COVERS` en `lib/catalog.ts`).
+- Ambas capturas se regeneran juntas con `node scripts/previews.mjs` (con el sitio en marcha en `npx next start -p 3000`).
+
+### Sin caché obsoleta
+
+Las URLs de plantillas, capturas y portadas llevan `?v=<huella>` mediante `versioned()` de `lib/assets.ts`. Las huellas están en `lib/asset-versions.json`, que se regenera solo en cada `npm run build` (`prebuild` → `scripts/asset-versions.mjs`). Cualquier imagen o enlace nuevo a `public/webs` o `public/images` debe pasar por `versioned()`.
 
 La vista de categoría nunca monta las plantillas en `<iframe>`: en iPhone, varias páginas vivas a la vez cierran la pestaña por falta de memoria. Cada tarjeta muestra la captura y la plantilla solo se abre al tocarla.
 
@@ -33,6 +39,18 @@ No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático,
 
 - El nombre grande va dentro de cada tarjeta, sin repetir textos ni añadir etiquetas extra.
 - La tarjeta central es la más grande y lleva borde rojo.
+
+### Flujo de guardado de cada versión (vista previa → carpeta → CUVÉE)
+
+Cada vez que se genera o actualiza una plantilla y se muestra en vista previa o miniatura, en ese mismo paso:
+
+1. Se guarda en `public/webs/<categoria>/<archivo>.html`, **reemplazando** la versión anterior con el mismo nombre (nunca `-v2`, `-copia`, `-nuevo`, ni carpetas de sincronización tipo `sync-AAAA-MM-DD`).
+2. Se enlaza en `CATEGORY_PAGES` y se regeneran sus capturas (`node scripts/previews.mjs`).
+3. Se ejecuta `npm run build` y se sube a `main`.
+
+Así la vista previa, la carpeta del proyecto y lo publicado en CUVÉE son el mismo archivo. Las copias en la carpeta compartida del proyecto o en el PC del usuario no son fuente de verdad: si se trae algo de ahí, se compara primero con `public/webs/` y solo se usa si es más nuevo y está completo.
+
+`entrega/cuvee-principal.html` es la página principal descargable para el cliente (no es una plantilla) y es el único HTML fuera de `public/webs/`.
 
 ## 3. Marca y limpieza
 

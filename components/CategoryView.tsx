@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { CategoryPage, PageIcon } from "@/lib/catalog";
+import { versioned } from "@/lib/assets";
 
 /** Iconos de línea (24×24) de cada tarjeta. */
 const ICONS: Record<PageIcon, React.ReactNode> = {
@@ -41,7 +42,7 @@ function Screen({ href, alt, priority }: { href: string; alt: string; priority: 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={img}
-        src={`/images/previews/${previewSlug(href)}.jpg`}
+        src={versioned(`/images/previews/${previewSlug(href)}.jpg`)}
         alt={alt}
         width={960}
         height={600}
@@ -71,7 +72,7 @@ export default function CategoryView({ name, pages }: { name: string; pages: Cat
 
       <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-[clamp(20px,2.6vw,40px)] gap-y-[clamp(40px,4vw,64px)] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)] min-[761px]:grid-cols-2">
         {pages.map((p, i) => (
-          <a key={p.href} href={p.href} aria-label={`${p.name}: ${p.desc}`} data-cursor className="group block min-w-0 outline-none">
+          <a key={p.href} href={versioned(p.href)} aria-label={`${p.name}: ${p.desc}`} data-cursor className="group block min-w-0 outline-none">
             <div className="relative rounded-[clamp(18px,2.4vw,34px)] border border-transparent bg-[#0f0a0b] p-[clamp(14px,3.4%,44px)] transition-colors duration-300 group-hover:border-ruby-bright group-focus-visible:border-ruby-bright">
               <Screen href={p.href} alt={`Portada de ${p.name}`} priority={i < 2} />
             </div>

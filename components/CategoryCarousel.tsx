@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CATEGORIES, CATEGORY_COVERS, categorySlug, type Category } from "@/lib/catalog";
+import { versioned } from "@/lib/assets";
 
 /**
  * Posición de cada tarjeta según su distancia `d` al centro.
@@ -109,7 +110,7 @@ export default function CategoryCarousel({ active, onChange }: Props) {
               <span className="relative block min-h-0 flex-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={CATEGORY_COVERS[category]}
+                  src={versioned(CATEGORY_COVERS[category])}
                   alt=""
                   width={512}
                   height={800}
