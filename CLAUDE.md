@@ -40,15 +40,17 @@ No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático,
 - El nombre grande va dentro de cada tarjeta, sin repetir textos ni añadir etiquetas extra.
 - La tarjeta central es la más grande y lleva borde rojo.
 
-### Flujo de guardado de cada versión (vista previa → carpeta → CUVÉE)
+### Flujo obligatorio de sincronización (Claude → carpeta local → CUVÉE)
 
-Cada vez que se genera o actualiza una plantilla y se muestra en vista previa o miniatura, en ese mismo paso:
+Cada categoría tiene **4 plantillas activas**. Cada vez que llega o se genera un archivo nuevo, o se actualiza uno, en ese mismo paso:
 
-1. Se guarda en `public/webs/<categoria>/<archivo>.html`, **reemplazando** la versión anterior con el mismo nombre (nunca `-v2`, `-copia`, `-nuevo`, ni carpetas de sincronización tipo `sync-AAAA-MM-DD`).
-2. Se enlaza en `CATEGORY_PAGES` y se regeneran sus capturas (`node scripts/previews.mjs`).
-3. Se ejecuta `npm run build` y se sube a `main`.
+1. **Repo (fuente de verdad):** se guarda en `public/webs/<categoria>/<archivo>.html`, **reemplazando** la versión anterior con el mismo nombre (nunca `-v2`, `-copia`, `-nuevo`, `index.html` ni carpetas `sync-AAAA-MM-DD`). Sus imágenes van en una subcarpeta propia de la categoría con rutas relativas (`./img-omakase/`, `./helados/`…).
+2. **Catálogo:** se enlaza en `CATEGORY_PAGES` (`lib/catalog.ts`) y se regeneran sus capturas con `node scripts/previews.mjs`.
+3. **Publicación:** `npm run build` (recalcula las huellas `?v=`) y commit + push directo a `main`; Vercel publica CUVÉE.
+4. **Carpeta local del usuario** (`Documents\cuvee-carpeta`): si está conectada, se copia ahí el mismo archivo, con el mismo nombre y las mismas subcarpetas de imágenes, sobrescribiendo la versión vieja. Equivalencias de carpeta: `cafe-brunch/` ↔ `cafe/` y `autor-grill/` ↔ `brasas/`; el resto se llama igual.
+5. **Vista previa en Claude:** se actualiza el mismo Artefacto (ver sección 6), nunca uno nuevo.
 
-Así la vista previa, la carpeta del proyecto y lo publicado en CUVÉE son el mismo archivo. Las copias en la carpeta compartida del proyecto o en el PC del usuario no son fuente de verdad: si se trae algo de ahí, se compara primero con `public/webs/` y solo se usa si es más nuevo y está completo.
+Así lo que muestra Claude, la carpeta local y lo publicado en CUVÉE son el mismo archivo. Si se trae algo de la carpeta local o de la carpeta compartida, se compara primero con `public/webs/` y solo se usa si es más nuevo y está completo; las marcas ajenas (por ejemplo nombres de chef o de local) se pasan a CUVÉE.
 
 `entrega/cuvee-principal.html` es la página principal descargable para el cliente (no es una plantilla) y es el único HTML fuera de `public/webs/`.
 

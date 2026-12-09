@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUVÉE · Omakase · Cocina japonesa de autor</title>
+<meta name="claude:search" content="Web de un restaurante japonés de autor de CUVÉE, en negro puro con acentos champán-dorado. Portada centrada con un vídeo ambiental de sushi en bucle, una sección de esencia del restaurante en dos columnas, una carta interactiva por pestañas cuya fotografía grande cambia al elegir cada plato, y un cierre con horarios, dirección y botones para hacer un pedido. Estilo editorial elegante tipo omakase.">
+<script>window.__R0={x:0,y:0,top:0,left:0,right:0,bottom:0,width:0,height:0};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#000;--iv:#F5F2EB;--gd:#D4BE92;--mut:rgba(245,242,235,.66);--line:rgba(212,190,146,.28);--frame:rgba(212,190,146,.2);--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--pad:clamp(20px,5vw,96px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bk);scroll-behavior:smooth}
+body{background:var(--bk);color:var(--iv);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:rgba(8,8,8,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,242,235,.08)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);color:var(--gd);font-size:clamp(1.05rem,2.2vw,1.55rem);letter-spacing:.05em;white-space:nowrap}
+.seal{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--gd);border-radius:6px;font-family:var(--serif);font-size:1rem}
+.links{display:flex;gap:clamp(12px,2vw,26px);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.links a{transition:color .25s}.links a:hover{color:var(--gd)}
+.pill{display:inline-block;padding:.85em 1.8em;border:1px solid var(--gd);border-radius:999px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;text-align:center}
+.pill.fill{background:var(--gd);color:#000;font-weight:600}
+.pill:hover{background:var(--iv);color:#000;border-color:var(--iv)}
+.nav .pill{padding:.6em 1.4em}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--bk);text-align:center}
+.vwrap{position:absolute;left:50%;bottom:-8vh;width:min(70vw,1100px);aspect-ratio:16/9;transform:translateX(-50%);z-index:1;
+  -webkit-mask-image:radial-gradient(ellipse 50% 54% at 50% 50%,#000 48%,transparent 100%);mask-image:radial-gradient(ellipse 50% 54% at 50% 50%,#000 48%,transparent 100%)}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000;mix-blend-mode:lighten;opacity:0;transition:opacity .5s ease}
+.vwrap video.ok{opacity:1}
+.vwrap video.fade{opacity:0}
+.hcopy{position:relative;z-index:3;padding:clamp(120px,19vh,190px) var(--pad) 0}
+.kicker{font-size:clamp(.75rem,1.1vw,.95rem);letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin-bottom:22px}
+.hcopy h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,6vw,5.4rem);line-height:1.08;letter-spacing:-.01em}
+.hcopy h1 em{color:var(--gd)}
+.hcopy p{margin:22px auto 30px;color:var(--mut);font-size:clamp(.95rem,1.4vw,1.2rem);max-width:34em}
+.btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.tag{position:absolute;left:var(--pad);bottom:28px;z-index:3;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding-top:12px;border-top:1px solid var(--line)}
+.idx{position:absolute;right:var(--pad);bottom:26px;z-index:3;display:flex;font-size:.85rem;letter-spacing:.1em;color:var(--mut)}
+.idx span{padding:0 16px;border-left:1px solid var(--line);transition:color .3s}
+.idx span:first-child{border:0}
+.idx span.on{color:var(--gd);font-weight:600}
+
+.sec{padding:clamp(80px,12vw,150px) var(--pad);border-top:1px solid var(--line)}
+.sec h2.t{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.08}
+.sec h2.t em{color:var(--gd)}
+.eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin-bottom:16px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in,.noio .rv{opacity:1;transform:none}
+
+/* ESENCIA */
+.ess{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.ess p{color:var(--mut);font-size:clamp(1rem,1.3vw,1.15rem);margin-top:22px;max-width:30em}
+.ess p+p{margin-top:14px}
+.frame{border:1px solid var(--frame);padding:10px;background:#000}
+.frame .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* CARTA */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:34px 0 28px;border-bottom:1px solid var(--line)}
+.tabs button{padding:14px 20px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .25s}
+.tabs button:hover{color:var(--iv)}
+.tabs button.on{color:var(--gd);border-color:var(--gd)}
+.carta{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:start}
+.menu{display:flex;flex-direction:column}
+.dish{display:grid;grid-template-columns:auto 1fr auto;gap:2px 18px;padding:20px 14px 20px 16px;border-bottom:1px solid var(--line);border-left:2px solid transparent;width:100%;transition:background .3s,border-color .3s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.dish:hover{background:rgba(212,190,146,.05)}
+.dish.on{border-left-color:var(--gd);background:rgba(212,190,146,.08)}
+.dish .no{grid-row:1/3;font-family:var(--serif);color:var(--gd);opacity:.7;font-size:1rem;padding-top:4px}
+.dish h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;transition:color .3s}
+.dish.on h3{color:var(--gd)}
+.dish p{grid-column:2;color:var(--mut);font-size:.88rem}
+.dish .pr{grid-column:3;grid-row:1;color:var(--gd);font-family:var(--serif);font-size:1.2rem}
+.pic{position:sticky;top:96px}
+.pic .im{aspect-ratio:4/3}
+.pic img{opacity:0;transition:opacity .6s ease}
+.pic img.on{opacity:1}
+.pic figcaption{margin-top:12px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:12px}
+.pic figcaption b{color:var(--gd);font-weight:500}
+.ordr{margin-top:36px}
+
+/* CIERRE */
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:48px}
+.cgrid h3{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);font-weight:500;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:.95rem}
+.row b{font-weight:500;color:var(--iv)}
+.row span{color:var(--iv);text-align:right}
+.row small{grid-column:1/-1;color:var(--mut);font-size:.82rem}
+.cgrid p{color:var(--mut);margin-bottom:8px}
+.cta{margin-top:56px;display:flex;gap:14px;flex-wrap:wrap}
+footer{padding:28px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+
+.cur,.halo{position:fixed;left:0;top:0;z-index:999;pointer-events:none;border-radius:50%;display:none}
+.cur{width:7px;height:7px;background:var(--gd);margin:-3.5px 0 0 -3.5px}
+.halo{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(212,190,146,.5);background:radial-gradient(circle,rgba(212,190,146,.14),transparent 70%);transition:width .25s,height .25s,margin .25s}
+.halo.big{width:62px;height:62px;margin:-31px 0 0 -31px}
+@media(hover:hover) and (pointer:fine){.cur,.halo{display:block}html.hascur,html.hascur a,html.hascur button{cursor:none}}
+
+@media(max-width:1000px){.carta,.ess,.cgrid{grid-template-columns:1fr}.pic{position:relative;top:0;order:-1}}
+@media(max-width:820px){
+  .links a:not(.pill){display:none}
+  .vwrap{width:150vw;bottom:2vh}
+  .hcopy{padding-top:100px}
+  .tag{display:none}
+  .idx{left:0;right:0;justify-content:center}
+  .idx span{padding:0 12px}
+  .dish{padding-left:10px;gap:2px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dish{animation:none}.rv,.pic img{transition:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div><div class="halo" id="halo"></div>
+<header class="nav">
+  <a class="brand" href="#inicio">CUVÉE <span class="seal">C.</span></a>
+  <nav class="links"><a href="#carta">Carta</a><a href="#esencia">Esencia</a><a href="#horarios">Horarios</a><a href="#contacto">Contacto</a></nav>
+  <a class="pill" href="#pedir">Pedir</a>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="vwrap"><video id="vid" src="sushivideo.mp4" autoplay loop muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="hcopy">
+    <div class="kicker">Cocina de autor · El ritual del sushi</div>
+    <h1>El arte de cada corte,<br><em>enrollado al instante.</em></h1>
+    <p>Arroz shari templado, alga nori tostada y la pesca más fresca, preparados en el momento ante sus ojos.</p>
+    <div class="btns"><a class="pill fill" href="#carta">Explorar carta</a><a class="pill" href="#pedir">Hacer pedido</a></div>
+  </div>
+  <div class="tag">Scroll · Descubrir el ritual ↓</div>
+  <div class="idx" id="idx"><span class="on">01</span><span>02</span><span>03</span><span>04</span></div>
+</section>
+
+<section class="sec" id="esencia">
+  <div class="ess">
+    <div class="rv">
+      <div class="eyebrow">Nuestra esencia</div>
+      <h2 class="t">Tradición,<br><em>al momento.</em></h2>
+      <p>Cocinamos como se ha hecho siempre: recetas cuidadas, técnica paciente y respeto absoluto por el producto fresco.</p>
+      <p>Cada plato se prepara en el momento, sin atajos, para que el sabor hable por sí solo.</p>
+    </div>
+    <div class="frame rv"><div class="im"><img id="essImg" alt="Sushi recién preparado en la cocina de CUVÉE" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="carta">
+  <div class="eyebrow rv">La carta de autor</div>
+  <h2 class="t rv">Elige, mira, <em>pide.</em></h2>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="carta">
+    <div class="menu" id="menu"></div>
+    <figure class="pic frame">
+      <div class="im"><img id="picA" alt=""><img id="picB" alt=""></div>
+      <figcaption><b id="picName"></b><span id="picPrice"></span></figcaption>
+    </figure>
+  </div>
+  <div class="ordr"><a class="pill fill" href="#pedir">Hacer pedido</a></div>
+</section>
+
+<section class="sec" id="horarios">
+  <h2 class="t rv">Horarios, ubicación <em>&amp; pedidos</em></h2>
+  <div class="cgrid rv">
+    <div><h3>Horarios de apertura</h3>
+      <div class="row"><b>Martes – Jueves</b><span>13:30 – 16:00</span><small>Cena · 20:30 – 23:30</small></div>
+      <div class="row"><b>Viernes – Sábado</b><span>13:30 – 16:30</span><small>Cena · 20:30 – 00:30</small></div>
+      <div class="row"><b>Domingo</b><span>13:30 – 16:30</span><small>Sin servicio de cena</small></div>
+      <div class="row"><b>Lunes</b><span>Cerrado</span></div></div>
+    <div id="ubicacion"><h3>Dirección</h3><p>Calle del Sushi 8<br>28001 Madrid</p>
+      <p><a class="pill" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Sushi+8+Madrid">Cómo llegar</a></p></div>
+    <div id="contacto"><h3>Contacto</h3><p>Tel. <a href="tel:+34910000000">+34 910 000 000</a></p><p><a href="mailto:pedidos@cuveeasiatico.example">pedidos@cuveeasiatico.example</a></p></div>
+  </div>
+  <div class="cta rv" id="pedir"><a class="pill fill" href="tel:+34910000000">Pedir por teléfono</a><a class="pill" href="mailto:pedidos@cuveeasiatico.example?subject=Pedido%20para%20recoger">Pedir para recoger</a></div>
+</section>
+<footer><span>CUVÉE · Omakase</span><span>CUVÉE · Asiático</span></footer>
+
+<script>
+(function(){
+'use strict';
+function $(s,r){return (r||document).querySelector(s);}
+
+/* Foto con ruta propia y respaldo: si no existe img/<plato>.jpg se usa un fotograma del vídeo */
+function setImg(im,src,fb){
+  if(!im) return;
+  var tried=false;
+  im.onerror=function(){ if(!tried&&fb){tried=true;im.src=fb;} else {im.style.visibility='hidden';} };
+  im.src=src||fb||'';
+}
+setImg($('#essImg'),null,'./img-omakase/paso-3.jpg');
+
+/* ---- VÍDEO AMBIENTAL (bucle natural, sin tocar el scroll) ---- */
+var vid=$('#vid'), idx=$('#idx');
+var idxEls=idx?[].slice.call(idx.children):[], lastI=-1;
+if(vid){
+  var show=function(){vid.classList.add('ok');};
+  vid.addEventListener('loadeddata',show);
+  vid.addEventListener('playing',show);
+  vid.addEventListener('error',function(){ if(vid.parentNode) vid.parentNode.style.display='none'; });
+  vid.addEventListener('timeupdate',function(){
+    var d=vid.duration; if(!d||!isFinite(d)) return;
+    var t=vid.currentTime, f=t/d;
+    vid.classList.toggle('fade', d-t<0.35);
+    var i=f<.22?0:f<.5?1:f<.8?2:3;
+    if(i!==lastI){lastI=i;idxEls.forEach(function(e,k){e.classList.toggle('on',k===i);});}
+  });
+  vid.muted=true;
+  if(vid.readyState>=2) show();
+  var pl=vid.play&&vid.play(); if(pl&&pl.catch) pl.catch(function(){});
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&vid.paused){var q=vid.play();if(q&&q.catch)q.catch(function(){});} });
+}
+
+var rvs=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  rvs.forEach(function(el){io.observe(el);});
+} else { document.documentElement.classList.add('noio'); }
+
+/* ---- CARTA ---- */
+/* [nombre, descripción, precio, foto propia (null = aún no hay; poner './img-omakase/archivo.jpg' al tenerla), fotograma del vídeo usado mientras tanto] */
+var MENU={
+ 'Rolls de autor':[
+  ['Roll CUVÉE','Salmón, aguacate, crema suave y sésamo tostado.','14',null,'./img-omakase/paso-3.jpg'],
+  ['Roll Nori Negro','Atún rojo, pepino y mayonesa de yuzu.','15',null,'./img-omakase/paso-4.jpg'],
+  ['Roll de Vieira','Vieira flambeada, trufa y cebollino.','17',null,'./img-omakase/paso-6.jpg'],
+  ['Roll Crujiente','Langostino tempura, aguacate y tobiko.','13',null,'./img-omakase/paso-2.jpg']],
+ 'Nigiris & Sashimi':[
+  ['Nigiri de Salmón (2)','Arroz shari templado y salmón fresco.','6',null,'./img-omakase/paso-3.jpg'],
+  ['Nigiri de Atún (2)','Atún rojo con un toque de wasabi fresco.','7.5',null,'./img-omakase/paso-1.jpg'],
+  ['Sashimi Mixto (9)','Salmón, atún y pescado blanco del día.','19',null,'./img-omakase/paso-6.jpg'],
+  ['Toro Sashimi (5)','Ventresca de atún, sal y limón.','24',null,'./img-omakase/paso-5.jpg']],
+ 'Izakaya & Entrantes':[
+  ['Gyozas a la plancha','Cerdo y verdura, salsa ponzu.','7',null,'./img-omakase/paso-4.jpg'],
+  ['Edamame con sal','Sal marina en escamas.','4.5',null,'./img-omakase/paso-1.jpg'],
+  ['Karaage de pollo','Pollo marinado, crujiente, mayonesa japonesa.','8.5',null,'./img-omakase/paso-2.jpg'],
+  ['Tempura de verduras','Ligera, con salsa tentsuyu.','9',null,'./img-omakase/paso-5.jpg']],
+ 'Degustación':[
+  ['Menú CUVÉE (8 pasos)','Recorrido de temporada por la barra.','78',null,'./img-omakase/paso-6.jpg'],
+  ['Menú Omakase (12 pasos)','A elección del chef, con maridaje opcional.','115',null,'./img-omakase/paso-3.jpg'],
+  ['Maridaje de sake','Cuatro sakes seleccionados.','32',null,'./img-omakase/paso-4.jpg']]
+};
+var tabs=$('#tabs'), menu=$('#menu'), picA=$('#picA'), picB=$('#picB'), picName=$('#picName'), picPrice=$('#picPrice');
+var front=picA, back=picB, curTab='', curDish=-1;
+function pad(n){return (n<10?'0':'')+n;}
+function fmt(p){return String(p).replace('.',',')+' €';}
+function selectDish(i){
+  var list=MENU[curTab]||[], d=list[i];
+  if(!d||!menu||i===curDish) return;
+  curDish=i;
+  [].forEach.call(menu.children,function(el,k){el.classList.toggle('on',k===i);el.setAttribute('aria-pressed',k===i);});
+  if(front&&back){
+    var nxt=back; setImg(nxt,d[3],d[4]); nxt.alt=d[0];
+    var go=function(){ nxt.classList.add('on'); front.classList.remove('on'); back=front; front=nxt; };
+    if(nxt.complete) go(); else { nxt.onload=go; setTimeout(go,700); }
+  }
+  if(picName) picName.textContent=d[0];
+  if(picPrice) picPrice.textContent=fmt(d[2]);
+}
+function showTab(name){
+  if(!menu||!MENU[name]) return;
+  curTab=name; curDish=-1; menu.innerHTML='';
+  MENU[name].forEach(function(d,i){
+    var b=document.createElement('button'); b.className='dish'; b.type='button';
+    var no=document.createElement('span'); no.className='no'; no.textContent=pad(i+1);
+    var h=document.createElement('h3'); h.textContent=d[0];
+    var pr=document.createElement('span'); pr.className='pr'; pr.textContent=fmt(d[2]);
+    var p=document.createElement('p'); p.textContent=d[1];
+    b.appendChild(no); b.appendChild(h); b.appendChild(pr); b.appendChild(p);
+    b.addEventListener('click',function(){selectDish(i);});
+    b.addEventListener('focus',function(){selectDish(i);});
+    menu.appendChild(b);
+  });
+  if(tabs) [].forEach.call(tabs.children,function(b){var on=b.textContent===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  selectDish(0);
+}
+if(tabs) Object.keys(MENU).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('role','tab');b.addEventListener('click',function(){showTab(k);});tabs.appendChild(b);});
+showTab('Rolls de autor');
+
+/* ---- CURSOR (solo escritorio) ---- */
+var dot=$('#cur'), halo=$('#halo');
+if(dot && halo && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.documentElement.classList.add('hascur');
+  var mx=-100,my=-100,hx=-100,hy=-100;
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';},{passive:true});
+  (function loop(){hx+=(mx-hx)*.16;hy+=(my-hy)*.16;halo.style.transform='translate('+hx+'px,'+hy+'px)';requestAnimationFrame(loop);})();
+  document.addEventListener('mouseover',function(e){var t=e.target&&e.target.closest?e.target.closest('a,button'):null;halo.classList.toggle('big',!!t);});
+}
+})();
+</script>
+</body>
+</html>
