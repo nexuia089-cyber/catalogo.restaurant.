@@ -38,7 +38,7 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "Cocina italiana", desc: "Pizzería y cocina italiana nocturna con horno de leña.", href: "/webs/italiano/cuvee-italiano.html", icon: "flame" },
     { name: "Pasta fresca", desc: "Tajarin, ravioli y pappardelle amasados a mano cada mañana.", href: "/webs/italiano/cuvee-italiano3.html", icon: "fork" },
     { name: "Pizzería napolitana", desc: "Pizzería de barrio con masa de 48 horas y pedidos a domicilio.", href: "/webs/italiano/cuvee-pizzeria.html", icon: "pizza" },
-    { name: "Pizza napoletana", desc: "Mesa giratoria de pizzas con sus ingredientes flotando, carta y reservas.", href: "/webs/italiano/ruota-pizzeria.html", icon: "pizza" },
+    { name: "Pizza napoletana", desc: "Mesa giratoria de pizzas y pastas, carta y reservas.", href: "/webs/italiano/ruota-pizzeria.html", icon: "pizza" },
   ],
   Asiático: [
     { name: "Alta cocina asiática", desc: "Cocina asiática de autor, con carta y reservas.", href: "/webs/asiatico/asi.html", icon: "bowl" },
