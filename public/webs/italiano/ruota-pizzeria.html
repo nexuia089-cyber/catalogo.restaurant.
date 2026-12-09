@@ -105,6 +105,54 @@ nav{gap:clamp(1.2rem,2.6vw,2.4rem)}
 .stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
 .stage.drag{cursor:grabbing}
 
+/* tabs pizzas / pastas */
+.mode{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:.35rem;padding:.35rem;border-radius:999px;border:1px solid var(--line);background:rgba(20,16,12,.55);backdrop-filter:blur(8px)}
+.mode button{font-family:'Archivo Narrow',sans-serif;letter-spacing:.22em;font-size:.82rem;font-weight:700;text-transform:uppercase;padding:.6rem 1.4rem;border-radius:999px;color:var(--mute);background:rgba(245,239,230,.06);transition:.3s var(--ease)}
+.mode button:hover{color:var(--cream)}
+.mode button.on{background:var(--red);color:#fff;box-shadow:0 8px 22px -8px rgba(234,83,56,.7)}
+.eyebrow{display:block;font-family:'Archivo Narrow',sans-serif;letter-spacing:.16em;font-size:clamp(.95rem,1.5vw,1.25rem);font-weight:600;text-transform:uppercase;color:#EAD9C2;margin-bottom:1.4rem}
+/* control central: flechas + MAS */
+.slot .ctrl{position:absolute;left:50%;bottom:8%;transform:translate(-50%,10px);display:flex;align-items:center;gap:.5rem;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s var(--ease);z-index:5}
+.slot.on .ctrl{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.slot .ctrl .more{position:static;transform:none;opacity:1;pointer-events:auto}
+.slot .nav-b{width:40px;height:40px;border-radius:50%;background:rgba(245,239,230,.92);color:#1A1612;font-size:1.05rem;font-weight:700;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:.25s var(--ease)}
+.slot .nav-b:hover{background:var(--red);color:#fff;transform:scale(1.08)}
+/* pastas: dial vertical */
+.hero.pasta .table{left:calc(var(--cx) + var(--R) - var(--T));top:calc(var(--cy) - var(--T));transform:rotate(calc(-90deg + var(--idx)*-72deg))}
+.hero.pasta .slot .up{position:absolute;inset:0;transform:rotate(90deg)}
+.hero.pasta .slot .plate{background:#e9e2d6}
+.hero[hidden]{display:none!important}
+/* detalle del plato */
+.dmodal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.dmodal.on{opacity:1;pointer-events:auto}
+.dcard{position:relative;width:min(880px,100%);max-height:90vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.6);display:grid;grid-template-columns:38% 1fr;transform:translateY(22px) scale(.97);transition:transform .45s var(--ease)}
+.dmodal.on .dcard{transform:none}
+.dcard .x{top:.9rem;right:.9rem;width:46px;height:46px;font-size:1.3rem;background:var(--bg3)}
+.dc-img{padding:2rem;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3a2a1e,var(--bg2) 75%);border-right:1px solid var(--line)}
+.dc-img .plate{width:100%;max-width:280px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid rgba(250,244,234,.22);box-shadow:0 24px 34px -12px rgba(0,0,0,.75);background:#1b130e}
+.dc-img img{width:100%;height:100%;object-fit:cover}
+.dc-body{padding:2.2rem 2.2rem 0;display:flex;flex-direction:column;min-width:0}
+.dc-body h2{font-size:clamp(2rem,3.6vw,2.8rem);text-transform:none;letter-spacing:-.03em;margin:.5rem 3rem .8rem 0}
+.dc-body .desc{color:var(--mute);font-size:.98rem}
+.dc-body h5{margin:1.4rem 0 .5rem}
+.dc-ing{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.2rem;font-size:.92rem}
+.dc-ing li{position:relative;padding-left:1rem}
+.dc-ing li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.alg{display:flex;flex-wrap:wrap;gap:.45rem}
+.alg span{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem .3rem .3rem;font-size:.74rem;color:var(--cream)}
+.alg i{width:22px;height:22px;border-radius:50%;background:var(--bg3);border:1px solid rgba(233,162,59,.5);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.66rem;color:#E9A23B}
+.dc-note{margin-top:1.2rem;padding:.8rem 1rem;border-left:2px solid var(--red);background:rgba(234,83,56,.07);font-size:.86rem;color:#EAD9C2}
+.dc-foot{position:sticky;bottom:0;margin-top:1.6rem;padding:1.2rem 0 1.6rem;background:var(--bg2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.dc-foot .pr{font-size:2.1rem;font-weight:900;color:var(--cream)}
+.dc-foot .btn{padding:1rem 1.8rem;font-size:.9rem}
+@media(max-width:760px){
+ .dcard{grid-template-columns:1fr;max-height:92vh}
+ .dc-img{padding:1.4rem;border-right:0;border-bottom:1px solid var(--line)}
+ .dc-img .plate{max-width:170px}
+ .dc-body{padding:1.4rem 1.4rem 0}
+ .dc-ing{grid-template-columns:1fr}
+}
+
 /* drawer & cart */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.4s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -210,6 +258,9 @@ footer .tiny{color:var(--mute);font-size:.88rem;margin-top:1rem;max-width:260px}
 .m-card .btn{width:100%;justify-content:center;margin-top:1.5rem;padding:1rem}
 
 @media(max-width:900px){
+ .hero.pasta{--cx:42vw}
+ .mode{position:fixed;top:auto;bottom:1.1rem;left:50%;transform:translateX(-50%);z-index:60}
+ .hint{display:none}
  .hero{--S:min(46vh,78vw);--cx:50vw;--cy:62vh}
  .h-info{top:19vh;transform:none;max-width:80vw}
  .h-name{font-size:clamp(2.4rem,11vw,4rem);margin:.6rem 0 1rem}
@@ -243,6 +294,7 @@ footer .tiny{color:var(--mute);font-size:.88rem;margin-top:1rem;max-width:260px}
     <span class="brand-mark"></span>
     <span><b>CUVÉE</b><small>Pizza Napoletana</small></span>
   </a>
+  <div class="mode" role="tablist" aria-label="Especialidades"><button class="on" data-mode="pizza" role="tab" aria-selected="true">Pizzas</button><button data-mode="pasta" role="tab" aria-selected="false">Pastas</button></div>
   <nav>
     <a class="nav-menu" href="#carta">Menú</a>
     <a class="lnk" href="#donde">Ubicación</a>
@@ -259,6 +311,7 @@ footer .tiny{color:var(--mute);font-size:.88rem;margin-top:1rem;max-width:260px}
   <div class="stage" id="stage"><div class="table" id="table" style="--idx:0"></div></div>
   <div class="floaters" id="floaters" aria-hidden="true"></div>
   <div class="h-info">
+    <span class="eyebrow">Nuestras especialidades</span>
     <div class="idx"><span id="hIdx">01</span><i></i><span>06</span></div>
     <h1 class="h-name" id="hName">Margherita</h1>
     <div class="h-row" id="hRow"><span class="h-price" id="hPrice">11,50<small>€</small></span><a class="btn btn-menu" id="hBtn" href="#carta">Ver menú</a></div>
@@ -266,6 +319,19 @@ footer .tiny{color:var(--mute);font-size:.88rem;margin-top:1rem;max-width:260px}
   <div class="dots" id="dots" aria-label="Pizzas"></div>
   <div class="arrows"><button id="prev" aria-label="Anterior">&larr;</button><button id="next" aria-label="Siguiente">&rarr;</button></div>
   <div class="hint">Gira la carta</div>
+</section>
+
+<section class="hero pasta" id="pastas" style="padding:0" hidden>
+  <div class="stage" id="pStage" style="touch-action:none"><div class="table" id="pTable" style="--idx:0"></div></div>
+  <div class="h-info">
+    <span class="eyebrow">Nuestras especialidades</span>
+    <div class="idx"><span id="pIdx">01</span><i></i><span>05</span></div>
+    <h1 class="h-name" id="pName">Cacio e Pepe</h1>
+    <div class="h-row" id="pRow"><span class="h-price" id="pPrice">12,90<small>€</small></span><a class="btn btn-menu" href="#carta">Ver menú</a></div>
+  </div>
+  <div class="dots" id="pDots" aria-label="Pastas"></div>
+  <div class="arrows"><button id="pPrev" aria-label="Plato anterior">&uarr;</button><button id="pNext" aria-label="Plato siguiente">&darr;</button></div>
+  <div class="hint">Desliza la carta</div>
 </section>
 
 <section id="horno">
@@ -332,7 +398,7 @@ footer .tiny{color:var(--mute);font-size:.88rem;margin-top:1rem;max-width:260px}
 <button class="cart-btn fcart" id="openCart" aria-label="Abrir pedido" style="background:var(--bg2)"><span class="t">Pedido</span><span class="count" id="count">0</span></button>
 <div class="scrim" id="scrim"></div>
 
-<aside class="panel" id="drawer" aria-hidden="true" aria-label="Detalle de pizza"></aside>
+<div class="dmodal" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle del plato"></div>
 
 <aside class="panel" id="cart" aria-hidden="true" aria-label="Pedido">
   <button class="x" data-close aria-label="Cerrar">&times;</button>
@@ -375,6 +441,15 @@ const PIZZAS=[
  {id:'p5',n:'Prosciutto e Funghi',p:13.5,sub:'Jamón cocido artesanal, champiñones frescos',d:'Un clásico de trattoria: jamón cocido artesanal y champiñones laminados sobre tomate y mozzarella.',i:['Tomate San Marzano DOP','Mozzarella fior di latte','Jamón cocido artesanal','Champiñones frescos']},
  {id:'p6',n:'Burrata e Prosciutto',p:14.5,sub:'Burrata de Apulia, prosciutto, rúcula',d:'Burrata entera de Apulia que se abre en la mesa, prosciutto curado, rúcula y cherrys. Se sirve con el queso en frío.',i:['Tomate San Marzano DOP','Burrata de Apulia','Prosciutto curado','Rúcula','Tomates cherry']}
 ];
+const PASTAS=[
+ {id:'s1',n:'Cacio e Pepe',p:12.9,img:'cacio-e-pepe',d:'La receta romana de tres ingredientes: tonnarelli frescos, pecorino y pimienta negra recién tostada, emulsionados en la sartén.',i:['Tonnarelli frescos al huevo','Pecorino Romano DOP','Pimienta negra de Tellicherry'],al:['G','L','H']},
+ {id:'s2',n:'Carbonara',p:14.5,img:'carbonara',d:'Spaghetti con guanciale crujiente, yema de huevo de corral y pecorino. Sin nata, como en Roma.',i:['Spaghetti di Gragnano IGP','Guanciale curado','Yema de huevo de corral','Pecorino Romano DOP','Pimienta negra'],al:['G','L','H']},
+ {id:'s3',n:'Rigatoni al Pesto',p:13.5,img:'rigatoni-pesto',d:'Rigatoni de bronce con pesto genovés majado a mano: albahaca, piñones, ajo y parmesano.',i:['Rigatoni de bronce','Albahaca genovesa DOP','Piñones','Parmigiano Reggiano 24 meses','Aceite de oliva virgen extra'],al:['G','L','F']},
+ {id:'s4',n:'Tagliatelle al Ragù',p:15.5,img:'tagliatelle-ragu',d:'Tagliatelle al huevo estiradas a mano con ragù boloñés cocinado seis horas a fuego lento.',i:['Tagliatelle frescas al huevo','Ragù de ternera y cerdo','Tomate San Marzano DOP','Parmigiano Reggiano'],al:['G','L','H','A']},
+ {id:'s5',n:'Pappardelle ai Funghi',p:15.9,img:'pappardelle-funghi',d:'Cintas anchas de pasta fresca con boletus salteados, mantequilla, tomillo y un toque de trufa negra.',i:['Pappardelle frescas al huevo','Boletus y champiñón','Mantequilla de Normandía','Tomillo fresco','Trufa negra'],al:['G','L','H']}
+];
+const ALG={G:'Gluten',L:'Lácteos',H:'Huevo',F:'Frutos secos',A:'Apio'};
+const PIZZA_AL=[['G','L'],['G'],['G','L'],['G','L'],['G','L'],['G','L']];
 const MENU={
  Antipasti:[
   {id:'a1',n:'Burrata pugliese',i:'Burrata, tomate datterino, albahaca, aceite DOP',p:12.5},
@@ -384,6 +459,7 @@ const MENU={
   {id:'a5',n:'Caprese di bufala',i:'Mozzarella de búfala, tomate corazón, albahaca',p:11.5},
   {id:'a6',n:'Montanara',i:'Masa frita al horno, tomate, parmesano',p:8}],
  Pizzas:PIZZAS.map(x=>({id:x.id,n:x.n,i:x.i.join(', '),p:x.p})).concat([{id:'p7',n:'Calzone al forno',i:'Ricotta, salami, mozzarella, tomate',p:13}]),
+ Pastas:PASTAS.map(x=>({id:x.id,n:x.n,i:x.i.join(', '),p:x.p})),
  Postres:[
   {id:'d1',n:'Tiramisù',i:'Mascarpone, café espresso, savoiardi, cacao',p:6.5},
   {id:'d2',n:'Panna cotta',i:'Nata, vainilla de Tahití, coulis de frutos rojos',p:6},
@@ -397,7 +473,7 @@ const MENU={
   {id:'b5',n:'San Pellegrino',i:'Agua con gas 75 cl',p:3.5},
   {id:'b6',n:'Limonata siciliana',i:'Limón de Sicilia, gaseosa',p:3.8}]
 };
-const ALL={};PIZZAS.forEach(x=>ALL[x.id]=x);Object.values(MENU).flat().forEach(x=>ALL[x.id]=Object.assign({},ALL[x.id],x));
+const ALL={};PIZZAS.forEach(x=>ALL[x.id]=x);PASTAS.forEach(x=>ALL[x.id]=x);Object.values(MENU).flat().forEach(x=>ALL[x.id]=Object.assign({},ALL[x.id],x));
 
 /* header */
 const hd=$('#hd');const onS=()=>hd.classList.toggle('scrolled',scrollY>30||document.documentElement.scrollTop>30);addEventListener('scroll',onS,{passive:true});onS();
@@ -408,7 +484,7 @@ $$('#mnav a').forEach(a=>a.onclick=()=>$('#mnav').classList.remove('on'));
 const IMGS=['margherita','marinara','diavola','quattro-formaggi','prosciutto-funghi','burrata-prosciutto'].map(f=>'./img-pizza/'+f+'.webp');
 function loadImg(im,k){im.onerror=()=>{im.onerror=null;im.style.visibility='hidden'};im.src=encodeURI(IMGS[k])}
 const table=$('#table'),N=PIZZAS.length;let idx=0;
-table.innerHTML=PIZZAS.map((x,k)=>`<div class="slot" style="--a:${k*60}" data-k="${k}"><div class="plate"><img alt="Pizza ${x.n}" draggable="false"></div><button class="hitarea" aria-label="Ver detalle de ${x.n}"></button><button class="more" data-more="${k}">Más</button></div>`).join('');
+table.innerHTML=PIZZAS.map((x,k)=>`<div class="slot" style="--a:${k*60}" data-k="${k}"><div class="plate"><img alt="Pizza ${x.n}" draggable="false"></div><button class="hitarea" aria-label="Ver detalle de ${x.n}"></button><div class="ctrl"><button class="nav-b" data-nav="-1" aria-label="Pizza anterior">&larr;</button><button class="more" data-more="${k}">Más</button><button class="nav-b" data-nav="1" aria-label="Pizza siguiente">&rarr;</button></div></div>`).join('');
 const slots=$$('.slot',table);slots.forEach((sl,k)=>loadImg($('img',sl),k));
 $('#dots').innerHTML=PIZZAS.map((x,k)=>`<button aria-label="${x.n}" data-k="${k}"></button>`).join('');
 const dots=$$('#dots button');
@@ -450,34 +526,82 @@ function stepBy(d){go(idx+d)}
 function toK(k){let d=k-curK();if(d>N/2)d-=N;if(d<-N/2)d+=N;go(idx+d)}
 $('#next').onclick=()=>stepBy(1);$('#prev').onclick=()=>stepBy(-1);
 dots.forEach(d=>d.onclick=()=>toK(+d.dataset.k));
-addEventListener('keydown',e=>{if(openEl)return;if(['ArrowDown','PageDown',' ','Space','ArrowUp','PageUp','End','Home'].includes(e.key)&&!e.target.closest('input,select,textarea')){e.preventDefault()}const r=($('#pizzas')?.getBoundingClientRect?.()??__R0);if(r.bottom<innerHeight*.5)return;if(e.key==='ArrowRight')stepBy(1);if(e.key==='ArrowLeft')stepBy(-1)});
+addEventListener('keydown',e=>{if(openEl)return;if(['ArrowDown','PageDown',' ','Space','ArrowUp','PageUp','End','Home'].includes(e.key)&&!e.target.closest('input,select,textarea')){e.preventDefault()}const r=($(mode==='pasta'?'#pastas':'#pizzas')?.getBoundingClientRect?.()??__R0);if(r.bottom<innerHeight*.5)return;if(e.key==='ArrowRight'||e.key==='ArrowDown')activeStep(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')activeStep(-1)});
 // wheel
 const stage=$('#stage'),hero=$('#pizzas');let lock=0;
-addEventListener('wheel',e=>{if(openEl)return;if(e.target.closest('main>section:not(.hero)'))return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<8)return;
-  // al final deja seguir el scroll de la página
- e.preventDefault();const t=Date.now();if(t-lock<750)return;lock=t;stepBy(d>0?1:-1)},{passive:false});
+/* rueda y trackpad: un gesto = un plato.
+   El gesto se cierra al primer paso y no se reabre hasta 220 ms sin eventos
+   (la inercia del trackpad no cuenta) y hasta que termina el giro. */
+let wheelOpen=true,wheelIdle=0,spinUntil=0;
+addEventListener('wheel',e=>{if(openEl)return;if(e.target.closest('main>section:not(.hero)'))return;
+ e.preventDefault();clearTimeout(wheelIdle);wheelIdle=setTimeout(()=>{wheelOpen=true},220);
+ const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+ if(!wheelOpen||Date.now()<spinUntil||Math.abs(d)<6)return;
+ wheelOpen=false;spinUntil=Date.now()+1100;activeStep(d>0?1:-1)},{passive:false});
 // drag
 let sx=null,sy=0,moved=false;
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('[data-more]'))return;sx=e.clientX;sy=e.clientY;moved=false;stage.classList.add('drag')});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('[data-more],[data-nav]'))return;sx=e.clientX;sy=e.clientY;moved=false;stage.classList.add('drag')});
 addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>8)moved=true});
 addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;stage.classList.remove('drag');
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){stepBy(dx<0?1:-1)}});
-table.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){e.stopPropagation();moved=false;openDrawer(PIZZAS[+m.dataset.more].id);return}if(moved){moved=false;return}const sl=e.target.closest('.slot');if(!sl)return;const k=+sl.dataset.k;if(k!==curK())toK(k);openDrawer(PIZZAS[k].id)});
+ if(Date.now()<spinUntil-500)return;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){spinUntil=Date.now()+1100;stepBy(dx<0?1:-1)}});
+table.addEventListener('click',e=>{const nb=e.target.closest('[data-nav]');if(nb){e.stopPropagation();moved=false;stepBy(+nb.dataset.nav);return}const m=e.target.closest('[data-more]');if(m){e.stopPropagation();moved=false;openDrawer(PIZZAS[+m.dataset.more].id);return}if(moved){moved=false;return}const sl=e.target.closest('.slot');if(!sl)return;const k=+sl.dataset.k;if(k!==curK())toK(k);openDrawer(PIZZAS[k].id)});
 go(0);hName.classList.remove('sw');
+
+/* pastas: dial vertical */
+const PN=PASTAS.length;let pIdx=0,mode='pizza';
+const pTable=$('#pTable'),pStage=$('#pStage');
+const pImg=k=>'./img-pasta/'+PASTAS[k].img+'.webp';
+if(pTable){
+ pTable.innerHTML=PASTAS.map((x,k)=>`<div class="slot" style="--a:${k*72}" data-k="${k}"><div class="up"><div class="plate"><img alt="${x.n}" draggable="false" src="${pImg(k)}"></div><button class="hitarea" aria-label="Ver detalle de ${x.n}"></button><div class="ctrl"><button class="nav-b" data-nav="-1" aria-label="Plato anterior">&uarr;</button><button class="more" data-pmore="${k}">Más</button><button class="nav-b" data-nav="1" aria-label="Plato siguiente">&darr;</button></div></div></div>`).join('');
+ $$('img',pTable).forEach(im=>im.onerror=()=>{im.onerror=null;im.style.visibility='hidden'});
+}
+const pSlots=$$('.slot',pTable||document.createElement('div'));
+const pDotsEl=$('#pDots');if(pDotsEl)pDotsEl.innerHTML=PASTAS.map((x,k)=>`<button aria-label="${x.n}" data-k="${k}"></button>`).join('');
+const pDots=$$('#pDots button');
+const pK=()=>((pIdx%PN)+PN)%PN;
+function pGo(i){if(!pTable)return;pIdx=i;pTable.style.setProperty('--idx',pIdx);const k=pK(),x=PASTAS[k];
+ pSlots.forEach((s,j)=>s.classList.toggle('on',j===k));pDots.forEach((d,j)=>d.classList.toggle('on',j===k));
+ const nm=$('#pName'),rw=$('#pRow');if(!nm||!rw)return;nm.classList.add('sw');rw.classList.add('sw');
+ setTimeout(()=>{nm.textContent=x.n;$('#pIdx').textContent='0'+(k+1);$('#pPrice').innerHTML=eur(x.p).replace(' €','')+'<small>€</small>';nm.classList.remove('sw');rw.classList.remove('sw')},260)}
+function pTo(k){let d=k-pK();if(d>PN/2)d-=PN;if(d<-PN/2)d+=PN;pGo(pIdx+d)}
+$('#pNext')&&($('#pNext').onclick=()=>pGo(pIdx+1));$('#pPrev')&&($('#pPrev').onclick=()=>pGo(pIdx-1));
+pDots.forEach(d=>d.onclick=()=>pTo(+d.dataset.k));
+if(pTable)pTable.addEventListener('click',e=>{const nb=e.target.closest('[data-nav]');if(nb){e.stopPropagation();pMoved=false;pGo(pIdx+(+nb.dataset.nav));return}
+ const m=e.target.closest('[data-pmore]');if(m){e.stopPropagation();pMoved=false;openDrawer(PASTAS[+m.dataset.pmore].id);return}
+ if(pMoved){pMoved=false;return}const sl=e.target.closest('.slot');if(!sl)return;const k=+sl.dataset.k;if(k!==pK()){pTo(k);return}openDrawer(PASTAS[k].id)});
+let psy=null,pMoved=false;
+if(pStage){pStage.addEventListener('pointerdown',e=>{if(e.target.closest('[data-pmore],[data-nav]'))return;psy=e.clientY;pMoved=false});
+ addEventListener('pointermove',e=>{if(psy!==null&&Math.abs(e.clientY-psy)>8)pMoved=true});
+ addEventListener('pointerup',e=>{if(psy===null)return;const dy=e.clientY-psy;psy=null;if(Date.now()<spinUntil-500)return;if(Math.abs(dy)>50){spinUntil=Date.now()+1100;pGo(pIdx+(dy<0?1:-1))}});}
+pGo(0);
+function activeStep(d){if(mode==='pasta')pGo(pIdx+d);else stepBy(d)}
+$$('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;
+ $$('.mode button').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-selected',o===b)});
+ const pz=$('#pizzas'),ps=$('#pastas');if(!pz||!ps)return;pz.hidden=mode!=='pizza';ps.hidden=mode!=='pasta';
+ if(mode==='pizza')setFloaters(curK(),true)});
 
 /* panels */
 const scrim=$('#scrim');let openEl=null;
 function show(el){hideAll();el.classList.add('on');el.setAttribute('aria-hidden','false');scrim.classList.add('on');document.body.style.overflow='hidden';openEl=el}
-function hideAll(){$$('.panel.on,.modal.on').forEach(e=>{e.classList.remove('on');e.setAttribute('aria-hidden','true')});scrim.classList.remove('on');document.body.style.overflow='';openEl=null}
+function hideAll(){$$('.panel.on,.modal.on,.dmodal.on').forEach(e=>{e.classList.remove('on');e.setAttribute('aria-hidden','true')});scrim.classList.remove('on');document.body.style.overflow='';openEl=null}
 scrim.onclick=hideAll;
 addEventListener('keydown',e=>{if(e.key==='Escape')hideAll()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))hideAll();if(e.target.classList&&e.target.classList.contains('modal'))hideAll()});
 
 const drawer=$('#drawer');
-function openDrawer(id){const k=PIZZAS.findIndex(p=>p.id===id),x=PIZZAS[k];
- drawer.innerHTML=`<button class="x" data-close aria-label="Cerrar">&times;</button><div class="d-img"><div class="plate"><img alt="Pizza ${x.n}"></div></div><div class="d-body"><h2>${x.n}</h2><div class="d-price">${eur(x.p)}</div><div class="tags">${x.i.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
- loadImg($('img',drawer),k);
+function openDrawer(id){const isP=id[0]==='s',list=isP?PASTAS:PIZZAS,k=list.findIndex(p=>p.id===id),x=list[k];if(!x||!drawer)return;
+ const al=isP?x.al:PIZZA_AL[k];
+ drawer.innerHTML=`<div class="dcard"><button class="x" data-close aria-label="Cerrar">&times;</button>
+ <div class="dc-img"><div class="plate"><img alt="${x.n}"></div></div>
+ <div class="dc-body"><span class="label">${isP?'Pasta fresca artesanal':'Pizza napoletana'}</span><h2>${x.n}</h2><p class="desc">${x.d}</p>
+ <h5 class="label">Ingredientes</h5><ul class="dc-ing">${x.i.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h5 class="label">Alérgenos</h5><div class="alg">${al.map(a=>`<span title="${ALG[a]}"><i>${a}</i>${ALG[a]}</span>`).join('')}</div>
+ <p class="dc-note">${isP?'Pasta fresca elaborada cada mañana en el obrador, con harina de sémola de trigo duro y huevo de corral.':'Masa de fermentación lenta durante 48 horas, cocida en 90 segundos en horno de leña a 485 °C.'}</p>
+ <div class="dc-foot"><span class="pr">${eur(x.p)}</span><button class="btn btn-solid" id="dAdd">Añadir al pedido</button></div></div></div>`;
+ const im=$('img',drawer);if(im){if(isP){im.onerror=()=>{im.onerror=null;im.style.visibility='hidden'};im.src=pImg(k)}else loadImg(im,k)}
+ const ab=$('#dAdd');if(ab)ab.onclick=()=>{add(id);ab.textContent='Añadido al pedido';setTimeout(()=>{ab.textContent='Añadir al pedido'},1300)};
  show(drawer)}
+drawer&&drawer.addEventListener('click',e=>{if(e.target===drawer)hideAll()});
 
 /* cart */
 let cart={};
