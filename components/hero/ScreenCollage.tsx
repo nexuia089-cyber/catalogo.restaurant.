@@ -1,21 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { CATEGORY_COVERS, type Category } from "@/lib/catalog";
+import { versioned } from "@/lib/assets";
 
 /**
- * Collage decorativo de 4 portadas inclinadas y en cascada sobre el resplandor rubí.
+ * Collage decorativo de 4 webs reales del catálogo (mismo frame que el carrusel), inclinadas y en cascada sobre el resplandor rubí.
  * - Puramente visual: sin enlaces, sin clic y sin cambio de cursor.
  * - Todo se mide en % / cqw del contenedor, así la composición escala igual en cualquier pantalla.
  * - Hover (solo efecto visual): la portada se eleva y gana nitidez; las demás bajan un 10 % de opacidad.
  */
 
-type Variant = "dark";
-
 interface Shot {
-  id: string;
-  title: string;
-  variant: Variant;
-  imgs: string[];
+  category: Category;
   /** Centro de la tarjeta (% del contenedor) y ancho (% del contenedor). */
   cx: number;
   cy: number;
@@ -27,57 +24,48 @@ interface Shot {
   z: number;
 }
 
-const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=75`;
-
-// Orden de lectura: arriba-izq, arriba-der, abajo-izq, abajo-der. Cascada: la pizza va delante para que se vea completa.
+// Orden de lectura: arriba-izq, arriba-der, abajo-izq, abajo-der. Cascada: Italiano va delante para que se vea completa.
+// Cada tarjeta muestra la captura real de escritorio (960×600) de una web de la categoría, la misma que usa el carrusel del catálogo.
 const SHOTS: Shot[] = [
-  { id: "asian", title: "Asian Fusion", variant: "dark", imgs: [u("photo-1553621042-f6e147245754")], cx: 29, cy: 25, w: 55, rx: 8, ry: 10, rz: -18, z: 2 },
-  { id: "dessert", title: "Artisan Desserts", variant: "dark", imgs: [u("photo-1606313564200-e75d5e30476c")], cx: 75, cy: 34, w: 47, rx: 6, ry: -12, rz: 11, z: 1 },
-  { id: "pizza", title: "Pizzería Napoletana", variant: "dark", imgs: ["/images/pizza.jpg"], cx: 27, cy: 63, w: 54, rx: 6, ry: 8, rz: -14, z: 4 },
-  { id: "brunch", title: "Cafe brunch", variant: "dark", imgs: [u("photo-1495474472287-4d71bcdd2085")], cx: 62, cy: 75, w: 54, rx: 6, ry: -6, rz: -12, z: 3 },
+  { category: "Asiático", cx: 29, cy: 25, w: 55, rx: 8, ry: 10, rz: -18, z: 2 },
+  { category: "Postres", cx: 75, cy: 34, w: 47, rx: 6, ry: -12, rz: 11, z: 1 },
+  { category: "Italiano", cx: 27, cy: 63, w: 54, rx: 6, ry: 8, rz: -14, z: 4 },
+  { category: "Café & Brunch", cx: 62, cy: 75, w: 54, rx: 6, ry: -6, rz: -12, z: 3 },
 ];
 
-const ASPECT = 0.625; // alto / ancho de cada portada
-const GROW = 1.06; // tarjetas un poco más grandes que en la versión anterior
+const ASPECT = 0.625; // alto / ancho de cada portada (16:10, como en el catálogo)
+const GROW = 1.06;
 
-/** Imagen con fondo de respaldo: si no carga, se queda el degradado en lugar de un icono roto. */
-function Photo({ src, className }: { src: string; className?: string }) {
-  return (
-    <div className={`overflow-hidden bg-gradient-to-br from-[#4a1a22] to-[#1a0a0d] ${className ?? ""}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" loading="eager" onError={(e) => { e.currentTarget.style.display = "none"; }} className="h-full w-full object-cover" />
-    </div>
-  );
-}
-
-function MiniNav() {
-  return (
-    <div className="flex items-center justify-between" style={{ fontSize: "1.3cqw" }}>
-      <span className="font-serif tracking-wider text-cream" style={{ fontSize: "1.7cqw" }}>CUVÉE</span>
-      <span className="flex gap-[1.4cqw]">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="h-[0.35cqw] w-[2.6cqw] self-center rounded-full bg-cream/50" />
-        ))}
-        <span className="h-[1cqw] w-[3cqw] rounded-[0.2cqw] bg-[#c98b5a]" />
-      </span>
-    </div>
-  );
-}
-
-/** Estilo editorial oscuro común a las 4 portadas: foto a sangre completa, velo sutil y título crema centrado. */
+/** Frame igual al de las tarjetas del catálogo: barra de ventana, captura real y nombre de la categoría. */
 function Screen({ s }: { s: Shot }) {
   return (
-    <div className="relative h-full w-full bg-[#0e0507]">
-      <Photo src={s.imgs[0]} className="absolute inset-0" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/85" />
-      <div className="relative flex h-full flex-col p-[1.8cqw]">
-        <MiniNav />
-        <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="font-serif text-cream" style={{ fontSize: "3.9cqw", lineHeight: 1 }}>{s.title}</p>
-          <span className="mt-[1cqw] h-[0.35cqw] w-[9cqw] rounded-full bg-cream/40" />
-          <span className="mt-[1.2cqw] h-[1.5cqw] w-[6cqw] rounded-[0.3cqw] bg-[#c98b5a]" />
-        </div>
-      </div>
+    <div className="@container relative flex h-full w-full flex-col bg-[#120c0d]">
+      <span aria-hidden className="flex h-[4.2cqw] shrink-0 items-center gap-[1cqw] border-b border-white/10 bg-[#1b1516] px-[2.4cqw]">
+        <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
+        <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
+        <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
+      </span>
+      <span className="relative block min-h-0 flex-1 bg-gradient-to-br from-[#4a1a22] to-[#1a0a0d]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={versioned(CATEGORY_COVERS[s.category])}
+          alt=""
+          width={960}
+          height={600}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black via-black/75 to-transparent" />
+        <span
+          className="absolute inset-x-0 bottom-0 px-[5cqw] pb-[5.5cqw] text-center font-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
+          style={{ fontSize: s.category.length > 9 ? "8.6cqw" : "10.5cqw" }}
+        >
+          {s.category}
+        </span>
+      </span>
     </div>
   );
 }
@@ -88,19 +76,19 @@ export default function ScreenCollage() {
   return (
     <div
       role="img"
-      aria-label="Cuatro ejemplos de webs de restaurantes: Asian Fusion, Artisan Desserts, Pizzería Napoletana y Cafe brunch"
+      aria-label="Cuatro webs del catálogo CUVÉE: Asiático, Postres, Italiano y Café & Brunch"
       className="collage-size relative mx-auto aspect-[850/780]"
       style={{ perspective: "1600px", containerType: "inline-size" }}
     >
       {SHOTS.map((s, i) => {
         const w = +(s.w * GROW).toFixed(1);
-        const isHover = hover === s.id;
+        const isHover = hover === s.category;
         const dimmed = hover !== null && !isHover;
         const rz = isHover ? s.rz * 0.6 : s.rz; // se endereza un poco al elevarse
         return (
           <div
-            key={s.id}
-            onMouseEnter={() => setHover(s.id)}
+            key={s.category}
+            onMouseEnter={() => setHover(s.category)}
             onMouseLeave={() => setHover(null)}
             className="float-card absolute"
             style={{
@@ -116,7 +104,7 @@ export default function ScreenCollage() {
             }}
           >
             <div
-              className="h-full w-full overflow-hidden rounded-[1.6cqw] border border-ruby transition-all duration-500 ease-out"
+              className="h-full w-full overflow-hidden rounded-[1.6cqw] border-2 border-[#e5323f] transition-all duration-500 ease-out"
               style={{
                 transform: `rotateX(${s.rx}deg) rotateY(${s.ry}deg) rotateZ(${rz}deg) ${isHover ? "translateZ(60px) scale(1.04)" : ""}`,
                 opacity: dimmed ? 0.9 : 1,
