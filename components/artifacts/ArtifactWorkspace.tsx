@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid, Monitor, Plus, Rows3, Smartphone, Tablet } from "lucide-react";
-import { ARTIFACT_GROUPS, artifactGroupHref, type ArtifactGroup } from "@/lib/artifacts";
+import { ARTIFACT_GROUPS, artifactGroupHref, type ArtifactBlock, type ArtifactGroup } from "@/lib/artifacts";
 import { versioned } from "@/lib/assets";
 import SketchView from "./SketchView";
 
@@ -26,14 +26,66 @@ const pill = (on: boolean) =>
     on ? "border-[#e5323f] bg-[#e5323f]/15 text-[#f4efe8]" : "border-white/12 text-[#b9b0a4] hover:border-white/25 hover:text-[#f4efe8]"
   }`;
 
-export default function ArtifactWorkspace({ group }: { group: ArtifactGroup }) {
+/** Un bloque del espacio con su propia vista (escritorio, tableta o móvil). */
+function BlockCard({ b }: { b: ArtifactBlock }) {
   const [device, setDevice] = useState<Device>("escritorio");
   // En pantallas pequeñas la vista de escritorio queda diminuta: se empieza en la vista móvil.
   useEffect(() => {
     if (window.matchMedia?.("(max-width: 640px)").matches) setDevice("movil");
   }, []);
-  const [layout, setLayout] = useState<"lienzo" | "galeria">("lienzo");
   const dev = DEVICES.find((d) => d.id === device) ?? DEVICES[0];
+
+  return (
+    <article
+      id={`bloque-${b.letter.toLowerCase()}`}
+      className="scroll-mt-8 rounded-[16px] border border-white/10 bg-[rgba(20,14,15,0.85)] p-3 transition duration-300 target:border-[#e5323f]/70 target:shadow-[0_0_0_1px_rgba(229,50,63,0.3),0_0_40px_-6px_rgba(229,50,63,0.35)] hover:border-white/20 md:p-5"
+    >
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#e5323f] text-[13px] font-bold text-[#f4efe8]">{b.letter}</span>
+        <h2 className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-[#f4efe8] md:text-[17px]">{b.title}</h2>
+        <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-[#b9b0a4]">Variante {b.variant}</span>
+        {b.desc && <p className="w-full pl-10 text-[13px] text-[#b9b0a4]">{b.desc}</p>}
+      </header>
+
+      {/* Vista de este bloque: escritorio, tableta o móvil, justo antes de la vitrina */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
+        <div role="group" aria-label={`Vista de ${b.title}`} className="flex gap-1.5">
+          {DEVICES.map(({ id, label, Icon }) => (
+            <button key={id} type="button" aria-label={label} aria-pressed={device === id} onClick={() => setDevice(id)} className={pill(device === id)}>
+              <Icon size={14} aria-hidden /> <span className="hidden sm:inline">{label}</span>
+            </button>
+          ))}
+        </div>
+        {b.href && (
+          <a href={encodeURI(versioned(b.href))} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-[13px] text-[#e5323f] transition hover:text-[#f4efe8]">
+            <span className="hidden sm:inline">Abrir a pantalla completa</span><span className="sm:hidden">Abrir</span> <ExternalLink size={13} />
+          </a>
+        )}
+      </div>
+
+      {/* Marco del dispositivo */}
+      <div className="mt-3 flex justify-center rounded-[12px] border border-white/[0.06] bg-black/30 p-3 md:p-6">
+        <div className={`${dev.frame} overflow-hidden rounded-[10px] border border-white/12 bg-[#0d0a0b] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] transition-[max-width] duration-500`}>
+          <div aria-hidden className="flex h-6 items-center gap-1.5 border-b border-white/10 bg-[#1b1516] px-3">
+            <i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" />
+          </div>
+          <div className={`relative ${dev.ratio}`}>
+            <div className="absolute inset-0">
+              {b.href ? (
+                <iframe src={encodeURI(versioned(b.href))} title={b.title} loading="lazy" className="h-full w-full border-0 bg-[#0b0708]" />
+              ) : (
+                <SketchView kind={b.sketch} />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function ArtifactWorkspace({ group }: { group: ArtifactGroup }) {
+  const [layout, setLayout] = useState<"lienzo" | "galeria">("lienzo");
 
   const i = ARTIFACT_GROUPS.findIndex((g) => g.id === group.id);
   const prev = ARTIFACT_GROUPS[(i - 1 + ARTIFACT_GROUPS.length) % ARTIFACT_GROUPS.length];
@@ -91,14 +143,6 @@ export default function ArtifactWorkspace({ group }: { group: ArtifactGroup }) {
             <b className="font-semibold text-[#f4efe8]">{group.items.length}</b> bloques · contenido de ejemplo
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Dispositivo" className="flex gap-1.5">
-              {DEVICES.map(({ id, label, Icon }) => (
-                <button key={id} type="button" aria-label={label} aria-pressed={device === id} onClick={() => setDevice(id)} className={pill(device === id)}>
-                  <Icon size={14} aria-hidden /> <span className="hidden sm:inline">{label}</span>
-                </button>
-              ))}
-            </div>
-            <span aria-hidden className="mx-1 hidden h-5 w-px bg-white/15 sm:block" />
             <div role="group" aria-label="Vista" className="flex gap-1.5">
               <button type="button" aria-label="Lienzo" aria-pressed={layout === "lienzo"} onClick={() => setLayout("lienzo")} className={pill(layout === "lienzo")}>
                 <Rows3 size={14} aria-hidden /> <span className="hidden sm:inline">Lienzo</span>
@@ -112,44 +156,7 @@ export default function ArtifactWorkspace({ group }: { group: ArtifactGroup }) {
 
         {/* Bloques */}
         <div className={`mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 ${layout === "galeria" ? "md:grid-cols-[repeat(2,minmax(0,1fr))]" : ""}`}>
-          {group.items.map((b) => (
-            <article
-              key={b.letter}
-              id={`bloque-${b.letter.toLowerCase()}`}
-              className="scroll-mt-8 rounded-[16px] border border-white/10 bg-[rgba(20,14,15,0.85)] p-3 transition duration-300 target:border-[#e5323f]/70 target:shadow-[0_0_0_1px_rgba(229,50,63,0.3),0_0_40px_-6px_rgba(229,50,63,0.35)] hover:border-white/20 md:p-5"
-            >
-              <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#e5323f] text-[13px] font-bold text-[#f4efe8]">{b.letter}</span>
-                <h2 className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-[#f4efe8] md:text-[17px]">{b.title}</h2>
-                <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-[#b9b0a4]">Variante {b.variant}</span>
-                {b.desc && <p className="w-full pl-10 text-[13px] text-[#b9b0a4]">{b.desc}</p>}
-              </header>
-
-              {/* Marco del dispositivo */}
-              <div className="mt-4 flex justify-center rounded-[12px] border border-white/[0.06] bg-black/30 p-3 md:p-6">
-                <div className={`${dev.frame} overflow-hidden rounded-[10px] border border-white/12 bg-[#0d0a0b] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] transition-[max-width] duration-500`}>
-                  <div aria-hidden className="flex h-6 items-center gap-1.5 border-b border-white/10 bg-[#1b1516] px-3">
-                    <i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" />
-                  </div>
-                  <div className={`relative ${dev.ratio}`}>
-                    <div className="absolute inset-0">
-                      {b.href ? (
-                        <iframe src={encodeURI(versioned(b.href))} title={b.title} loading="lazy" className="h-full w-full border-0 bg-[#0b0708]" />
-                      ) : (
-                        <SketchView kind={b.sketch} />
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {b.href && (
-                <a href={encodeURI(versioned(b.href))} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-[#e5323f] transition hover:text-[#f4efe8]">
-                  Abrir a pantalla completa <ExternalLink size={13} />
-                </a>
-              )}
-            </article>
-          ))}
+          {group.items.map((b) => <BlockCard key={b.letter} b={b} />)}
 
           {/* Hueco para el siguiente bloque */}
           <div className="grid min-h-[180px] place-items-center rounded-[16px] border border-dashed border-white/15 bg-white/[0.015] p-6 text-center">
