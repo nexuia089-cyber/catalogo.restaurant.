@@ -19,6 +19,11 @@ const MapBox = ({ className = "" }: { className?: string }) => (
   </span>
 );
 
+/** Cinco estrellas de valoración. */
+const Stars = () => (
+  <span className="flex gap-[3px]">{[0, 1, 2, 3, 4].map((i) => <i key={i} className="h-[6px] w-[6px] rotate-45 rounded-[1px] bg-[#e5323f]/80" />)}</span>
+);
+
 export default function SketchView({ kind }: { kind: Sketch }) {
   switch (kind) {
     case "split":
@@ -129,6 +134,60 @@ export default function SketchView({ kind }: { kind: Sketch }) {
           <i className="block h-[11px] w-[48%] rounded-full bg-[#e5323f]/75" />
           <div className="mt-1 flex w-full flex-col items-center gap-1.5"><Line w="30%" h={4} /><Line w="40%" h={4} /></div>
           <div className="mt-1 flex gap-2">{[0, 1, 2, 3].map((i) => <i key={i} className="h-4 w-4 rounded-full border border-white/25" />)}</div>
+        </div>
+      );
+    case "slots":
+      return (
+        <div className="grid h-full grid-cols-[1.15fr_1fr] gap-3 p-3">
+          <div className="flex flex-col gap-1.5 rounded-[6px] border border-white/10 bg-white/[0.03] p-2.5">
+            <div className="flex items-center justify-between"><Line w="45%" h={6} strong /><Line w="18%" h={4} /></div>
+            <div className="mt-1 grid flex-1 grid-cols-7 gap-1">
+              {Array.from({ length: 28 }, (_, i) => (
+                <i key={i} className={`block rounded-[3px] ${i === 17 ? "bg-[#e5323f]/85" : "bg-white/[0.07]"}`} />
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Line w="55%" h={6} strong />
+            <div className="grid grid-cols-2 gap-1.5">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <i key={i} className={`block h-[14px] rounded-[4px] ${i === 2 ? "bg-[#e5323f]/85" : "border border-white/20"}`} />
+              ))}
+            </div>
+            <i className="block h-[12px] rounded-[3px] border border-white/15 bg-black/30" />
+            <i className="mt-auto block h-[14px] rounded-[4px] bg-[#e5323f]/85" />
+          </div>
+        </div>
+      );
+    case "reviews":
+      return (
+        <div className="flex h-full flex-col gap-2 p-3">
+          <div className="flex justify-center"><Line w="34%" h={8} strong /></div>
+          <div className="grid flex-1 grid-cols-3 gap-2">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="flex flex-col gap-1.5 rounded-[6px] border border-white/10 bg-white/[0.03] p-2">
+                <Stars />
+                <Line w="95%" h={3} /><Line w="85%" h={3} /><Line w="70%" h={3} />
+                <div className="mt-auto flex items-center gap-1.5"><i className="h-3.5 w-3.5 shrink-0 rounded-full bg-white/20" /><Line w="50%" h={4} strong /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    case "rating":
+      return (
+        <div className="grid h-full grid-cols-[0.9fr_1.4fr] items-center gap-3 p-3">
+          <div className="flex flex-col items-center gap-1.5 rounded-[6px] border border-white/10 bg-white/[0.03] py-4">
+            <span className="text-[26px] font-semibold leading-none text-[#f4efe8]/80">4,9</span>
+            <Stars />
+            <Line w="50%" h={3} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[22px] leading-none text-[#e5323f]/80">&ldquo;</span>
+            <Line w="95%" h={6} strong /><Line w="80%" h={6} strong />
+            <Line w="40%" h={4} />
+            <div className="mt-1 flex gap-1.5">{[0, 1, 2].map((i) => <i key={i} className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-[#e5323f]" : "bg-white/25"}`} />)}</div>
+          </div>
         </div>
       );
   }

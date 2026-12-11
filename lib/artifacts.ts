@@ -2,11 +2,11 @@
 // Para añadir un bloque nuevo a una categoría, basta con añadir una entrada a `items` del grupo:
 // aparece a la vez en la sección de /catalogo y en el espacio de su categoría (/catalogo/artefactos/<slug>).
 
-export type GroupId = "portadas" | "menu-carta" | "ubicacion-horarios" | "contacto-redes";
-export type Sketch = "split" | "bold" | "cards" | "list" | "map" | "compact" | "form" | "footer";
+export type GroupId = "portadas" | "menu-carta" | "horarios-ubicacion-redes" | "reservas" | "resenas";
+export type Sketch = "split" | "bold" | "cards" | "list" | "map" | "compact" | "form" | "footer" | "slots" | "reviews" | "rating";
 
 export interface ArtifactBlock {
-  /** Letra de la tarjeta (A, B, C…). También es el ancla dentro del espacio: #bloque-a. */
+  /** Letra de la tarjeta dentro de su categoría (A, B, C…). También es el ancla dentro del espacio: #bloque-a. */
   letter: string;
   title: string;
   variant: string;
@@ -31,7 +31,7 @@ export interface ArtifactGroup {
 
 export const ARTIFACT_GROUPS: ArtifactGroup[] = [
   {
-    id: "portadas", label: "Portadas (Hero)", tab: "Portadas (Hero)",
+    id: "portadas", label: "Portadas Web", tab: "Portadas Web",
     intro: "La primera impresión: imagen, titular y llamadas a la acción para reservar o ver la carta.",
     items: [
       { letter: "A", title: "Portada · Minimalista / Foto dividida", variant: "A", sketch: "split", desc: "Foto a un lado, titular y botones al otro." },
@@ -39,27 +39,36 @@ export const ARTIFACT_GROUPS: ArtifactGroup[] = [
     ],
   },
   {
-    id: "menu-carta", label: "Menú & Carta", tab: "Menú & Carta",
+    id: "menu-carta", label: "Menú y Carta", tab: "Menú y Carta",
     intro: "Cómo se presenta la carta: platos con foto o lista editorial con precios.",
     items: [
-      { letter: "C", title: "Menú · Tarjetas visuales", variant: "A", sketch: "cards", desc: "Platos en tarjetas con foto, nombre y precio." },
-      { letter: "D", title: "Menú · Lista clásica editorial", variant: "B", sketch: "list", desc: "Carta a dos columnas, sin fotos, con secciones." },
+      { letter: "A", title: "Menú · Tarjetas visuales", variant: "A", sketch: "cards", desc: "Platos en tarjetas con foto, nombre y precio." },
+      { letter: "B", title: "Menú · Lista clásica editorial", variant: "B", sketch: "list", desc: "Carta a dos columnas, sin fotos, con secciones." },
     ],
   },
   {
-    id: "ubicacion-horarios", label: "Ubicación & Horarios", tab: "Ubicación & Horarios",
-    intro: "Dónde estás y cuándo abres: mapa, dirección y horarios de cocina.",
+    id: "horarios-ubicacion-redes", label: "Horarios, Ubicación y Redes", tab: "Horarios, Ubicación y Redes",
+    intro: "Cuándo abres, dónde estás y dónde seguirte: horarios, mapa y redes sociales.",
     items: [
-      { letter: "E", title: "Ubicación · Mapa expandido con datos", variant: "A", sketch: "map", desc: "Mapa grande con dirección, horario y botón de ruta." },
-      { letter: "F", title: "Horarios & mapa compacto", variant: "B", sketch: "compact", desc: "Horarios destacados junto a un mapa pequeño." },
+      { letter: "A", title: "Ubicación · Mapa con datos", variant: "A", sketch: "map", desc: "Mapa grande con dirección, horario y botón de ruta." },
+      { letter: "B", title: "Horarios & mapa compacto", variant: "B", sketch: "compact", desc: "Horarios destacados junto a un mapa pequeño." },
+      { letter: "C", title: "Redes · Pie de página", variant: "C", sketch: "footer", desc: "Cierre con contacto, dirección e iconos sociales." },
     ],
   },
   {
-    id: "contacto-redes", label: "Contacto & Redes sociales", tab: "Contacto & Redes",
-    intro: "Reservas, mensajes y redes: el cierre de la web.",
+    id: "reservas", label: "Reservas", tab: "Reservas",
+    intro: "Que reservar sea fácil: formulario directo o selección de día y hora.",
     items: [
-      { letter: "G", title: "Contacto · Reservas & redes", variant: "A", sketch: "form", desc: "Formulario de reserva con accesos a redes." },
-      { letter: "H", title: "Pie de página / Enlaces rápidos", variant: "B", sketch: "footer", desc: "Cierre con contacto, dirección e iconos sociales." },
+      { letter: "A", title: "Reservas · Formulario & contacto", variant: "A", sketch: "form", desc: "Formulario de reserva con accesos a teléfono y redes." },
+      { letter: "B", title: "Reservas · Calendario y horas", variant: "B", sketch: "slots", desc: "Elige día, hora y comensales en un solo paso." },
+    ],
+  },
+  {
+    id: "resenas", label: "Reseñas", tab: "Reseñas",
+    intro: "Lo que dicen tus clientes: valoraciones y opiniones que generan confianza.",
+    items: [
+      { letter: "A", title: "Reseñas · Tarjetas de opiniones", variant: "A", sketch: "reviews", desc: "Opiniones con estrellas, nombre y fecha." },
+      { letter: "B", title: "Reseñas · Puntuación destacada", variant: "B", sketch: "rating", desc: "Nota media grande con una cita destacada." },
     ],
   },
 ];

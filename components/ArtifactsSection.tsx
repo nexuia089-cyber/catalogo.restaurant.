@@ -73,7 +73,7 @@ export default function ArtifactsSection() {
             <em className="text-[#e5323f]">Artefactos</em> &amp; Componentes
           </h2>
           <p className="mx-auto mt-4 max-w-[44rem] text-balance text-[clamp(15px,1.25vw,19px)] leading-snug text-[#cfc7bc]">
-            Explora y combina bloques prediseñados para crear tu web a medida: elige cómo organizar tus portadas, menús, ubicaciones y datos de contacto.
+            Explora y combina bloques prediseñados para crear tu web a medida: elige cómo presentar tu portada, tu carta, tus horarios y redes, las reservas y las reseñas.
           </p>
         </div>
 
@@ -102,21 +102,28 @@ export default function ArtifactsSection() {
           </div>
         </div>
 
-        {/* Grupos: dos por fila en escritorio, uno en móvil. El nombre de cada grupo abre su espacio. */}
-        <div key={filter} className={`mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-12 ${visible.length > 1 ? "lg:grid-cols-[repeat(2,minmax(0,1fr))]" : ""}`}>
+        {/* Grupos: cada categoría es una fila editorial. Encabezado (número, título serif, introducción y enlace) a la izquierda en escritorio y encima en móvil; bloques a la derecha. */}
+        <div key={filter} className="mt-[clamp(2.5rem,6dvh,4rem)] flex flex-col gap-[clamp(3rem,8dvh,5.5rem)]">
           {visible.map((g) => {
             const href = artifactGroupHref(g.id);
+            const num = String(ARTIFACT_GROUPS.indexOf(g) + 1).padStart(2, "0");
             return (
-              <div key={g.id} className="reveal">
-                <div className="mb-4 flex items-center justify-between gap-4">
-                  <h3 className="text-[13px] font-semibold uppercase tracking-[0.18em] md:text-sm">
-                    <Link href={href} data-cursor className="text-[#e5323f] transition hover:text-[#f4efe8]">{g.label}</Link>
+              <div key={g.id} className="reveal grid grid-cols-[minmax(0,1fr)] gap-6 border-t border-white/10 pt-6 md:pt-8 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-14">
+                <header className="flex flex-col">
+                  <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] md:text-[12px]">
+                    <span className="text-[#e5323f]">{num}</span>
+                    <span aria-hidden className="h-px w-8 bg-[#e5323f]/60" />
+                    <span className="text-[#8f877c]">{g.items.length} bloques</span>
+                  </p>
+                  <h3 className="mt-3 text-balance cat-serif text-[clamp(28px,2.6vw,38px)] font-semibold leading-[1.08] tracking-[-0.005em] text-[#f4efe8]">
+                    <Link href={href} data-cursor className="transition hover:text-[#e5323f]">{g.label}</Link>
                   </h3>
-                  <Link href={href} data-cursor className="group inline-flex shrink-0 items-center gap-1.5 text-[12px] text-[#b9b0a4] transition hover:text-[#f4efe8] md:text-[13px]">
+                  <p className="mt-3 max-w-[30rem] text-[14px] leading-relaxed text-[#b9b0a4] md:text-[15px]">{g.intro}</p>
+                  <Link href={href} data-cursor className="group mt-4 inline-flex w-fit items-center gap-1.5 border-b border-[#e5323f]/40 pb-0.5 text-[13px] text-[#f4efe8] transition hover:border-[#e5323f] md:mt-5">
                     Abrir espacio <ArrowRight size={13} className="text-[#e5323f] transition group-hover:translate-x-0.5" />
                   </Link>
-                </div>
-                <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))] ${visible.length === 1 ? "lg:gap-6" : ""}`}>
+                </header>
+                <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))] ${g.items.length > 2 ? "xl:grid-cols-[repeat(3,minmax(0,1fr))]" : ""} lg:gap-5`}>
                   {g.items.map((it) => <ArtifactCard key={it.letter} item={it} href={`${href}#bloque-${it.letter.toLowerCase()}`} />)}
                 </div>
               </div>
