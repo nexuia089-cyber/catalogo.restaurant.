@@ -93,3 +93,30 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
     #070506;
 }
 .cat-serif { font-family: var(--cat-serif), var(--font-serif); }
+
+/* Artefactos & Componentes: marcadores de imagen/mapa y aparición al hacer scroll */
+.art-img {
+  background:
+    radial-gradient(70% 60% at 35% 70%, rgba(229, 50, 63, 0.35), transparent 70%),
+    linear-gradient(135deg, #2a1a17, #140d0e 60%, #1e1412);
+  position: relative; overflow: hidden;
+}
+.art-img::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(241, 233, 218, 0.06) 50%, transparent 75%) 0 0 / 250% 100% no-repeat;
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+.art-map {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 100% 18px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 18px 100%,
+    linear-gradient(35deg, transparent 46%, rgba(255, 255, 255, 0.1) 47%, rgba(255, 255, 255, 0.1) 49%, transparent 50%),
+    #161213;
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.22,.8,.26,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (max-width: 760px) { .art-img::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .art-img::after { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
