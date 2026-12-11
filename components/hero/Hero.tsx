@@ -15,7 +15,7 @@ export default function Hero() {
       <HeroParticles />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.72))]" />
 
-      <SiteNav />
+      <SiteNav artifacts={false} />
 
       <div className="relative mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-6 pb-[88px] pt-12 md:px-14 lg:min-h-0 lg:grid-cols-[0.82fr_1.3fr] lg:gap-0 lg:pb-10 lg:pt-0">
         {/* Columna izquierda */}
