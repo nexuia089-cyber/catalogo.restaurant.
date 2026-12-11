@@ -12,7 +12,7 @@ Las plantillas solo existen en `public/webs/<categoria>/`. Es la única fuente d
 | Asiático | `public/webs/asiatico/` |
 | Postres | `public/webs/postres/` |
 | Café & Brunch | `public/webs/cafe-brunch/` |
-| Autor & Grill | `public/webs/autor-grill/` |
+| Urbano | `public/webs/autor-grill/` (ruta antigua `/catalogo/autor-grill` redirige a `/catalogo/urbano`) |
 
 - Toda plantilla nueva o editada se guarda directamente en `public/webs/<categoria>/`.
 - Nunca se crean ni se mantienen copias en la raíz del repositorio (`italiano/`, `asiatico/`, `postres/`, `cafe/`, `brasas/`, `cuvee-carpeta/`…), ni se sincronizan copias con la carpeta local del usuario. Si el usuario trae una plantilla desde su PC, se copia a `public/webs/<categoria>/` y desde ese momento solo se edita ahí.
@@ -26,7 +26,7 @@ Al añadir, renombrar o quitar una plantilla, en el mismo cambio hay que actuali
 
 - `lib/catalog.ts`: el objeto `CATEGORY_PAGES`, con `href: "/webs/<categoria>/<archivo>.html"`.
 - `public/images/previews/<archivo>.jpg`: la captura de portada (960×600, JPEG ligero) que muestra la tarjeta de la categoría.
-- `public/images/covers/<categoria>.jpg`: la portada vertical (512×800) del carrusel principal, si cambia la web que la usa (ver `COVERS` en `scripts/previews.mjs` y `CATEGORY_COVERS` en `lib/catalog.ts`).
+- `public/images/covers/<categoria>.jpg`: la portada horizontal (960×600) del carrusel principal, si cambia la web que la usa (ver `COVERS` en `scripts/previews.mjs` y `CATEGORY_COVERS` en `lib/catalog.ts`).
 - Ambas capturas se regeneran juntas con `node scripts/previews.mjs` (con el sitio en marcha en `npx next start -p 3000`).
 
 ### Sin caché obsoleta
@@ -35,10 +35,11 @@ Las URLs de plantillas, capturas y portadas llevan `?v=<huella>` mediante `versi
 
 La vista de categoría nunca monta las plantillas en `<iframe>`: en iPhone, varias páginas vivas a la vez cierran la pestaña por falta de memoria. Cada tarjeta muestra la captura y la plantilla solo se abre al tocarla.
 
-No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático, Postres, Café & Brunch, Autor & Grill):
+No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático, Postres, Café & Brunch, Urbano):
 
 - El nombre grande va dentro de cada tarjeta, sin repetir textos ni añadir etiquetas extra.
 - La tarjeta central es la más grande y lleva borde rojo.
+- Las tarjetas son horizontales (16:10) y muestran la captura de escritorio de la web.
 
 ### Flujo obligatorio de sincronización (Claude → carpeta local → CUVÉE)
 

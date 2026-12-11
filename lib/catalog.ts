@@ -1,6 +1,6 @@
 // Catálogo de webs exclusivas. Cada una es una pieza única (se vende una sola vez).
 
-export const CATEGORIES = ["Italiano", "Asiático", "Postres", "Café & Brunch", "Autor & Grill"] as const;
+export const CATEGORIES = ["Italiano", "Asiático", "Postres", "Café & Brunch", "Urbano"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** Slug de URL de una categoría: "Café & Brunch" → "cafe-brunch". */
@@ -10,15 +10,15 @@ export const categorySlug = (c: Category) =>
 export const getCategory = (slug: string) => CATEGORIES.find((c) => categorySlug(c) === slug);
 
 /**
- * Portada de cada categoría en el carrusel principal: captura vertical (512×800, JPEG ligero) de una web real de public/webs.
- * Italiano: ruota-pizzeria · Asiático: asiatico · Postres: cuvee-postres · Café & Brunch: cuvee-cafe-bounce3 · Autor & Grill: cuvee-street-food.
+ * Portada de cada categoría en el carrusel principal: captura horizontal (960×600, JPEG ligero) de una web real de public/webs.
+ * Italiano: ruota-pizzeria · Asiático: cuvee-omakase · Postres: cuvee-postres · Café & Brunch: cuvee-cafe-bounce3 · Urbano: cuvee-street (Street Grill).
  */
 export const CATEGORY_COVERS: Record<Category, string> = {
   Italiano: "/images/covers/italiano.jpg",
   Asiático: "/images/covers/asiatico.jpg",
   Postres: "/images/covers/postres.jpg",
   "Café & Brunch": "/images/covers/cafe-brunch.jpg",
-  "Autor & Grill": "/images/covers/autor-grill.jpg",
+  Urbano: "/images/covers/urbano.jpg",
 };
 
 /** Icono de línea de cada página en la vista de categoría. */
@@ -58,8 +58,8 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "Café & Bakery", desc: "Espresso, cafés fríos, especiales y pastelería.", href: "/webs/cafe-brunch/cuvee-cafe-bounce3.html", icon: "cup" },
     { name: "Horno & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "croissant" },
   ],
-  "Autor & Grill": [
-    { name: "Autor & Grill", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },
+  Urbano: [
+    { name: "Cocina de autor", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },
     { name: "Brasas", desc: "Cortes madurados y cocina de autor al fuego vivo.", href: "/webs/autor-grill/cuvee-brasas-fuego.html", icon: "flame" },
     { name: "Street food", desc: "Tacos, kebabs y burritos para llevar.", href: "/webs/autor-grill/cuvee-street-food.html", icon: "flame" },
     { name: "Street Grill", desc: "Smash burgers, French tacos, paninis y patatas.", href: "/webs/autor-grill/cuvee-street.html", icon: "flame" },

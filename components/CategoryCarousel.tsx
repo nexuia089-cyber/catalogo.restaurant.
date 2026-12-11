@@ -15,12 +15,13 @@ function placement(d: number) {
   const a = Math.abs(d);
   const sign = Math.sign(d);
   if (a > 2) {
-    return { transform: `translateX(calc(var(--cw) * ${sign * 2.6})) scale(0.6)`, opacity: 0, visible: false };
+    return { transform: `translateX(calc(var(--cw) * ${sign * 2.3})) scale(0.5)`, opacity: 0, visible: false };
   }
-  const x = [0, 1.18, 2.12][a];
-  const scale = [1.14, 0.88, 0.76][a];
-  const rot = [0, 24, 34][a] * -sign; // gira hacia el centro
-  const z = [0, -90, -180][a];
+  // Tarjetas horizontales (16:10): desplazamientos algo menores que con las verticales para que las laterales asomen sin estirarse.
+  const x = [0, 0.96, 1.7][a];
+  const scale = [1.1, 0.8, 0.64][a];
+  const rot = [0, 30, 40][a] * -sign; // gira hacia el centro
+  const z = [0, -110, -220][a];
   return {
     transform: `translateX(calc(var(--cw) * ${sign * x})) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`,
     opacity: [1, 0.85, 0.55][a],
@@ -67,7 +68,8 @@ export default function CategoryCarousel({ active, onChange }: Props) {
   useEffect(() => { prevOffsets.current = offsets; });
 
   return (
-    <div className="[--cw:clamp(150px,min(20vw,calc((100dvh-19rem)/1.95)),300px)]">
+    // --cw: ancho de tarjeta. Móvil: casi toda la pantalla; escritorio: un tercio del ancho, limitado por el alto disponible.
+    <div className="[--cw:clamp(220px,min(78vw,calc((100dvh-17rem)*1.25)),440px)] md:[--cw:clamp(260px,min(34vw,calc((100dvh-19rem)*1.25)),580px)]">
       <div
         role="group"
         aria-roledescription="carrusel"
@@ -81,7 +83,7 @@ export default function CategoryCarousel({ active, onChange }: Props) {
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={() => { drag.current = null; }}
-        className="relative h-[calc(var(--cw)*1.95)] touch-pan-y select-none overflow-hidden outline-none"
+        className="relative h-[calc(var(--cw)*0.8)] touch-pan-y select-none overflow-hidden outline-none"
         style={{ perspective: "1400px" }}
       >
         {CATEGORIES.map((category: Category, i) => {
@@ -101,29 +103,29 @@ export default function CategoryCarousel({ active, onChange }: Props) {
               }`}
             >
               {/* Barra de ventana web sutil */}
-              <span aria-hidden className="flex h-[7cqw] shrink-0 items-center gap-[1.6cqw] border-b border-white/10 bg-[#1b1516] px-[4cqw]">
-                <i className="h-[2.2cqw] w-[2.2cqw] rounded-full bg-white/25" />
-                <i className="h-[2.2cqw] w-[2.2cqw] rounded-full bg-white/25" />
-                <i className="h-[2.2cqw] w-[2.2cqw] rounded-full bg-white/25" />
+              <span aria-hidden className="flex h-[4.2cqw] shrink-0 items-center gap-[1cqw] border-b border-white/10 bg-[#1b1516] px-[2.4cqw]">
+                <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
+                <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
+                <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
               </span>
-              {/* Captura real de una web de la categoría */}
+              {/* Captura real (escritorio, horizontal) de una web de la categoría */}
               <span className="relative block min-h-0 flex-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={versioned(CATEGORY_COVERS[category])}
                   alt=""
-                  width={512}
-                  height={800}
+                  width={960}
+                  height={600}
                   loading={Math.abs(d) <= 1 ? "eager" : "lazy"}
                   decoding="async"
                   draggable={false}
                   onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black via-black/80 to-transparent" />
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black via-black/75 to-transparent" />
                 <span
-                  className="absolute inset-x-0 bottom-0 px-[6cqw] pb-[8cqw] text-center cat-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
-                  style={{ fontSize: category.length > 9 ? "13cqw" : "15cqw" }}
+                  className="absolute inset-x-0 bottom-0 px-[5cqw] pb-[5.5cqw] text-center cat-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
+                  style={{ fontSize: category.length > 9 ? "8.6cqw" : "10.5cqw" }}
                 >
                   {category}
                 </span>
@@ -134,7 +136,7 @@ export default function CategoryCarousel({ active, onChange }: Props) {
           return (
             <div
               key={category}
-              className="absolute left-1/2 top-1/2 aspect-[0.64] w-[var(--cw)] -ml-[calc(var(--cw)/2)] -mt-[calc(var(--cw)/0.64/2)]"
+              className="absolute left-1/2 top-1/2 aspect-[1.6] w-[var(--cw)] -ml-[calc(var(--cw)/2)] -mt-[calc(var(--cw)/1.6/2)]"
               style={{
                 transform: p.transform,
                 opacity: p.opacity,
