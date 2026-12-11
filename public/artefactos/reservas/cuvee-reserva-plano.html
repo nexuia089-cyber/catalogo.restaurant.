@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Reservar tu mesa · Plano del salón</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden;padding:clamp(1rem,3vw,2rem);
+ background-image:linear-gradient(rgba(232,64,95,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,64,95,.05) 1px,transparent 1px);background-size:32px 32px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+header{max-width:1240px;margin:0 auto 1rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+h1{font:italic 500 clamp(2rem,4.5vw,3.3rem)/1 'Cormorant Garamond',serif}h1 b{font-style:normal;color:var(--rb)}
+.tag{font:400 .7rem 'JetBrains Mono';letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.bar{max-width:1240px;margin:0 auto 1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:stretch}
+.bar>*{background:rgba(13,7,9,.9);border:1px solid #3a1820;border-radius:10px;padding:.5rem .8rem;display:flex;flex-direction:column;gap:.15rem;font-size:.7rem;color:var(--mut);font-family:'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase}
+.bar input,.bar select{background:transparent;border:0;color:var(--cream);font:500 .95rem 'JetBrains Mono';outline:0;color-scheme:dark;min-width:0}.bar select option{background:#0d0709}
+.bar .sp{flex-direction:row;align-items:center;gap:.7rem}.bar .sp button{width:1.8rem;height:1.8rem;border:1px solid #3a1820;border-radius:50%}.bar .sp button:hover:not(:disabled){background:var(--ruby)}.bar .sp button:disabled{opacity:.3}.bar .sp output{font:500 1.1rem 'JetBrains Mono';color:var(--cream);min-width:1.5ch;text-align:center}
+.bar>*:focus-within{border-color:var(--rb)}
+.main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:1rem;align-items:start}
+.map{position:relative;background:#080405;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.room{fill:rgba(179,32,58,.04);stroke:#4a1d26;stroke-width:.3}.room.t{stroke-dasharray:1.2 .8}.zl{font:500 2px 'JetBrains Mono';fill:#7a5a60;letter-spacing:.3px;text-transform:uppercase}
+.zone{transition:opacity .3s}.zone.dim{opacity:.35}
+.deco{fill:none;stroke:#3a1820;stroke-width:.3}.deco.f{fill:#12090b}
+.tb{cursor:pointer;outline:0}.tb rect{fill:#0d0709;stroke:#8a5560;stroke-width:.35;transition:.25s}.tb text{font:500 2.1px 'JetBrains Mono';fill:var(--cream);text-anchor:middle;pointer-events:none}.tb .sub{font-size:1.5px;fill:var(--mut)}
+.tb:hover rect,.tb:focus-visible rect{stroke:var(--rb);fill:#1a0c10}
+.tb.on rect{fill:var(--ruby);stroke:var(--rb);stroke-width:.5}.tb.on{animation:pu 1.8s infinite}@keyframes pu{50%{filter:drop-shadow(0 0 1.4px #e8405f)}}
+.tb.taken{cursor:not-allowed}.tb.taken rect{fill:url(#hat);stroke:#3a2a2e}.tb.taken text{fill:#5c4a4e}
+.tb.small{cursor:not-allowed;opacity:.38}
+.tb.sel~.x{display:none}
+.tip{position:absolute;pointer-events:none;background:rgba(5,3,4,.96);border:1px solid var(--rb);border-radius:8px;padding:.45rem .7rem;font:400 .72rem 'JetBrains Mono';transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .15s;z-index:3}.tip.on{opacity:1}
+.lg{display:flex;gap:1.1rem;flex-wrap:wrap;padding:.7rem 1rem;border-top:1px solid var(--line);font:400 .68rem 'JetBrains Mono';color:var(--mut);letter-spacing:.06em}
+.lg i{display:inline-block;width:.8rem;height:.8rem;border:1px solid #8a5560;border-radius:3px;vertical-align:-2px;margin-right:.4rem}.lg i.s{background:var(--ruby);border-color:var(--rb)}.lg i.t{background:repeating-linear-gradient(45deg,#2a1d20 0 2px,transparent 2px 4px);border-color:#3a2a2e}
+.ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,3,4,.82);text-align:center;padding:1rem;font:italic 500 1.5rem 'Cormorant Garamond',serif;z-index:2}.ov.on{display:grid}.ov small{display:block;font:400 .75rem Inter;color:var(--mut);margin-top:.4rem}
+.pn{background:rgba(13,7,9,.95);border:1px solid var(--line);border-radius:14px;padding:1.2rem;position:sticky;top:1rem}
+.pn h2{font:italic 500 1.6rem 'Cormorant Garamond',serif;margin-bottom:.2rem}.pn .sub{font:400 .72rem 'JetBrains Mono';color:var(--mut);margin-bottom:1rem;min-height:1.2em;letter-spacing:.05em}
+label.f{display:block;font:400 .65rem 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:.7rem}
+.in{display:block;width:100%;margin-top:.3rem;background:#050304;border:1px solid #3a1820;border-radius:8px;padding:.65rem .75rem;font:400 .95rem Inter;color:var(--cream);text-transform:none;letter-spacing:0}.in:focus{outline:0;border-color:var(--rb)}.in.bad{border-color:var(--rb)}
+.er{display:block;color:var(--rb);font:400 .72rem Inter;letter-spacing:0;text-transform:none;min-height:1em;margin-top:.2rem}
+.go{width:100%;background:var(--ruby);padding:.9rem;border-radius:10px;font-weight:600;transition:.25s;margin-top:.3rem}.go:hover{background:var(--rb)}
+.pass{display:none;animation:up .6s both}.pass.on{display:block}@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.pass .cd{font:600 2rem 'JetBrains Mono';letter-spacing:.1em;color:var(--rb);margin:.6rem 0 1rem;overflow-wrap:anywhere}
+.pass dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed #3a1820;font-size:.85rem}.pass dt{color:var(--mut)}.pass dd{text-align:right;overflow-wrap:anywhere}
+.pass .row{display:flex;gap:.5rem;margin-top:1rem}.pass .row button{flex:1;padding:.7rem;border:1px solid #3a1820;border-radius:10px;font-size:.85rem}.pass .row .p{background:var(--ruby);border-color:var(--ruby)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--ruby);padding:.7rem 1.2rem;border-radius:8px;font-size:.85rem;transition:transform .4s;z-index:30;max-width:90vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.main{grid-template-columns:1fr}.pn{position:static}}
+@media(max-width:560px){.bar>*{flex:1 1 40%}.tag{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Elige <b>tu mesa</b></h1><span class="tag">Plano · CUVÉE Chapinero · Cerrado los lunes</span></header>
+<div class="bar" id="bar">
+ <label>Fecha<input type="date" id="fe"></label>
+ <label>Hora<select id="ho"></select></label>
+ <div class="sp"><span>Personas</span><button id="m" aria-label="Menos">−</button><output id="np">2</output><button id="p" aria-label="Más">+</button></div>
+</div>
+<main class="main">
+ <section class="map" id="mapw" aria-label="Plano del restaurante">
+  <svg viewBox="0 0 100 68" id="svg" role="group" aria-label="Plano con mesas">
+   <defs><pattern id="hat" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="1.6" fill="#0d0709"/><line x1="0" y1="0" x2="0" y2="1.6" stroke="#3a2a2e" stroke-width=".6"/></pattern></defs>
+   <g class="zone" id="z-salon"><rect class="room" x="2" y="3" width="68" height="63" rx="1"/><text class="zl" x="4" y="7">Salón</text>
+    <rect class="deco f" x="4" y="55" width="14" height="8" rx=".5"/><text class="zl" x="6" y="60.3" style="font-size:1.6px">Cava · vinos</text>
+    <rect class="deco f" x="30" y="59" width="20" height="5" rx=".5"/><text class="zl" x="33" y="62.4" style="font-size:1.6px">Cocina</text>
+    <path class="deco" d="M54 66v-3.5a3.5 3.5 0 0 1 3.5-3.5H62"/><text class="zl" x="55" y="57" style="font-size:1.5px">Entrada</text></g>
+   <g class="zone" id="z-terraza"><rect class="room t" x="73" y="3" width="25" height="45" rx="1"/><text class="zl" x="75" y="7">Terraza</text>
+    <circle class="deco" cx="76" cy="44" r="1.6"/><circle class="deco" cx="95.5" cy="44" r="1.6"/><circle class="deco" cx="85" cy="19" r="1.2"/></g>
+   <g class="zone" id="z-barra"><rect class="room" x="73" y="50" width="25" height="16" rx="1"/><text class="zl" x="75" y="53.6">Barra</text>
+    <path class="deco f" d="M75 64.5h21v-3H75z"/></g>
+   <g id="tbs"></g>
+  </svg>
+  <div class="tip" id="tip"></div><div class="ov" id="ov"><div id="ovt"></div></div>
+  <div class="lg"><span><i></i>Libre</span><span><i class="s"></i>Tu mesa</span><span><i class="t"></i>Reservada</span><span>Opaca: no cabe tu grupo</span></div>
+ </section>
+ <aside class="pn">
+  <div id="form"><h2 id="pt">Elige una mesa</h2><div class="sub" id="ps">Toca una mesa libre del plano</div>
+   <label class="f">Nombre<input class="in" id="nom" autocomplete="name" placeholder="Camila Rojas"><span class="er" id="en"></span></label>
+   <label class="f">Teléfono<input class="in" id="tel" type="tel" autocomplete="tel" placeholder="300 123 4567"><span class="er" id="et"></span></label>
+   <label class="f">Correo<input class="in" id="em" type="email" autocomplete="email" placeholder="tu@correo.com"><span class="er" id="ee"></span></label>
+   <label class="f">Ocasión<select class="in" id="oc"></select></label><span class="er" id="eg"></span>
+   <button class="go" id="go">Reservar esta mesa</button></div>
+  <div class="pass" id="pass"><div class="tag">Reserva confirmada</div><div class="cd" id="cd"></div><h2 id="pm"></h2><dl id="dl" style="margin-top:.6rem"></dl>
+   <div class="row"><button id="cp">Copiar código</button><button class="p" id="nw">Nueva reserva</button></div></div>
+ </aside>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+/* CUVÉE · datos y reglas compartidas de reservas (simulado, sin envío real) */
+(function(){
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const range=(a,b)=>{const o=[];for(let m=a*60;m<=b*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+(m%60?'30':'00'));return o};
+const CV={
+  local:{nombre:'CUVÉE Chapinero',dir:'Cra. 4 #57-30, Chapinero, Bogotá',tel:'+57 601 555 0142'},
+  zonas:{
+    salon:{id:'salon',n:'Salón',cap:40,max:12,d:'Mesas de mantel largo y luz tenue'},
+    terraza:{id:'terraza',n:'Terraza',cap:16,max:8,d:'Al aire libre, con vista a la calle 57'},
+    barra:{id:'barra',n:'Barra',cap:8,max:4,d:'Frente a la cocina abierta'}},
+  ocasiones:['Cena casual','Cumpleaños','Aniversario','Negocios','Celebración','Primera cita'],
+  maxPersonas:10,
+  hash,iso,parse,today,
+  fmt(d,o){return (typeof d==='string'?parse(d):d).toLocaleDateString('es-CO',o||{weekday:'long',day:'numeric',month:'long'})},
+  cerrado(d){return d.getDay()===1},
+  franjas(d){ // devuelve {Almuerzo:[..],Cena:[..]}
+    if(CV.cerrado(d))return{};
+    if(d.getDay()===0)return{Almuerzo:range(12,16)};
+    return{Almuerzo:range(12,14.5),Cena:range(18,[5,6].includes(d.getDay())?22.5:21.5)};
+  },
+  pasada(dISO,t){ // hora ya transcurrida si es hoy
+    const n=new Date();if(dISO!==iso(n))return dISO<iso(n);
+    const[h,m]=t.split(':').map(Number);return h*60+m<n.getHours()*60+n.getMinutes()+45},
+  libres(dISO,t,zona){ // cupos restantes en una zona
+    if(CV.pasada(dISO,t))return 0;
+    const d=parse(dISO),z=CV.zonas[zona],noche=+t.slice(0,2)>=18,fin=[5,6].includes(d.getDay());
+    const p=(noche?.45:.22)+(fin?.28:0)+(hash(dISO+t+zona)%55)/100;
+    return Math.max(0,Math.round(z.cap*(1-Math.min(p,1.05))));
+  },
+  zonasPara(dISO,t,n){return Object.keys(CV.zonas).filter(z=>n<=CV.zonas[z].max&&CV.libres(dISO,t,z)>=n)},
+  hayMesa(dISO,t,n,zona){return zona?CV.zonasPara(dISO,t,n).includes(zona):CV.zonasPara(dISO,t,n).length>0},
+  diaLleno(dISO,n){const f=CV.franjas(parse(dISO));const h=Object.values(f).flat();return !h.some(t=>CV.hayMesa(dISO,t,n))},
+  cupoBajo(dISO,t,n){const z=CV.zonasPara(dISO,t,n);return z.length&&z.reduce((s,k)=>s+CV.libres(dISO,t,k),0)<=n+6},
+  /* plano */
+  mesas:[
+    {id:'S1',z:'salon',s:2,x:10,y:14},{id:'S2',z:'salon',s:2,x:10,y:26},{id:'S3',z:'salon',s:2,x:10,y:38},
+    {id:'S4',z:'salon',s:4,x:26,y:14},{id:'S5',z:'salon',s:4,x:26,y:30},{id:'S6',z:'salon',s:4,x:26,y:46},
+    {id:'S7',z:'salon',s:6,x:44,y:20},{id:'S8',z:'salon',s:6,x:44,y:40},{id:'S9',z:'salon',s:8,x:60,y:30},{id:'S10',z:'salon',s:4,x:60,y:50},
+    {id:'T1',z:'terraza',s:2,x:80,y:12},{id:'T2',z:'terraza',s:2,x:92,y:12},{id:'T3',z:'terraza',s:4,x:80,y:26},{id:'T4',z:'terraza',s:4,x:92,y:26},{id:'T5',z:'terraza',s:6,x:86,y:40},
+    {id:'B1',z:'barra',s:2,x:76,y:59},{id:'B2',z:'barra',s:2,x:84,y:59},{id:'B3',z:'barra',s:2,x:92,y:59}],
+  mesaOcupada(dISO,t,id){if(CV.pasada(dISO,t))return true;const d=parse(dISO);const fin=[5,6].includes(d.getDay());const n=+t.slice(0,2)>=18;
+    return hash(dISO+t+id)%100<(26+(n?18:0)+(fin?16:0))},
+  codigo(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=a[Math.random()*a.length|0];return 'CUV-'+s},
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+  tel:v=>v.replace(/\D/g,'').length>=7&&v.replace(/\D/g,'').length<=13,
+  nombre:v=>v.trim().length>=2,
+  reducido:matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+window.CV=CV;
+})();
+
+</script>
+<script>
+const $=id=>document.getElementById(id),T=CV.today(),NS='http://www.w3.org/2000/svg';
+const S={n:2,f:CV.iso(T),h:null,mesa:null,fin:false};
+const tt=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+$('oc').innerHTML=CV.ocasiones.map(o=>`<option>${o}</option>`).join('');
+$('fe').min=CV.iso(T);const mx=new Date(T);mx.setDate(mx.getDate()+60);$('fe').max=CV.iso(mx);
+// primer día abierto con cupo
+(function(){let d=new Date(T);for(let i=0;i<30;i++){const f=CV.iso(d);if(!CV.cerrado(d)&&!CV.diaLleno(f,S.n))break;d.setDate(d.getDate()+1)}S.f=CV.iso(d);$('fe').value=S.f})();
+function horas(){const d=CV.parse(S.f),fr=CV.franjas(d),all=Object.entries(fr);
+ $('ho').innerHTML=all.map(([g,a])=>`<optgroup label="${g}">${a.map(t=>{const ok=CV.hayMesa(S.f,t,S.n);return `<option value="${t}" ${ok?'':'disabled'}>${t}${ok?'':' · completo'}</option>`}).join('')}</optgroup>`).join('')||'<option value="">Cerrado</option>';
+ const list=all.flatMap(([,a])=>a).filter(t=>CV.hayMesa(S.f,t,S.n));
+ if(!list.includes(S.h))S.h=list.includes('20:00')?'20:00':list[0]||null;$('ho').value=S.h||''}
+function propias(m){return m.s>=S.n}
+function estado(m){return CV.mesaOcupada(S.f,S.h,m.id)?'taken':(m.s<S.n||S.n>CV.zonas[m.z].max)?'small':'free'}
+function dib(){const g=$('tbs');g.innerHTML='';const closed=CV.cerrado(CV.parse(S.f)),none=!S.h;
+ $('ov').classList.toggle('on',closed||none);$('ovt').innerHTML=closed?'Los lunes descansamos<small>Elige otro día para ver el plano.</small>':none?'Sin mesas para '+S.n+' personas este día<small>Prueba con otra fecha o menos comensales.</small>':'';
+ if(closed||none)return;
+ CV.mesas.forEach(m=>{const e=estado(m),w=m.s<=2?6:m.s<=4?8:m.s<=6?12:15,h=m.s<=2?6:m.s<=4?8:7;
+  const a=document.createElementNS(NS,'g');a.setAttribute('class','tb '+e+(S.mesa===m.id?' on':''));a.setAttribute('tabindex',e==='free'?0:-1);a.setAttribute('role','button');a.setAttribute('aria-pressed',S.mesa===m.id);
+  a.setAttribute('aria-label',`Mesa ${m.id}, ${m.s} personas, ${CV.zonas[m.z].n}, ${e==='free'?'libre':e==='taken'?'reservada':'no cabe tu grupo'}`);
+  a.innerHTML=`<rect x="${m.x-w/2}" y="${m.y-h/2}" width="${w}" height="${h}" rx="${m.s<=2?3:1.2}"/><text x="${m.x}" y="${m.y-.2}">${m.id}</text><text class="sub" x="${m.x}" y="${m.y+2.4}">${m.s} pax</text>`;
+  a.dataset.id=m.id;const pick=()=>{if(S.fin||e!=='free')return;S.mesa=m.id;dib();info()};
+  a.onclick=pick;a.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick()}};
+  const show=ev=>{const r=$('mapw').getBoundingClientRect(),b=a.getBoundingClientRect();$('tip').style.left=b.left+b.width/2-r.left+'px';$('tip').style.top=b.top-r.top+'px';$('tip').textContent=`${m.id} · ${m.s} pax · ${CV.zonas[m.z].n} · ${e==='free'?'libre':e==='taken'?'reservada':'no cabe tu grupo'}`;$('tip').classList.add('on')};
+  a.onmouseenter=show;a.onfocus=show;a.onmouseleave=a.onblur=()=>$('tip').classList.remove('on');g.appendChild(a)});
+ ['salon','terraza','barra'].forEach(z=>$('z-'+z).classList.toggle('dim',S.mesa&&CV.mesas.find(m=>m.id===S.mesa).z!==z))}
+function info(){const m=CV.mesas.find(x=>x.id===S.mesa);$('pt').textContent=m?`Mesa ${m.id} · ${CV.zonas[m.z].n}`:'Elige una mesa';
+ $('ps').textContent=m?`${CV.fmt(S.f,{weekday:'short',day:'numeric',month:'short'})} · ${S.h} h · ${S.n} ${S.n===1?'persona':'personas'}`:'Toca una mesa libre del plano'}
+function cambia(){if(S.mesa){const m=CV.mesas.find(x=>x.id===S.mesa);if(!S.h||estado(m)!=='free')S.mesa=null}dib();info();$('np').textContent=S.n;$('m').disabled=S.n<=1;$('p').disabled=S.n>=CV.maxPersonas}
+$('fe').onchange=()=>{if(!$('fe').value)return;S.f=$('fe').value;horas();cambia()};
+$('ho').onchange=()=>{S.h=$('ho').value;cambia()};
+$('m').onclick=()=>{S.n--;horas();cambia()};$('p').onclick=()=>{S.n++;horas();cambia()};
+function bad(i,e,m){$(i).classList.toggle('bad',!!m);$(e).textContent=m||''}
+$('go').onclick=()=>{$('eg').textContent='';if(!S.mesa){$('eg').textContent='Primero elige una mesa libre en el plano.';return}
+ const a=CV.nombre($('nom').value),b=CV.tel($('tel').value),c=CV.email($('em').value);bad('nom','en',a?'':'Escribe tu nombre.');bad('tel','et',b?'':'Teléfono no válido.');bad('em','ee',c?'':'Correo no válido.');
+ if(!(a&&b&&c)){(!a?$('nom'):!b?$('tel'):$('em')).focus();return}
+ const m=CV.mesas.find(x=>x.id===S.mesa);S.fin=true;$('cd').textContent=CV.codigo();$('pm').textContent=`Mesa ${m.id} · ${CV.zonas[m.z].n}`;
+ const r=[['Fecha',CV.fmt(S.f)],['Hora',S.h+' h'],['Personas',S.n],['A nombre de',$('nom').value.trim()],['Ocasión',$('oc').value],['Lugar',CV.local.nombre]];
+ $('dl').innerHTML=r.map(()=>'<div><dt></dt><dd></dd></div>').join('');$('dl').querySelectorAll('div').forEach((d,i)=>{d.children[0].textContent=r[i][0];d.children[1].textContent=r[i][1]});
+ $('form').style.display='none';$('pass').classList.add('on');document.querySelectorAll('#bar input,#bar select,#bar button').forEach(x=>x.disabled=true);$('cp').focus()};
+$('cp').onclick=()=>{const c=$('cd').textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>tt('Código copiado'),()=>tt('Tu código es '+c))};
+$('nw').onclick=()=>{S.fin=false;S.mesa=null;S.n=2;$('form').style.display='';$('pass').classList.remove('on');document.querySelectorAll('#bar input,#bar select,#bar button').forEach(x=>x.disabled=false);['nom','tel','em'].forEach(i=>$(i).value='');horas();cambia()};
+horas();cambia();
+</script></body></html>

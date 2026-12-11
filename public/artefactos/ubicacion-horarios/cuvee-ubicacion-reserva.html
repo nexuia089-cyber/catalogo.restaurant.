@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Ubicación, horarios y contacto</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:99px;border:1px solid #3a1820;font-size:.75rem;letter-spacing:.08em}
+.pill i{width:.5rem;height:.5rem;border-radius:50%;background:#6b5a5e}.pill.o i{background:#4ade80;box-shadow:0 0 8px #4ade80}.pill.c i{background:var(--rb)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--ruby);padding:.7rem 1.2rem;border-radius:8px;font-size:.85rem;transition:transform .4s;z-index:9;max-width:90vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+.map{background:#0a0507;border:1px solid var(--line);overflow:hidden}
+.map svg{display:block;width:100%;height:100%}
+.map .st{stroke:#1d0f12;stroke-width:.25;fill:none}.map .av{stroke:#2b1519;stroke-width:1.6;fill:none}.map .rv{stroke:#14202b;stroke-width:3;fill:none;opacity:.8}
+.map .rt{stroke:var(--rb);stroke-width:.5;fill:none;stroke-dasharray:1.4 1;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-2.4}}
+.map .pin{cursor:pointer}.map .pin text{font:600 2.4px Inter;fill:var(--cream);paint-order:stroke;stroke:#050304;stroke-width:.5px;letter-spacing:.1px;transition:fill .3s}
+.map .dot{fill:#e8405f;transition:.3s}.map .ha{fill:rgba(232,64,95,.0);transition:.3s}
+.map .pin:hover .dot,.map .pin.on .dot{fill:var(--rb)}.map .pin.on text{fill:var(--cream)}
+.map .pin.on .ha{fill:rgba(232,64,95,.22);animation:pu 1.8s infinite;transform-box:fill-box;transform-origin:center}@keyframes pu{50%{transform:scale(1.6);opacity:.2}}
+.map .sl{font:500 1.9px Inter;fill:#5c4a4e;letter-spacing:.15px}.map{position:relative}.map .mc{position:absolute;left:.7rem;top:.7rem;background:rgba(10,5,7,.9);border:1px solid #3a1820;border-radius:8px;padding:.5rem .75rem;font-size:.72rem;display:flex;flex-direction:column;gap:.15rem;max-width:70%}.map .mc b{font-weight:600}.map .mc span{color:var(--mut)}.zm{position:absolute;right:.7rem;bottom:.7rem;display:flex;flex-direction:column;border:1px solid #3a1820;border-radius:8px;overflow:hidden;background:rgba(10,5,7,.9)}.zm button{width:2rem;height:2rem;font-size:1.1rem;line-height:1}.zm button:hover{background:var(--ruby)}.zm button+button{border-top:1px solid #3a1820}.map .mt{fill:none;stroke:var(--cream);stroke-width:.4}.map .mtt{font:500 2px Inter;fill:var(--mut)}
+.ct .ci{border-bottom:1px solid var(--line)}.ct .cb{width:100%;display:flex;align-items:center;gap:.8rem;padding:.85rem 0;text-align:left}
+.ct .ic{flex:0 0 2rem;height:2rem;border-radius:50%;border:1px solid var(--rb);color:var(--rb);display:grid;place-items:center;font:600 .6rem Inter}
+.ct .cb b{font-weight:500;flex:0 0 auto}.ct .cb em{font-style:normal;color:var(--mut);font-size:.82rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.ct .pl{color:var(--rb);transition:transform .3s;width:1rem;text-align:center}.ci.on .pl{transform:rotate(45deg)}.ci.on .ic{background:var(--ruby);color:#fff;border-color:var(--ruby)}
+.ct .cp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}.ci.on .cp{grid-template-rows:1fr}.ct .cp>div{overflow:hidden;padding-left:2.8rem}
+.ct .cd{font-size:.82rem;color:var(--mut);margin-bottom:.6rem}.ct .ca{display:flex;gap:.5rem;flex-wrap:wrap;padding-bottom:1rem}
+.ct .ca a,.ct .ca button{padding:.55rem 1rem;border:1px solid var(--rb);border-radius:8px;font-size:.75rem;font-weight:600;text-decoration:none;color:inherit;transition:.2s}.ct .ca .p{background:var(--ruby);border-color:var(--ruby)}.ct .ca a:hover,.ct .ca button:hover{background:var(--rb);color:#050304}
+@media(max-width:480px){.ct .cb em{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const H1=[[12.5,17],null,[12.5,23],[12.5,23],[12.5,23],[12.5,24.5],[12.5,24.5]];
+const S0={n:'Chapinero',zona:'Bogotá · Zona G',dir:'Cra 13 #85-22, piso 2',tel:'+57 601 555 0142',x:50,y:38,mx:26,my:24,h:H1,
+ foto:'Salón de barricas'};
+const SEDES=[S0];
+const CONT=[
+{k:'tel',i:'T',t:'Teléfono',v:'+57 601 555 0142',d:'Reservas y consultas durante el servicio',a:[['Llamar','tel:+576015550142']]},
+{k:'wa',i:'W',t:'WhatsApp',v:'+57 300 555 0142',d:'Respondemos en menos de 10 minutos',a:[['Abrir chat','https://wa.me/573005550142']]},
+{k:'mail',i:'@',t:'Correo',v:'hola@cuvee.example',d:'Eventos, grupos y prensa',a:[['Escribir','mailto:hola@cuvee.example']]},
+{k:'ig',i:'IG',t:'Instagram',v:'@cuvee.restaurante',d:'Menú de temporada y detrás de cámaras',a:[['Abrir perfil','https://instagram.com/']]},
+{k:'tt',i:'TT',t:'TikTok',v:'@cuvee.mesa',d:'Videos de cocina y bodega',a:[['Abrir perfil','https://tiktok.com/']]}];
+function CTL(host){host.classList.add('ct');host.innerHTML=CONT.map(c=>`<div class="ci" data-k="${c.k}"><button class="cb" aria-expanded="false"><span class="ic">${c.i}</span><b>${c.t}</b><em>${c.v}</em><span class="pl">+</span></button><div class="cp"><div><p class="cd">${c.d}</p><div class="ca">${c.a.map(([t,h])=>`<a class="p" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}<button class="cc" data-v="${c.v}">Copiar</button></div></div></div></div>`).join('');
+ host.querySelectorAll('.cb').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.contains('on');host.querySelectorAll('.ci').forEach(x=>{x.classList.remove('on');x.firstChild.setAttribute('aria-expanded','false')});if(!o){it.classList.add('on');b.setAttribute('aria-expanded','true')}});
+ host.querySelectorAll('.cc').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.v).catch(()=>{})}catch(e){}toast('Copiado: '+b.dataset.v)})}
+const f2=x=>{x%=24;const H=Math.floor(x),m=Math.round((x-H)*60);return String(H).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+function st(s,now=new Date()){const d=now.getDay(),t=now.getHours()+now.getMinutes()/60,y=s.h[(d+6)%7];
+ if(y&&y[1]>24&&t<y[1]-24)return{o:1,t:'Abierto · cierra '+f2(y[1])};
+ const h=s.h[d];if(h&&t>=h[0]&&t<h[1])return{o:1,t:'Abierto · cierra '+f2(h[1])};
+ if(h&&t<h[0])return{o:0,t:'Cerrado · abre hoy '+f2(h[0])};
+ for(let i=1;i<=7;i++){const k=s.h[(d+i)%7];if(k)return{o:0,t:'Cerrado · abre '+(i==1?'mañana':DIAS[(d+i)%7].toLowerCase())+' '+f2(k[0])}}}
+function pill(el,s){const r=st(s);el.className='pill '+(r.o?'o':'c');el.innerHTML='<i></i>'+r.t}
+function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+function MAP(host,cb,bg){const B=bg||'#0a0507',s=S0;let g='',seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<10;i++)for(let j=0;j<7;j++){if(Math.abs(i*10+5-s.x)<6&&Math.abs(j*10+5-s.y)<6)continue;if(i===6&&j===1||i===1&&j===4){g+=`<rect x="${i*10+1}" y="${j*10+1}" width="8" height="8" rx="1" fill="#0b1510"/>`;continue}
+  g+=`<rect x="${i*10+1+r()*1.2}" y="${j*10+1+r()*1.2}" width="${6.4+r()*1.6}" height="${6.4+r()*1.6}" rx=".5" fill="${r()>.5?'#140a0d':'#110709'}"/>`}
+ host.classList.add('map');host.style.background=B;
+ host.innerHTML=`<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo: ubicación de CUVÉE"><rect width="100" height="70" fill="${B}"/>${g}<path class="rv" d="M0 64C25 58 45 70 70 63S95 58 100 61"/><path class="av" d="M-5 20C20 28 30 8 55 22S85 38 105 30"/><text class="sl" x="14" y="9.2">Calle 85</text><text class="sl" x="74" y="29.5" transform="rotate(8 74 29.5)">Av. Chile</text><text class="sl" transform="translate(48.4 62) rotate(-90)">Carrera 13</text><g class="pin on" tabindex="0" role="button" aria-label="CUVÉE Chapinero" transform="translate(${s.x} ${s.y}) scale(.6)"><circle class="ha" r="5"/><path d="M0 0C-3.2-4.2-3.4-5.4-3.4-6.6a3.4 3.4 0 0 1 6.8 0C3.4-5.4 3.2-4.2 0 0Z" class="dot"/><circle cy="-6.6" r="1.2" fill="#050304"/><text y="3.8" text-anchor="middle">CUVÉE</text></g></svg><div class="mc"><b>CUVÉE Chapinero</b><span>${s.dir}</span></div><div class="zm"><button aria-label="Acercar">+</button><button aria-label="Alejar">−</button></div>`;
+ const svg=host.querySelector('svg');let z=1;const setz=n=>{z=Math.max(1,Math.min(3,n));const w=100/z,h=70/z,x=Math.max(0,Math.min(100-w,s.x-w/2)),y=Math.max(0,Math.min(70-h,s.y-h/2));svg.setAttribute('viewBox',`${x} ${y} ${w} ${h}`)};
+ const[zi,zo]=host.querySelectorAll('.zm button');zi.onclick=()=>setz(z+1);zo.onclick=()=>setz(z-1);
+ const p=host.querySelector('.pin');p.onclick=()=>cb&&cb(0);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cb&&cb(0)}};
+ return()=>{}}
+</script>
+
+<style>
+body{padding:clamp(1rem,4vw,3rem) 1rem;display:grid;place-items:center}
+.card{width:100%;max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0608;min-height:520px}
+.L{padding:clamp(1rem,3vw,2rem);display:flex;flex-direction:column;justify-content:center}
+.L>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1rem;margin-top:.5rem;border-radius:14px;border:1px solid var(--line);font:400 clamp(1.6rem,4vw,2.1rem)/1 'DM Serif Display',serif;text-align:left;transition:.25s}
+.L>button:first-child{margin-top:0}
+.L>button:hover{border-color:var(--rb)}.L>button[aria-expanded=true]{background:linear-gradient(135deg,#8f1930,#4a0d19);border-color:transparent}
+.L>button b{font:300 1.5rem Inter;transition:transform .3s}.L>button[aria-expanded=true] b{transform:rotate(45deg)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}.pn.on{grid-template-rows:1fr}.pn>div{overflow:hidden;padding:0 1rem}
+.pn .in{padding:.9rem 0 .6rem}
+.hz{list-style:none;padding:0;font-size:.9rem}.hz li{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--line);color:#8d7d78;font-variant-numeric:tabular-nums}.hz li.hoy{color:var(--cream);font-weight:600}.hz li.hoy b{color:var(--rb);font-weight:700}
+.ub h4{font:400 1.5rem 'DM Serif Display',serif}.ub p{color:var(--mut);font-size:.9rem;margin:.2rem 0 .8rem}
+.cp2{padding:.6rem 1rem;border:1px solid var(--rb);border-radius:8px;font:600 .75rem Inter}.cp2:hover{background:var(--rb);color:#050304}
+.R{border-left:1px solid var(--line);min-height:320px;display:flex}.R .map{flex:1;border:0;border-radius:0}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.R{border-left:0;border-top:1px solid var(--line);height:320px;order:-1}}
+</style></head><body><div class="card">
+<section class="L" id="L"></section>
+<section class="R"><div id="M"></div></section></div>
+<script>
+const s=S0,L=document.getElementById('L'),ord=[1,2,3,4,5,6,0],hoy=new Date().getDay();
+const SEC=[['hor','Horarios',`<ul class="hz">${ord.map(d=>`<li class="${d===hoy?'hoy':''}"><b>${DIAS[d]}${d===hoy?' · hoy':''}</b><span>${s.h[d]?f2(s.h[d][0])+' – '+f2(s.h[d][1]):'Cerrado'}</span></li>`).join('')}</ul>`],
+['ubi','Ubicación',`<div class="ub"><h4>${s.dir}</h4><p>${s.zona}</p><button class="cp2" id="CPY">Copiar dirección</button></div>`],
+['con','Contacto','<div id="CT"></div>']];
+L.innerHTML=SEC.map(([k,t,h])=>`<button data-k="${k}" aria-expanded="false">${t}<b>+</b></button><div class="pn"><div><div class="in">${h}</div></div></div>`).join('');
+CTL(document.getElementById('CT'));MAP(document.getElementById('M'));
+function openK(k){L.querySelectorAll(':scope>button').forEach(b=>{const on=b.dataset.k===k&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('on',on)})}
+L.querySelectorAll(':scope>button').forEach(b=>b.onclick=()=>openK(b.dataset.k));
+CPY.onclick=()=>{try{navigator.clipboard.writeText(s.dir+', '+s.zona).catch(()=>{})}catch(e){}toast('Dirección copiada')};
+openK('hor');
+</script></body></html>

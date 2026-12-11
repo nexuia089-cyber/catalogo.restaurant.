@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Reservar tu mesa · Frase y ticket</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden;
+ background-image:radial-gradient(40rem 26rem at 10% 110%,rgba(179,32,58,.28),transparent 65%)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:3px}
+.wrap{overflow-x:clip;max-width:1240px;margin:0 auto;padding:clamp(1.2rem,4vw,3.5rem) clamp(1rem,4vw,2.5rem);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.2fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.tag{font:500 .72rem 'JetBrains Mono';letter-spacing:.25em;text-transform:uppercase;color:var(--rb);margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem}.tag::before{content:'';width:2.5rem;height:1px;background:var(--rb)}
+.frase{font:500 clamp(1.55rem,3.3vw,2.7rem)/1.75 'Bodoni Moda',serif;letter-spacing:-.005em}
+.frase .w{color:var(--mut);font-style:italic}
+.fld{display:inline;font:italic 700 1em 'Bodoni Moda',serif;color:var(--cream);border:0;border-bottom:2px solid var(--rb);padding:0 .15em;background:transparent;transition:.25s;border-radius:0;white-space:nowrap}
+button.fld{cursor:pointer}.fld:hover,.fld:focus{background:rgba(232,64,95,.16);outline:0}
+.fld.empty{color:#7b5a60;font-weight:500}.fld.miss{border-bottom-color:#ffb3c0;animation:sh .5s}
+@keyframes sh{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+input.fld{width:6ch;max-width:100%;caret-color:var(--rb)}input.fld::placeholder{color:#7b5a60;font-weight:500}
+.go{margin-top:2rem;display:inline-flex;align-items:center;gap:.8rem;background:var(--ruby);padding:1rem 2rem;border-radius:99px;font:600 1rem Inter;transition:.3s;position:relative;overflow:hidden}
+.go:hover{background:var(--rb);gap:1.3rem}.go:disabled{opacity:.4}
+.msg{margin-top:1rem;color:var(--rb);font-size:.88rem;min-height:1.3em}
+.pop{position:fixed;z-index:20;background:#120a0c;border:1px solid #4a1d26;border-radius:12px;padding:.4rem;box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:min(20rem,60vh);overflow:auto;min-width:11rem;display:none;animation:pp .2s both}.pop.on{display:block}@keyframes pp{from{opacity:0;transform:translateY(-6px)}}
+.pop h5{font:500 .62rem 'JetBrains Mono';letter-spacing:.2em;text-transform:uppercase;color:var(--rb);padding:.5rem .7rem .2rem}
+.pop .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr));gap:.2rem}.pop.cols{width:min(22rem,92vw)}
+.pop button{display:flex;justify-content:space-between;gap:1rem;width:100%;text-align:left;padding:.5rem .7rem;border-radius:8px;font:400 .92rem Inter;transition:.15s}
+.pop .g button{justify-content:center;text-align:center;padding:.5rem 0}
+.pop button:hover:not(:disabled){background:var(--ruby)}.pop button.on{background:rgba(179,32,58,.4)}.pop button:disabled{color:#5c4a4e;text-decoration:line-through;cursor:not-allowed}.pop button small{color:var(--mut);font-size:.72rem}
+/* ticket */
+.tw{position:sticky;top:1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.slot{width:100%;height:.8rem;background:#000;border-radius:99px;border:1px solid #3a1820;box-shadow:inset 0 3px 6px #000;position:relative;z-index:2}
+.tk{--bg:#050304;width:92%;background:var(--cream);color:#1a0d10;margin-top:-1.1rem;position:relative;font-family:'JetBrains Mono',monospace;padding:1.6rem 1.4rem 1.2rem;border-radius:0 0 6px 6px;transform-origin:top;}
+.tk.print{animation:pr 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes pr{from{transform:translateY(-70%) scaleY(.4);opacity:0}}
+.tk h3{font:italic 700 1.7rem 'Bodoni Moda',serif;text-align:center;letter-spacing:.02em}.tk .st{text-align:center;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#7b5a60;margin:.2rem 0 1rem}
+.tk .r{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;font-size:.78rem;border-bottom:1px dotted #b8a98c}.tk .r span{color:#7b5a60;text-transform:uppercase;font-size:.65rem;letter-spacing:.1em;align-self:center}.tk .r b{font-weight:500;text-align:right;overflow-wrap:anywhere;min-width:0}.tk .r b.e{color:#b8a98c}
+.tk .bt::before,.tk .bt::after{content:'';position:absolute;top:-.62rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--bg)}.tk .bt::before{left:-1.95rem}.tk .bt::after{right:-1.95rem}.tk .bt{position:relative;margin-top:1.8rem;padding-top:.9rem;border-top:2px dashed #b8a98c;text-align:center}
+.tk .cd{font:500 1.5rem 'JetBrains Mono';letter-spacing:.16em;color:var(--ruby)}.tk .bc{height:2.6rem;margin:.7rem 0 .2rem;width:100%}.tk .bc rect{fill:#1a0d10}
+.tk .nt{font-size:.62rem;color:#7b5a60;line-height:1.5}
+.stamp{position:absolute;right:.7rem;top:.8rem;border:2px solid var(--ruby);color:var(--ruby);font:700 .7rem 'Bodoni Moda',serif;letter-spacing:.2em;padding:.2rem .6rem;border-radius:4px;transform:rotate(-14deg) scale(2.2);opacity:0;pointer-events:none}
+.tk.done .stamp{animation:st .5s .9s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes st{to{transform:rotate(-14deg) scale(1);opacity:.9}}
+.acts{display:none;gap:.6rem;width:92%}.acts.on{display:flex}.acts button{flex:1;padding:.8rem;border:1px solid #3a1820;border-radius:99px;font-size:.88rem;transition:.2s}.acts button:hover{border-color:var(--cream)}.acts .p{background:var(--ruby);border-color:var(--ruby)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--ruby);padding:.7rem 1.2rem;border-radius:8px;font-size:.85rem;transition:transform .4s;z-index:30;max-width:90vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.tw{position:static}.frase{line-height:1.65}.tk{width:100%;max-width:26rem}.acts{width:100%;max-width:26rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tk.done .stamp{transform:rotate(-14deg);opacity:.9}}
+</style></head><body>
+<main class="wrap">
+ <section>
+  <div class="tag">CUVÉE Chapinero · Reserva</div>
+  <form class="frase" id="fr" onsubmit="return false" novalidate aria-label="Reserva en forma de frase">
+   <span class="w">Hola, soy</span> <input class="fld" id="nom" placeholder="tu nombre" autocomplete="name" aria-label="Tu nombre">
+   <span class="w">y quiero una mesa para</span> <button type="button" class="fld" id="n" data-k="n"></button>
+   <span class="w">el</span> <button type="button" class="fld" id="f" data-k="f"></button>
+   <span class="w">a las</span> <button type="button" class="fld" id="h" data-k="h"></button>
+   <span class="w">en</span> <button type="button" class="fld" id="z" data-k="z"></button><span class="w">.</span>
+   <span class="w">Es una</span> <button type="button" class="fld" id="o" data-k="o"></button><span class="w">.</span>
+   <span class="w">Llámame al</span> <input class="fld" id="tel" type="tel" placeholder="tu teléfono" autocomplete="tel" aria-label="Teléfono">
+   <span class="w">o escríbeme a</span> <input class="fld" id="em" type="email" placeholder="tu correo" autocomplete="email" aria-label="Correo">
+   <span class="w">.</span>
+  </form>
+  <button class="go" id="go">Confirmar mi mesa <span aria-hidden="true">→</span></button>
+  <div class="msg" id="msg" role="alert"></div>
+ </section>
+ <aside class="tw" aria-label="Resumen de tu reserva"><div class="slot"></div>
+  <div class="tk" id="tk">
+   <h3>CUVÉE</h3><div class="st">Chapinero · Ticket de mesa</div>
+   <div class="r"><span>Nombre</span><b id="tn"></b></div><div class="r"><span>Mesa para</span><b id="tp"></b></div><div class="r"><span>Fecha</span><b id="tf"></b></div><div class="r"><span>Hora</span><b id="th"></b></div><div class="r"><span>Zona</span><b id="tz"></b></div><div class="r"><span>Ocasión</span><b id="to"></b></div>
+   <div class="bt"><div class="cd" id="cd">CUV-·····</div><svg class="bc" id="bc" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"></svg><div class="nt">Cra. 4 #57-30 · Presenta este código al llegar.<br>Tu mesa se guarda 15 minutos.</div></div>
+   <div class="stamp">CONFIRMADA</div>
+  </div>
+  <div class="acts" id="acts"><button id="cp">Copiar código</button><button class="p" id="nw">Nueva reserva</button></div>
+ </aside>
+</main>
+<div class="pop" id="pop" role="listbox"></div><div class="toast" id="toast" role="status"></div>
+<script>
+/* CUVÉE · datos y reglas compartidas de reservas (simulado, sin envío real) */
+(function(){
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const range=(a,b)=>{const o=[];for(let m=a*60;m<=b*60;m+=30)o.push(String(m/60|0).padStart(2,'0')+':'+(m%60?'30':'00'));return o};
+const CV={
+  local:{nombre:'CUVÉE Chapinero',dir:'Cra. 4 #57-30, Chapinero, Bogotá',tel:'+57 601 555 0142'},
+  zonas:{
+    salon:{id:'salon',n:'Salón',cap:40,max:12,d:'Mesas de mantel largo y luz tenue'},
+    terraza:{id:'terraza',n:'Terraza',cap:16,max:8,d:'Al aire libre, con vista a la calle 57'},
+    barra:{id:'barra',n:'Barra',cap:8,max:4,d:'Frente a la cocina abierta'}},
+  ocasiones:['Cena casual','Cumpleaños','Aniversario','Negocios','Celebración','Primera cita'],
+  maxPersonas:10,
+  hash,iso,parse,today,
+  fmt(d,o){return (typeof d==='string'?parse(d):d).toLocaleDateString('es-CO',o||{weekday:'long',day:'numeric',month:'long'})},
+  cerrado(d){return d.getDay()===1},
+  franjas(d){ // devuelve {Almuerzo:[..],Cena:[..]}
+    if(CV.cerrado(d))return{};
+    if(d.getDay()===0)return{Almuerzo:range(12,16)};
+    return{Almuerzo:range(12,14.5),Cena:range(18,[5,6].includes(d.getDay())?22.5:21.5)};
+  },
+  pasada(dISO,t){ // hora ya transcurrida si es hoy
+    const n=new Date();if(dISO!==iso(n))return dISO<iso(n);
+    const[h,m]=t.split(':').map(Number);return h*60+m<n.getHours()*60+n.getMinutes()+45},
+  libres(dISO,t,zona){ // cupos restantes en una zona
+    if(CV.pasada(dISO,t))return 0;
+    const d=parse(dISO),z=CV.zonas[zona],noche=+t.slice(0,2)>=18,fin=[5,6].includes(d.getDay());
+    const p=(noche?.45:.22)+(fin?.28:0)+(hash(dISO+t+zona)%55)/100;
+    return Math.max(0,Math.round(z.cap*(1-Math.min(p,1.05))));
+  },
+  zonasPara(dISO,t,n){return Object.keys(CV.zonas).filter(z=>n<=CV.zonas[z].max&&CV.libres(dISO,t,z)>=n)},
+  hayMesa(dISO,t,n,zona){return zona?CV.zonasPara(dISO,t,n).includes(zona):CV.zonasPara(dISO,t,n).length>0},
+  diaLleno(dISO,n){const f=CV.franjas(parse(dISO));const h=Object.values(f).flat();return !h.some(t=>CV.hayMesa(dISO,t,n))},
+  cupoBajo(dISO,t,n){const z=CV.zonasPara(dISO,t,n);return z.length&&z.reduce((s,k)=>s+CV.libres(dISO,t,k),0)<=n+6},
+  /* plano */
+  mesas:[
+    {id:'S1',z:'salon',s:2,x:10,y:14},{id:'S2',z:'salon',s:2,x:10,y:26},{id:'S3',z:'salon',s:2,x:10,y:38},
+    {id:'S4',z:'salon',s:4,x:26,y:14},{id:'S5',z:'salon',s:4,x:26,y:30},{id:'S6',z:'salon',s:4,x:26,y:46},
+    {id:'S7',z:'salon',s:6,x:44,y:20},{id:'S8',z:'salon',s:6,x:44,y:40},{id:'S9',z:'salon',s:8,x:60,y:30},{id:'S10',z:'salon',s:4,x:60,y:50},
+    {id:'T1',z:'terraza',s:2,x:80,y:12},{id:'T2',z:'terraza',s:2,x:92,y:12},{id:'T3',z:'terraza',s:4,x:80,y:26},{id:'T4',z:'terraza',s:4,x:92,y:26},{id:'T5',z:'terraza',s:6,x:86,y:40},
+    {id:'B1',z:'barra',s:2,x:76,y:59},{id:'B2',z:'barra',s:2,x:84,y:59},{id:'B3',z:'barra',s:2,x:92,y:59}],
+  mesaOcupada(dISO,t,id){if(CV.pasada(dISO,t))return true;const d=parse(dISO);const fin=[5,6].includes(d.getDay());const n=+t.slice(0,2)>=18;
+    return hash(dISO+t+id)%100<(26+(n?18:0)+(fin?16:0))},
+  codigo(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=a[Math.random()*a.length|0];return 'CUV-'+s},
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+  tel:v=>v.replace(/\D/g,'').length>=7&&v.replace(/\D/g,'').length<=13,
+  nombre:v=>v.trim().length>=2,
+  reducido:matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+window.CV=CV;
+})();
+
+</script>
+<script>
+const $=id=>document.getElementById(id),T=CV.today();
+const S={n:2,f:null,h:null,z:null,o:'cena casual',fin:false,code:null};
+const tt=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+const OC={ 'Cena casual':'cena casual','Cumpleaños':'celebración de cumpleaños','Aniversario':'cena de aniversario','Negocios':'cena de negocios','Celebración':'celebración','Primera cita':'primera cita'};
+function lbl(k){switch(k){case'n':return S.n+(S.n===1?' persona':' personas');case'f':return S.f?CV.fmt(S.f,{weekday:'long',day:'numeric',month:'long'}):'elige un día';case'h':return S.h?S.h+' h':'elige una hora';case'z':return S.z?(S.z==='barra'?'la ':'la ')+CV.zonas[S.z].n.toLowerCase():'elige zona';case'o':return S.o}}
+function sync(){['n','f','h','z','o'].forEach(k=>{const b=$(k);b.textContent=lbl(k);b.classList.toggle('empty',(k==='f'&&!S.f)||(k==='h'&&!S.h)||(k==='z'&&!S.z));b.classList.remove('miss')});
+ const nm=$('nom').value.trim();$('tn').textContent=nm||'—';$('tn').className=nm?'':'e';
+ const set=(i,v,ok)=>{$(i).textContent=ok?v:'—';$(i).className=ok?'':'e'};
+ set('tp',S.n+(S.n===1?' persona':' personas'),1);set('tf',S.f&&CV.fmt(S.f,{weekday:'short',day:'numeric',month:'short'}),S.f);set('th',S.h+' h',S.h);set('tz',S.z&&CV.zonas[S.z].n,S.z);set('to',S.o[0].toUpperCase()+S.o.slice(1),1);
+ ['nom','tel','em'].forEach(i=>{const e=$(i);e.style.width=Math.max(e.value.length,e.placeholder.length)+.6+'ch'})}
+function coherente(){if(S.f&&S.h&&!CV.hayMesa(S.f,S.h,S.n))S.h=null;if(S.f&&S.h&&S.z&&!CV.hayMesa(S.f,S.h,S.n,S.z))S.z=null;if(S.f&&CV.cerrado(CV.parse(S.f)))S.f=null}
+/* barcode */
+function barras(c){let h=CV.hash(c),x=0,s='';for(let i=0;i<46;i++){h=Math.imul(h^i,16777619)>>>0;const w=1+(h%3);if(i%2===0)s+=`<rect x="${x*100/110}" width="${w*100/110}" height="20"/>`;x+=w}$('bc').innerHTML=s}
+/* popover */
+let cur=null;const pop=$('pop');
+function abrir(btn){if(S.fin)return;const k=btn.dataset.k;cur=btn;let h='';
+ if(k==='n'){pop.className='pop on';h=Array.from({length:CV.maxPersonas},(_,i)=>`<button data-v="${i+1}" class="${S.n===i+1?'on':''}">${i+1} ${i?'personas':'persona'}</button>`).join('')}
+ if(k==='f'){pop.className='pop on';for(let i=0;i<21;i++){const d=new Date(T);d.setDate(T.getDate()+i);const f=CV.iso(d),cl=CV.cerrado(d),fu=!cl&&CV.diaLleno(f,S.n);h+=`<button data-v="${f}" class="${S.f===f?'on':''}" ${cl||fu?'disabled':''}>${CV.fmt(d,{weekday:'short',day:'numeric',month:'short'})}<small>${cl?'cerrado':fu?'completo':''}</small></button>`}}
+ if(k==='h'){pop.className='pop on cols';if(!S.f)h='<h5>Primero elige un día</h5>';else h=Object.entries(CV.franjas(CV.parse(S.f))).map(([g,a])=>`<h5>${g}</h5><div class="g">${a.map(t=>`<button data-v="${t}" class="${S.h===t?'on':''}" ${CV.hayMesa(S.f,t,S.n)?'':'disabled'}>${t}</button>`).join('')}</div>`).join('')}
+ if(k==='z'){pop.className='pop on';h=Object.values(CV.zonas).map(z=>{const ok=S.f&&S.h?CV.hayMesa(S.f,S.h,S.n,z.id):S.n<=z.max;return `<button data-v="${z.id}" class="${S.z===z.id?'on':''}" ${ok?'':'disabled'}>${z.n}<small>${!ok?(S.n>z.max?'máx. '+z.max:'sin cupo'):''}</small></button>`}).join('')}
+ if(k==='o'){pop.className='pop on';h=Object.entries(OC).map(([a,b])=>`<button data-v="${b}" class="${S.o===b?'on':''}">${a}</button>`).join('')}
+ pop.innerHTML=h;pop.dataset.k=k;const r=btn.getBoundingClientRect(),pw=pop.offsetWidth;pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pw-8))+'px';pop.style.top=Math.min(r.bottom+6,innerHeight-pop.offsetHeight-8)+'px';
+ const f=pop.querySelector('button.on')||pop.querySelector('button:not(:disabled)');if(f)f.focus({preventScroll:true})}
+function cerrar(){pop.classList.remove('on');cur=null}
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=pop.dataset.k,v=b.dataset.v;
+ if(k==='n')S.n=+v;else S[k]=v;coherente();const c=cur;cerrar();sync();c&&c.focus();
+ if(k==='f'&&!S.h)setTimeout(()=>abrir($('h')),60)});
+document.querySelectorAll('button.fld').forEach(b=>b.onclick=e=>{e.stopPropagation();cur===b?cerrar():abrir(b)});
+document.addEventListener('click',e=>{if(!pop.contains(e.target))cerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const c=cur;cerrar();c.focus()}});
+addEventListener('scroll',cerrar,true);addEventListener('resize',cerrar);
+['nom','tel','em'].forEach(i=>$(i).addEventListener('input',()=>{$(i).classList.remove('miss');sync()}));
+/* confirmar */
+$('go').onclick=()=>{if(S.fin)return;const fall=[];const m=(id,c)=>{if(!c){$(id).classList.add('miss');fall.push(id)}};
+ m('nom',CV.nombre($('nom').value));m('f',!!S.f);m('h',!!S.h);m('z',!!S.z);m('tel',CV.tel($('tel').value));m('em',CV.email($('em').value));
+ if(fall.length){const t={nom:'tu nombre',f:'el día',h:'la hora',z:'la zona',tel:'un teléfono válido',em:'un correo válido'};$('msg').textContent='Falta completar: '+fall.map(x=>t[x]).join(', ')+'.';$(fall[0]).focus();return}
+ $('msg').textContent='';S.fin=true;S.code=CV.codigo();$('cd').textContent=S.code;barras(S.code);const tk=$('tk');tk.classList.remove('print','done');void tk.offsetWidth;tk.classList.add('print','done');
+ document.querySelectorAll('.fld').forEach(x=>x.disabled=true);$('go').disabled=true;$('acts').classList.add('on');$('cp').focus();tk.scrollIntoView({block:'nearest',behavior:CV.reducido?'auto':'smooth'})};
+$('cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(S.code):Promise.reject()).then(()=>tt('Código copiado'),()=>tt('Tu código es '+S.code))};
+$('nw').onclick=()=>{Object.assign(S,{n:2,f:null,h:null,z:null,o:'cena casual',fin:false,code:null});['nom','tel','em'].forEach(i=>$(i).value='');document.querySelectorAll('.fld').forEach(x=>x.disabled=false);$('go').disabled=false;$('acts').classList.remove('on');$('tk').classList.remove('print','done');$('cd').textContent='CUV-·····';$('bc').innerHTML='';sync()};
+sync();
+</script></body></html>

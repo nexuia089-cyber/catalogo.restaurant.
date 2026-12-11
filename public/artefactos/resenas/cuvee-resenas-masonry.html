@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Reseñas · Mosaico filtrable</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+*{box-sizing:border-box;margin:0}body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;overflow-x:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
+.off{color:rgba(128,100,100,.5)}.av{display:inline-grid;place-items:center;border-radius:50%;font:600 1em Inter;color:#fff;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+.head{display:flex;gap:2rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(2.2rem,5.5vw,4.4rem)/.95 Syne,sans-serif;letter-spacing:-.03em;text-transform:uppercase}h1 span{color:var(--rb);display:block}
+.sum{display:flex;gap:2rem;align-items:center}.score{font:800 4.2rem/1 Syne,sans-serif;color:var(--rb)}.score small{font-size:1.1rem;color:var(--mut);font-weight:500}
+.sum .t{font-size:.78rem;color:var(--mut);line-height:1.6}.sum .t b{color:var(--cream);font-weight:600}
+.ctl{display:flex;gap:.6rem;flex-wrap:wrap;padding:1.2rem 0;align-items:center;position:sticky;top:0;background:rgba(5,3,4,.92);backdrop-filter:blur(8px);z-index:5}
+.ctl .g{display:flex;gap:.35rem;flex-wrap:wrap}.chip{padding:.45rem .9rem;border:1px solid #3a1820;border-radius:6px;font-size:.76rem;font-weight:500;transition:.2s}.chip:hover{border-color:var(--rb);color:#fff}.chip.on{background:var(--rb);border-color:var(--rb);color:#1a0509}
+select{background:#0d0709;border:1px solid #3a1820;border-radius:6px;padding:.45rem .7rem;font-size:.76rem}
+.res{margin-left:auto;font-size:.75rem;color:var(--mut)}
+.mas{columns:3;column-gap:1.1rem}
+.c{break-inside:avoid;margin-bottom:1.1rem;border-radius:14px;padding:1.4rem;position:relative;text-align:left;width:100%;display:block;border:1px solid var(--line);background:#0d0709;transition:transform .3s,box-shadow .3s,border-color .3s;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.c:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--rb);box-shadow:0 18px 40px -18px rgba(232,64,95,.5)}
+.c.rb{background:linear-gradient(160deg,#b3203a,#6e1224);border-color:#c8344e}.c.cr{background:var(--cream);color:#1c0e11;border-color:var(--cream)}.c.cr .mut,.c.cr .pl{color:#6d5b55}.c.cr .off{color:#cbbfae}.c.cr:hover{border-color:var(--ruby)}
+.pl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.ttl{font:700 1.25rem/1.15 Syne,sans-serif;margin:.9rem 0 .5rem}.c.big .ttl{font-size:1.7rem;font-weight:800}
+.txt{font-size:.88rem;line-height:1.6;opacity:.9}
+.lng{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}.c.open .lng{grid-template-rows:1fr}.lng>div{overflow:hidden}.lng p{font-size:.86rem;line-height:1.65;padding-top:.8rem;opacity:.9}
+.lng .dish{display:inline-block;margin-top:.8rem;font-size:.72rem;border:1px solid currentColor;padding:.25rem .65rem;border-radius:99px;opacity:.85}
+.ft{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem;font-size:.78rem}.ft b{display:block;font-weight:600}.ft .mut{display:block;color:var(--mut);font-size:.7rem}
+.st{color:var(--rb);letter-spacing:.1em;font-size:.82rem}.c.rb .st{color:var(--cream)}.c.cr .st{color:var(--ruby)}
+.help{margin-left:auto;font-size:.74rem;padding:.35rem .7rem;border:1px solid currentColor;border-radius:99px;opacity:.75;transition:.2s;white-space:nowrap}.help:hover{opacity:1;transform:scale(1.06)}.help.on{background:var(--cream);color:var(--ruby);opacity:1}.c.cr .help.on{background:var(--ruby);color:var(--cream)}
+.badge{position:absolute;top:-.6rem;right:1rem;background:var(--cream);color:var(--ruby);font:700 .62rem Inter;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .6rem;border-radius:99px}.c.cr .badge{background:var(--ruby);color:var(--cream)}
+.emp{padding:4rem 0;text-align:center;color:var(--mut);font:700 1.6rem Syne}.emp button{display:block;margin:1rem auto 0;font:500 .8rem Inter;color:var(--rb);text-decoration:underline}
+@media(max-width:980px){.mas{columns:2}}@media(max-width:620px){.mas{columns:1}.ctl{position:static}.res{margin-left:0;width:100%}.sum{gap:1rem}.score{font-size:3.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="head"><h1>Mesa de<span>opiniones</span></h1>
+ <div class="sum"><div class="score"><span id="sc">0,0</span><small>/5</small></div><div class="t" id="sm"></div></div></div>
+<div class="ctl">
+ <div class="g" id="pf"></div>
+ <select id="mn" aria-label="Puntuación mínima"><option value="0">Toda puntuación</option><option value="5">Solo 5★</option><option value="4">4★ o más</option><option value="3">3★ o más</option></select>
+ <select id="vs" aria-label="Tipo de visita"><option value="">Toda visita</option><option>Pareja</option><option>Familia</option><option>Amigos</option><option>Negocios</option><option>Solo</option></select>
+ <select id="so" aria-label="Ordenar"><option value="r">Más recientes</option><option value="s">Mejor puntuadas</option><option value="u">Más útiles</option></select>
+ <span class="res" id="rs"></span></div>
+<div class="mas" id="mas"></div></div>
+<script>
+window.CUVEE_REVIEWS=[
+{id:1,n:'Valentina Restrepo',c:'Medellín',s:5,p:'Google',v:'Pareja',d:'Nov 2026',dish:'Risotto de hongos y trufa',hl:1,t:'Una noche para repetir',x:'El risotto llegó en su punto exacto y el sommelier acertó con la copa sin que dijéramos nada.',l:'El risotto llegó en su punto exacto y el sommelier acertó con la copa sin que dijéramos nada. La luz baja, el servicio que aparece justo cuando lo necesitas y ese postre de cacao con sal que todavía recuerdo. Fuimos por nuestro aniversario y salimos con la certeza de que volveremos antes del siguiente.'},
+{id:2,n:'Andrés Camacho',c:'Bogotá',s:5,p:'TripAdvisor',v:'Negocios',d:'Oct 2026',dish:'Lomo madurado 45 días',hl:0,t:'Cierre de trato perfecto',x:'Mesa discreta, carta de vinos seria y un lomo que hizo callar a toda la mesa.',l:'Mesa discreta, carta de vinos seria y un lomo que hizo callar a toda la mesa. Cerramos un contrato con clientes de Madrid y nos preguntaron dos veces cómo conocíamos el sitio. El equipo manejó los tiempos con una elegancia que no se ve a menudo.'},
+{id:3,n:'Camila Ortega',c:'Cali',s:4,p:'Instagram',v:'Amigos',d:'Nov 2026',dish:'Tártaro de atún',hl:0,t:'Visual y sabroso',x:'Cada plato parece una foto, pero lo mejor es que sabe aún mejor de lo que se ve.',l:'Cada plato parece una foto, pero lo mejor es que sabe aún mejor de lo que se ve. Fuimos cinco y pedimos todo para compartir. Solo le bajaría un poco el volumen a la música los viernes, pero el ambiente es precioso.'},
+{id:4,n:'Mateo Villalobos',c:'Bogotá',s:5,p:'TheFork',v:'Familia',d:'Sep 2026',dish:'Menú degustación de 7 pasos',hl:1,t:'Tres generaciones, una mesa',x:'Mi abuela, que no se impresiona con nada, pidió repetir el consomé.',l:'Mi abuela, que no se impresiona con nada, pidió repetir el consomé. Nos acomodaron en la mesa redonda del fondo, el personal cuidó cada detalle para los niños y el menú degustación fue un viaje ordenado, sin prisa. Celebración de 80 años que quedó en la historia familiar.'},
+{id:5,n:'Isabela Montoya',c:'Pereira',s:4,p:'Google',v:'Pareja',d:'Oct 2026',dish:'Pulpo a la brasa',hl:0,t:'Brasas y buena luz',x:'El pulpo, tierno y ahumado, con una crema de papa que pedimos extra.',l:'El pulpo, tierno y ahumado, con una crema de papa que pedimos extra. Esperamos unos diez minutos por la mesa aunque teníamos reserva, pero lo compensaron con una copa de espumoso. Detalles que dicen mucho.'},
+{id:6,n:'Sebastián Duarte',c:'Barranquilla',s:5,p:'TripAdvisor',v:'Solo',d:'Nov 2026',dish:'Barra de la cocina',hl:0,t:'La barra, mi lugar',x:'Cené solo en la barra viendo la cocina y fue mejor que cualquier compañía.',l:'Cené solo en la barra viendo la cocina y fue mejor que cualquier compañía. El chef explicó cada plato sin protocolo, con humor. Salí con ganas de aprender a cocinar y con una botella recomendada bajo el brazo.'},
+{id:7,n:'Laura Fernanda Peña',c:'Bogotá',s:3,p:'Google',v:'Amigos',d:'Ago 2026',dish:'Ceviche de la casa',hl:0,t:'Bueno, con altibajos',x:'Postres sobresalientes; el ceviche estaba algo tibio y el servicio tardó en llegar.',l:'Postres sobresalientes; el ceviche estaba algo tibio y el servicio tardó en llegar. Nos atendieron con amabilidad al reclamar y nos invitaron un digestivo. Con un poco más de ritmo en sala sería cuatro estrellas fácil.'},
+{id:8,n:'Julián Arango',c:'Medellín',s:5,p:'Instagram',v:'Pareja',d:'Dic 2026',dish:'Soufflé de chocolate',hl:1,t:'El soufflé que vale el viaje',x:'Vine desde Medellín solo por el soufflé y la sala me conquistó el resto de la noche.',l:'Vine desde Medellín solo por el soufflé y la sala me conquistó el resto de la noche. Cremoso por dentro, crujiente por fuera, con helado de vainilla ahumada. Pedimos otro para llevar y no sobrevivió al taxi.'},
+{id:9,n:'Daniela Cárdenas',c:'Cartagena',s:4,p:'TheFork',v:'Familia',d:'Oct 2026',dish:'Pasta fresca al pomodoro',hl:0,t:'Elegante y amable con niños',x:'Pensé que sería solemne y resultó cálido: los pequeños comieron pasta fresca encantados.',l:'Pensé que sería solemne y resultó cálido: los pequeños comieron pasta fresca encantados. Los baños impecables, la terraza interior hermosa. Un poco caro para un martes, pero la calidad lo justifica.'},
+{id:10,n:'Tomás Iregui',c:'Bogotá',s:5,p:'Google',v:'Negocios',d:'Nov 2026',dish:'Maridaje de 5 copas',hl:0,t:'El maridaje es un espectáculo',x:'Cinco copas, cinco historias. El sommelier convierte una cena en una conversación.',l:'Cinco copas, cinco historias. El sommelier convierte una cena en una conversación. Reservamos la sala privada para ocho personas y todo fluyó sin que tuviéramos que pedir nada.'},
+{id:11,n:'Mariana Suárez',c:'Bucaramanga',s:4,p:'TripAdvisor',v:'Pareja',d:'Sep 2026',dish:'Carrillera en vino tinto',hl:0,t:'Sabores de casa, versión gala',x:'Carrillera que se deshace con un puré sedoso. Reconfortante y sofisticado a la vez.',l:'Carrillera que se deshace con un puré sedoso. Reconfortante y sofisticado a la vez. Llegamos con lluvia y nos recibieron con toallas calientes y una sonrisa. Eso también cuenta.'},
+{id:12,n:'Felipe Gaviria',c:'Cali',s:5,p:'Instagram',v:'Amigos',d:'Dic 2026',dish:'Tabla de quesos y vinos',hl:0,t:'Despedida de soltero, versión fina',x:'Sorprendimos al novio con una cena que él todavía describe con los ojos cerrados.',l:'Sorprendimos al novio con una cena que él todavía describe con los ojos cerrados. El equipo nos ayudó a coordinar el brindis y una torta sorpresa sin costo extra. Imposible pedir más.'},
+{id:13,n:'Natalia Bermúdez',c:'Manizales',s:3,p:'TheFork',v:'Solo',d:'Ago 2026',dish:'Ensalada de burrata',hl:0,t:'Rico pero ruidoso',x:'La comida es muy buena; la sala, con todo lleno, sube demasiado el volumen.',l:'La comida es muy buena; la sala, con todo lleno, sube demasiado el volumen. Pedí la mesa de la esquina y mejoró. Recomiendo reservar entre semana si buscas calma.'},
+{id:14,n:'Ricardo Salazar',c:'Bogotá',s:5,p:'Google',v:'Familia',d:'Nov 2026',dish:'Cordero lechal',hl:0,t:'El mejor cordero que he probado',x:'Cocción lenta, corteza dorada y salsa de romero. Se me acabó el pan de tanto limpiar el plato.',l:'Cocción lenta, corteza dorada y salsa de romero. Se me acabó el pan de tanto limpiar el plato. Fuimos con mis suegros por primera vez y ahora piden volver cada domingo.'}
+];
+(function(){var W=window;
+W.stars=function(n){return '★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span>'};
+W.avatar=function(r,sz){var h=[346,350,340,355,12,335][r.id%6],l=[34,40,28][r.id%3];return '<span class="av" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz*.38)+'px;background:linear-gradient(135deg,hsl('+h+',68%,'+(l+14)+'%),hsl('+(h-8)+',70%,'+(l-10)+'%))">'+r.n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')+'</span>'};
+W.avg=function(a){return a.length?a.reduce(function(s,r){return s+r.s},0)/a.length:0};
+W.fmt=function(n){return n.toFixed(1).replace('.',',')};
+})();
+
+</script>
+<script>
+var R=CUVEE_REVIEWS,P=['Todas','Google','TripAdvisor','TheFork','Instagram'],pf='Todas',like={};
+R.forEach(function(r){r.u=(r.id*7)%19+4});
+var $=function(i){return document.getElementById(i)},cur=0;
+$('pf').innerHTML=P.map(function(p){return '<button class="chip'+(p===pf?' on':'')+'">'+p+'</button>'}).join('');
+function count(to){var s=cur,t0=performance.now();cur=to;(function f(t){var k=Math.min(1,(t-t0)/600);$('sc').textContent=fmt(s+(to-s)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+function render(){
+ var mn=+$('mn').value,vs=$('vs').value,so=$('so').value;
+ var a=R.filter(function(r){return(pf==='Todas'||r.p===pf)&&r.s>=mn&&(!vs||r.v===vs)});
+ a.sort(function(x,y){return so==='s'?y.s-x.s||y.id-x.id:so==='u'?(y.u+(like[y.id]?1:0))-(x.u+(like[x.id]?1:0)):y.id-x.id});
+ count(avg(a));
+ var pc=a.filter(function(r){return r.s===5}).length;
+ $('sm').innerHTML='<b>'+a.length+'</b> reseñas<br><b>'+(a.length?Math.round(pc/a.length*100):0)+'%</b> con 5 estrellas';
+ $('rs').textContent='Mostrando '+a.length+' de '+R.length;
+ $('mas').innerHTML=a.length?a.map(function(r,i){
+  var k=r.hl?'rb':(r.id%4===0?'cr':'');var big=r.hl||r.id%5===0;
+  return '<article class="c '+k+(big?' big':'')+'" style="animation-delay:'+i*40+'ms" data-id="'+r.id+'" tabindex="0" role="button" aria-expanded="false">'+(r.hl?'<span class="badge">Destacada</span>':'')+
+  '<div class="pl"><span>'+r.p+'</span><span>'+r.v+'</span></div><h3 class="ttl">'+r.t+'</h3><p class="txt">'+r.x+'</p>'+
+  '<div class="lng"><div><p>'+r.l+'</p><span class="dish">'+r.dish+'</span></div></div>'+
+  '<div class="ft">'+avatar(r,36)+'<span><b>'+r.n+'</b><span class="mut">'+r.c+' · '+r.d+'</span></span><span class="st">'+'★'.repeat(r.s)+'</span></div>'+
+  '<div class="ft"><span class="mut" style="font-size:.72rem">Toca para leer más</span><button class="help'+(like[r.id]?' on':'')+'">♥ Útil · '+(r.u+(like[r.id]?1:0))+'</button></div></article>'}).join(''):
+  '<div class="emp">Sin resultados con esos filtros<button id="rst">Quitar filtros</button></div>';
+}
+$('pf').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;pf=b.textContent;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()};
+['mn','vs','so'].forEach(function(i){$(i).onchange=render});
+function tog(c){var o=c.classList.toggle('open');c.setAttribute('aria-expanded',o);c.querySelector('.ft+.ft .mut').textContent=o?'Toca para cerrar':'Toca para leer más'}
+$('mas').addEventListener('click',function(e){
+ if(e.target.id==='rst'){pf='Todas';$('mn').value=0;$('vs').value='';[].forEach.call($('pf').children,function(x,k){x.classList.toggle('on',k===0)});render();return}
+ var h=e.target.closest('.help');if(h){var id=h.closest('.c').dataset.id;like[id]=!like[id];var rr=R.filter(function(x){return x.id==id})[0];h.classList.toggle('on',!!like[id]);h.textContent='♥ Útil · '+(rr.u+(like[id]?1:0));return}
+ var c=e.target.closest('.c');if(c)tog(c)});
+$('mas').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('c')){e.preventDefault();tog(e.target)}});
+render();
+</script></body></html>

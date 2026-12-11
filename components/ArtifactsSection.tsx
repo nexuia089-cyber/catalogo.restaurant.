@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ARTIFACT_GROUPS, artifactGroupHref, type ArtifactBlock, type GroupId } from "@/lib/artifacts";
 import SketchView from "./artifacts/SketchView";
+import { versioned } from "@/lib/assets";
 
 /**
  * Sección "Artefactos & Componentes" (bajo el carrusel de categorías en /catalogo).
@@ -32,7 +33,12 @@ function ArtifactCard({ item, href }: { item: ArtifactBlock; href: string }) {
         <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-[#b9b0a4]">Variante {item.variant}</span>
       </span>
       <span className="relative block aspect-[16/10] overflow-hidden rounded-[10px] border border-white/10 bg-[#0d0a0b]">
-        <SketchView kind={item.sketch} />
+        {item.preview ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={versioned(item.preview)} alt="" width={960} height={600} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+        ) : (
+          <SketchView kind={item.sketch} />
+        )}
         <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#f4efe8] opacity-0 transition group-hover:opacity-100">
           Abrir <ArrowRight size={11} />
         </span>
@@ -123,7 +129,7 @@ export default function ArtifactsSection() {
                     Abrir espacio <ArrowRight size={13} className="text-[#e5323f] transition group-hover:translate-x-0.5" />
                   </Link>
                 </header>
-                <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))] ${g.items.length > 2 ? "xl:grid-cols-[repeat(3,minmax(0,1fr))]" : ""} lg:gap-5`}>
+                <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))] ${g.items.length === 3 ? "xl:grid-cols-[repeat(3,minmax(0,1fr))]" : ""} lg:gap-5`}>
                   {g.items.map((it) => <ArtifactCard key={it.letter} item={it} href={`${href}#bloque-${it.letter.toLowerCase()}`} />)}
                 </div>
               </div>

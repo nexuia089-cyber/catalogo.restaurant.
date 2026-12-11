@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Reseñas · Cinta</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+*{box-sizing:border-box;margin:0}body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
+.off{color:rgba(120,90,90,.45)}.av{display:inline-grid;place-items:center;border-radius:50%;font:600 1em Inter;color:#fff;flex:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.bar{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.bar b{color:var(--rb);font-weight:500}.f{display:flex;gap:.3rem;flex-wrap:wrap}.f button{padding:.35rem .7rem;border:1px solid #3a1820;transition:.2s}.f button:hover{border-color:var(--rb)}.f button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.detail{display:grid;grid-template-columns:1fr 1.25fr;gap:0;margin:clamp(1rem,3vw,2.5rem) clamp(1rem,4vw,3rem);border:1px solid var(--line);min-height:380px}
+.dl{background:var(--cream);color:#1c0e11;padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;position:relative;overflow:hidden}
+.dl .no{position:absolute;right:-.4rem;top:-1.2rem;font:italic 700 9rem/1 'Bodoni Moda',serif;color:rgba(179,32,58,.1)}
+.dl .who{display:flex;gap:1rem;align-items:center;position:relative}.dl .who b{display:block;font:700 1.5rem/1.1 'Bodoni Moda',serif}.dl .who div span{font-size:.78rem;color:#6d5b55}
+.dl .sc{font:italic 700 clamp(4rem,9vw,7rem)/.9 'Bodoni Moda',serif;color:var(--ruby);position:relative}.dl .sc small{font-size:1.4rem;color:#6d5b55}
+.dl .tags{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}.dl .tags span{border:1px solid #1c0e11;padding:.25rem .55rem}
+.dl .stars{color:var(--ruby);letter-spacing:.2em;margin-top:.4rem}.dl .off{color:#cbbfae}
+.dr{padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;background:linear-gradient(160deg,#150709,#050304)}
+.dr h2{font:italic 500 clamp(1.5rem,2.8vw,2.4rem)/1.2 'Bodoni Moda',serif}.dr p{font-size:.92rem;line-height:1.75;color:#cdc3b0;margin-top:1.2rem}
+.dr .dish{font-size:.72rem;color:var(--rb);letter-spacing:.06em;margin-top:1.2rem;display:block}
+.dr .nav{display:flex;gap:.5rem;align-items:center;font-size:.72rem;color:var(--mut)}.dr .nav button{width:2.6rem;height:2.6rem;border:1px solid #3a1820;border-radius:50%;transition:.2s}.dr .nav button:hover{background:var(--ruby);border-color:var(--ruby)}
+.sw{animation:sw .5s cubic-bezier(.2,.8,.2,1)}@keyframes sw{from{opacity:0;transform:translateX(16px)}}
+.rows{display:flex;flex-direction:column;gap:1rem;padding:1rem 0 2.5rem;margin-top:auto}
+.row{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.row:hover .tr{animation-play-state:paused}
+.tr{display:flex;gap:1rem;padding-right:1rem;flex:none;animation:mq 60s linear infinite}.row.rev .tr{animation-direction:reverse;animation-duration:75s}
+@keyframes mq{to{transform:translateX(-100%)}}
+.k{width:300px;flex:none;border:1px solid var(--line);background:#0b0507;padding:1.1rem;text-align:left;transition:.3s;position:relative}
+.k:hover{border-color:var(--rb);transform:translateY(-4px)}.k.on{background:var(--ruby);border-color:var(--rb)}
+.k q{display:block;font:italic 500 1.05rem/1.35 'Bodoni Moda',serif;quotes:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.05em}
+.k .m{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.72rem}.k .m b{display:block;font-weight:600}.k .m span span{color:var(--mut);font-size:.66rem}.k.on .m span span{color:#f1c9d0}.k .m i{margin-left:auto;font-style:normal;color:var(--rb)}.k.on .m i{color:var(--cream)}
+.hint{padding:0 clamp(1rem,3vw,3rem);font-size:.68rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:820px){.detail{grid-template-columns:1fr}.dl{gap:1rem}.dl .no{font-size:6rem}.k{width:250px}.dl .sc{font-size:3.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.row{overflow-x:auto}}
+</style></head><body>
+<div class="bar mono"><span><b id="a">4,7</b> media · <span id="n"></span> reseñas</span><div class="f" id="f"></div></div>
+<section class="detail" id="d" aria-live="polite">
+ <div class="dl"><div class="no" id="no">01</div><div class="who" id="who"></div><div><div class="sc" id="sc"></div><div class="stars" id="ss"></div></div><div class="tags mono" id="tg"></div></div>
+ <div class="dr"><div><h2 id="h"></h2><p id="p"></p><span class="dish mono" id="ds"></span></div><div class="nav mono"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Siguiente">→</button><span id="pg"></span></div></div>
+</section>
+<div class="hint mono">Pasa el cursor para pausar · toca una reseña para abrirla</div>
+<div class="rows" id="rows"></div>
+<script>
+window.CUVEE_REVIEWS=[
+{id:1,n:'Valentina Restrepo',c:'Medellín',s:5,p:'Google',v:'Pareja',d:'Nov 2026',dish:'Risotto de hongos y trufa',hl:1,t:'Una noche para repetir',x:'El risotto llegó en su punto exacto y el sommelier acertó con la copa sin que dijéramos nada.',l:'El risotto llegó en su punto exacto y el sommelier acertó con la copa sin que dijéramos nada. La luz baja, el servicio que aparece justo cuando lo necesitas y ese postre de cacao con sal que todavía recuerdo. Fuimos por nuestro aniversario y salimos con la certeza de que volveremos antes del siguiente.'},
+{id:2,n:'Andrés Camacho',c:'Bogotá',s:5,p:'TripAdvisor',v:'Negocios',d:'Oct 2026',dish:'Lomo madurado 45 días',hl:0,t:'Cierre de trato perfecto',x:'Mesa discreta, carta de vinos seria y un lomo que hizo callar a toda la mesa.',l:'Mesa discreta, carta de vinos seria y un lomo que hizo callar a toda la mesa. Cerramos un contrato con clientes de Madrid y nos preguntaron dos veces cómo conocíamos el sitio. El equipo manejó los tiempos con una elegancia que no se ve a menudo.'},
+{id:3,n:'Camila Ortega',c:'Cali',s:4,p:'Instagram',v:'Amigos',d:'Nov 2026',dish:'Tártaro de atún',hl:0,t:'Visual y sabroso',x:'Cada plato parece una foto, pero lo mejor es que sabe aún mejor de lo que se ve.',l:'Cada plato parece una foto, pero lo mejor es que sabe aún mejor de lo que se ve. Fuimos cinco y pedimos todo para compartir. Solo le bajaría un poco el volumen a la música los viernes, pero el ambiente es precioso.'},
+{id:4,n:'Mateo Villalobos',c:'Bogotá',s:5,p:'TheFork',v:'Familia',d:'Sep 2026',dish:'Menú degustación de 7 pasos',hl:1,t:'Tres generaciones, una mesa',x:'Mi abuela, que no se impresiona con nada, pidió repetir el consomé.',l:'Mi abuela, que no se impresiona con nada, pidió repetir el consomé. Nos acomodaron en la mesa redonda del fondo, el personal cuidó cada detalle para los niños y el menú degustación fue un viaje ordenado, sin prisa. Celebración de 80 años que quedó en la historia familiar.'},
+{id:5,n:'Isabela Montoya',c:'Pereira',s:4,p:'Google',v:'Pareja',d:'Oct 2026',dish:'Pulpo a la brasa',hl:0,t:'Brasas y buena luz',x:'El pulpo, tierno y ahumado, con una crema de papa que pedimos extra.',l:'El pulpo, tierno y ahumado, con una crema de papa que pedimos extra. Esperamos unos diez minutos por la mesa aunque teníamos reserva, pero lo compensaron con una copa de espumoso. Detalles que dicen mucho.'},
+{id:6,n:'Sebastián Duarte',c:'Barranquilla',s:5,p:'TripAdvisor',v:'Solo',d:'Nov 2026',dish:'Barra de la cocina',hl:0,t:'La barra, mi lugar',x:'Cené solo en la barra viendo la cocina y fue mejor que cualquier compañía.',l:'Cené solo en la barra viendo la cocina y fue mejor que cualquier compañía. El chef explicó cada plato sin protocolo, con humor. Salí con ganas de aprender a cocinar y con una botella recomendada bajo el brazo.'},
+{id:7,n:'Laura Fernanda Peña',c:'Bogotá',s:3,p:'Google',v:'Amigos',d:'Ago 2026',dish:'Ceviche de la casa',hl:0,t:'Bueno, con altibajos',x:'Postres sobresalientes; el ceviche estaba algo tibio y el servicio tardó en llegar.',l:'Postres sobresalientes; el ceviche estaba algo tibio y el servicio tardó en llegar. Nos atendieron con amabilidad al reclamar y nos invitaron un digestivo. Con un poco más de ritmo en sala sería cuatro estrellas fácil.'},
+{id:8,n:'Julián Arango',c:'Medellín',s:5,p:'Instagram',v:'Pareja',d:'Dic 2026',dish:'Soufflé de chocolate',hl:1,t:'El soufflé que vale el viaje',x:'Vine desde Medellín solo por el soufflé y la sala me conquistó el resto de la noche.',l:'Vine desde Medellín solo por el soufflé y la sala me conquistó el resto de la noche. Cremoso por dentro, crujiente por fuera, con helado de vainilla ahumada. Pedimos otro para llevar y no sobrevivió al taxi.'},
+{id:9,n:'Daniela Cárdenas',c:'Cartagena',s:4,p:'TheFork',v:'Familia',d:'Oct 2026',dish:'Pasta fresca al pomodoro',hl:0,t:'Elegante y amable con niños',x:'Pensé que sería solemne y resultó cálido: los pequeños comieron pasta fresca encantados.',l:'Pensé que sería solemne y resultó cálido: los pequeños comieron pasta fresca encantados. Los baños impecables, la terraza interior hermosa. Un poco caro para un martes, pero la calidad lo justifica.'},
+{id:10,n:'Tomás Iregui',c:'Bogotá',s:5,p:'Google',v:'Negocios',d:'Nov 2026',dish:'Maridaje de 5 copas',hl:0,t:'El maridaje es un espectáculo',x:'Cinco copas, cinco historias. El sommelier convierte una cena en una conversación.',l:'Cinco copas, cinco historias. El sommelier convierte una cena en una conversación. Reservamos la sala privada para ocho personas y todo fluyó sin que tuviéramos que pedir nada.'},
+{id:11,n:'Mariana Suárez',c:'Bucaramanga',s:4,p:'TripAdvisor',v:'Pareja',d:'Sep 2026',dish:'Carrillera en vino tinto',hl:0,t:'Sabores de casa, versión gala',x:'Carrillera que se deshace con un puré sedoso. Reconfortante y sofisticado a la vez.',l:'Carrillera que se deshace con un puré sedoso. Reconfortante y sofisticado a la vez. Llegamos con lluvia y nos recibieron con toallas calientes y una sonrisa. Eso también cuenta.'},
+{id:12,n:'Felipe Gaviria',c:'Cali',s:5,p:'Instagram',v:'Amigos',d:'Dic 2026',dish:'Tabla de quesos y vinos',hl:0,t:'Despedida de soltero, versión fina',x:'Sorprendimos al novio con una cena que él todavía describe con los ojos cerrados.',l:'Sorprendimos al novio con una cena que él todavía describe con los ojos cerrados. El equipo nos ayudó a coordinar el brindis y una torta sorpresa sin costo extra. Imposible pedir más.'},
+{id:13,n:'Natalia Bermúdez',c:'Manizales',s:3,p:'TheFork',v:'Solo',d:'Ago 2026',dish:'Ensalada de burrata',hl:0,t:'Rico pero ruidoso',x:'La comida es muy buena; la sala, con todo lleno, sube demasiado el volumen.',l:'La comida es muy buena; la sala, con todo lleno, sube demasiado el volumen. Pedí la mesa de la esquina y mejoró. Recomiendo reservar entre semana si buscas calma.'},
+{id:14,n:'Ricardo Salazar',c:'Bogotá',s:5,p:'Google',v:'Familia',d:'Nov 2026',dish:'Cordero lechal',hl:0,t:'El mejor cordero que he probado',x:'Cocción lenta, corteza dorada y salsa de romero. Se me acabó el pan de tanto limpiar el plato.',l:'Cocción lenta, corteza dorada y salsa de romero. Se me acabó el pan de tanto limpiar el plato. Fuimos con mis suegros por primera vez y ahora piden volver cada domingo.'}
+];
+(function(){var W=window;
+W.stars=function(n){return '★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span>'};
+W.avatar=function(r,sz){var h=[346,350,340,355,12,335][r.id%6],l=[34,40,28][r.id%3];return '<span class="av" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz*.38)+'px;background:linear-gradient(135deg,hsl('+h+',68%,'+(l+14)+'%),hsl('+(h-8)+',70%,'+(l-10)+'%))">'+r.n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')+'</span>'};
+W.avg=function(a){return a.length?a.reduce(function(s,r){return s+r.s},0)/a.length:0};
+W.fmt=function(n){return n.toFixed(1).replace('.',',')};
+})();
+
+</script>
+<script>
+var R=CUVEE_REVIEWS,L=R.slice(),sel=R[0].id,flt='Todas';
+var $=function(i){return document.getElementById(i)},F=['Todas','5★','Destacadas','Pareja','Familia','Amigos'];
+function card(r,dup){return '<button class="k'+(r.id===sel?' on':'')+'" data-id="'+r.id+'"'+(dup?' tabindex="-1" aria-hidden="true"':'')+'><q>“'+r.x+'”</q><div class="m">'+avatar(r,32)+'<span><b>'+r.n+'</b><span>'+r.p+' · '+r.v+'</span></span><i>'+'★'.repeat(r.s)+'</i></div></button>'}
+function rows(){
+ var h=Math.ceil(L.length/2),a=L.slice(0,h),b=L.slice(h);if(!b.length)b=a;
+ function row(x,rev){var s=x.concat(x,x);var one=function(d){return '<div class="tr"'+(d?' aria-hidden="true"':'')+'>'+s.map(function(r){return card(r,d)}).join('')+'</div>'};return '<div class="row'+(rev?' rev':'')+'">'+one(0)+one(1)+'</div>'}
+ $('rows').innerHTML=row(a,0)+row(b,1);
+}
+function detail(anim){
+ var r=R.filter(function(x){return x.id===sel})[0],k=L.indexOf(r);
+ $('no').textContent=String(r.id).padStart(2,'0');
+ $('who').innerHTML=avatar(r,56)+'<div><b>'+r.n+'</b><span>'+r.c+' · '+r.d+'</span></div>';
+ $('sc').innerHTML=r.s+'<small>/5</small>';$('ss').innerHTML=stars(r.s);
+ $('tg').innerHTML='<span>'+r.p+'</span><span>'+r.v+'</span>'+(r.hl?'<span>Destacada</span>':'');
+ $('h').textContent='“'+r.x+'”';$('p').textContent=r.l;$('ds').textContent='// pidió: '+r.dish;
+ $('pg').textContent=(k+1)+' / '+L.length;
+ if(anim){var d=$('d');[].forEach.call(d.querySelectorAll('.who,.sc,.dr>div:first-child'),function(e){e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')})}
+ [].forEach.call(document.querySelectorAll('.k'),function(c){c.classList.toggle('on',+c.dataset.id===sel)});
+}
+function filt(){
+ L=R.filter(function(r){return flt==='Todas'||(flt==='5★'&&r.s===5)||(flt==='Destacadas'&&r.hl)||r.v===flt});
+ $('n').textContent=L.length;$('a').textContent=fmt(avg(L));
+ if(!L.some(function(r){return r.id===sel}))sel=L[0].id;
+ rows();detail(1);
+}
+$('f').innerHTML=F.map(function(x){return '<button class="'+(x===flt?'on':'')+'">'+x+'</button>'}).join('');
+$('f').onclick=function(e){var b=e.target.closest('button');if(!b)return;flt=b.textContent;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});filt()};
+$('rows').onclick=function(e){var c=e.target.closest('.k');if(c){sel=+c.dataset.id;detail(1)}};
+function step(n){var k=L.findIndex(function(r){return r.id===sel});sel=L[(k+n+L.length)%L.length].id;detail(1)}
+$('pv').onclick=function(){step(-1)};$('nx').onclick=function(){step(1)};
+filt();
+</script></body></html>

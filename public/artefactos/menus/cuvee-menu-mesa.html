@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Menú Mesa Rápida</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--mut:#9a8f84}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{display:grid;grid-template-columns:200px 1fr;max-width:1000px;margin:0 auto;gap:2rem;padding:2rem 1.25rem 7rem}
+nav{position:sticky;top:2rem;align-self:start}
+.logo{font:italic 700 1.8rem 'Playfair Display';margin-bottom:1.5rem}.logo b{color:var(--rb)}
+nav a{display:block;padding:.65rem 0 .65rem .9rem;border-left:2px solid #2a1418;color:var(--mut);text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s}
+nav a.on{border-color:var(--rb);color:var(--cream)}
+h2{font:800 1.9rem Inter;letter-spacing:-.02em;margin:0 0 1rem;scroll-margin-top:1.5rem}
+section{margin-bottom:2.5rem}
+.row{all:unset;box-sizing:border-box;display:flex;gap:1rem;align-items:center;width:100%;padding:.8rem;border-radius:14px;cursor:pointer;transition:.2s}
+.row:hover{background:#12090c}.row:focus-visible{outline:2px solid var(--rb)}
+.th{flex:0 0 64px;height:64px;border-radius:10px;background:repeating-linear-gradient(135deg,#1a0c10 0 6px,#240f15 6px 12px);display:grid;place-items:center;font-size:.55rem;color:#7a4450;letter-spacing:.15em}
+.mid{flex:1;min-width:0}.mid b{font:700 1.15rem Inter;display:flex;gap:.5rem;align-items:center}
+.mid em{font:600 .65rem Inter;font-style:normal;background:var(--ruby);padding:.15rem .5rem;border-radius:99px}
+.mid span{display:block;font-size:.85rem;color:var(--mut);margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font:700 1.15rem Inter;color:var(--rb)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#0b0608;border-left:1px solid #3a1820;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.9,.2,1);z-index:10;display:flex;flex-direction:column}
+.panel.on{transform:none}
+.panel .im{height:220px;background:repeating-linear-gradient(135deg,#150a0d 0 10px,#1f0f14 10px 20px);display:grid;place-items:center;color:#7a4450;font-size:.65rem;letter-spacing:.25em}
+.panel .bd{padding:1.5rem;flex:1;overflow:auto}
+.panel h3{font:800 2rem Inter;letter-spacing:-.02em}
+.panel h5{font:700 .7rem Inter;letter-spacing:.25em;color:var(--mut);margin:1.4rem 0 .5rem}
+.panel ul{padding:0}.panel li{list-style:none;padding:.5rem 0;border-bottom:1px solid #1f1013;font-size:.95rem}
+.panel li::before{content:"●";color:var(--rb);font-size:.5rem;margin-right:.7rem;vertical-align:middle}
+.panel .ft{padding:1rem 1.5rem;border-top:1px solid #1f1013;display:flex;align-items:center;gap:1rem}
+.panel .ft b{font:800 1.6rem Inter}
+.btn{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:.95rem;border-radius:12px;background:linear-gradient(110deg,var(--ruby) 40%,#f0607a 50%,var(--ruby) 60%) 200%/250%;font-weight:700;transition:.3s;animation:sh 3s infinite}
+@keyframes sh{to{background-position:-50%}}
+.btn:active{transform:scale(.97)}
+.cl{all:unset;position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(5,3,4,.75);display:grid;place-items:center;cursor:pointer;font-size:1.3rem}
+.bg{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;z-index:9}.bg.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,150%);background:var(--ruby);padding:.85rem 1.4rem;border-radius:99px;font-weight:700;display:flex;gap:1rem;box-shadow:0 10px 40px -6px var(--rb);transition:.4s;z-index:8;white-space:nowrap}
+.cart.on{transform:translate(-50%,0)}
+@media(max-width:700px){.wrap{grid-template-columns:1fr;gap:0}nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:.4rem;align-items:center;overflow-x:auto;padding:.7rem 0;margin:0 -1.25rem 1rem;padding-inline:1.25rem}.logo{margin:0 .8rem 0 0}
+nav a{border:1px solid #2a1418;border-radius:99px;padding:.4rem .9rem;white-space:nowrap}nav a.on{background:var(--ruby);border-color:var(--ruby)}
+.panel{top:auto;width:100%;height:82vh;border-left:0;border-top:1px solid #3a1820;border-radius:22px 22px 0 0;transform:translateY(100%)}.panel .im{height:150px}}
+</style></head><body>
+<div class="wrap"><nav id="nav"><div class="logo">CUV<b>É</b>E</div></nav><main id="m"></main></div>
+<div class="bg" id="bg"></div>
+<aside class="panel" id="pn"><button class="cl" aria-label="Cerrar">×</button><div class="im">IMAGEN</div><div class="bd"><h3 id="t"></h3><p id="d" style="color:#9a8f84;margin-top:.5rem;font-size:.9rem"></p><h5>INGREDIENTES</h5><ul id="l"></ul></div><div class="ft"><b id="p"></b><button class="btn" id="add">Añadir a mi pedido</button></div></aside>
+<div class="cart" id="cart"><span id="cn"></span><span id="ct"></span></div>
+<script>
+const W=["uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"];
+const S=[["Entradas",[0,1,2]],["Fuertes",[3,4,5]],["Postres",[6,7,8]]];const $=id=>document.getElementById(id);
+const price=i=>9+i*2.5;
+$('m').innerHTML=S.map(([t,a],k)=>`<section id="s${k}"><h2>${t}</h2>`+a.map(i=>`<button class="row" data-i="${i}"><div class="th">IMG</div><div class="mid"><b>Plato ${W[i]}${i%4==0?'<em>Favorito</em>':''}</b><span>Descripción corta del plato ${W[i]}</span></div><div class="pr">$${price(i).toFixed(2)}</div></button>`).join('')+'</section>').join('');
+$('nav').insertAdjacentHTML('beforeend',S.map(([t],k)=>`<a href="#s${k}" data-k="${k}">${t}</a>`).join(''));
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.dataset.k==e.target.id.slice(1)))}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));links[0].classList.add('on');
+let cur=0,n=0,tot=0;
+$('m').onclick=e=>{const r=e.target.closest('.row');if(!r)return;cur=+r.dataset.i;
+$('t').textContent='Plato '+W[cur];$('d').textContent='Descripción del plato '+W[cur]+'.';
+$('l').innerHTML=['Ingrediente A','Ingrediente B','Ingrediente C','Ingrediente D'].slice(0,3+cur%2).map(x=>`<li>${x}</li>`).join('');
+$('p').textContent='$'+price(cur).toFixed(2);$('pn').classList.add('on');$('bg').classList.add('on')};
+const close=()=>{$('pn').classList.remove('on');$('bg').classList.remove('on')};
+$('bg').onclick=close;document.querySelector('.cl').onclick=close;addEventListener('keydown',e=>e.key=='Escape'&&close());
+$('add').onclick=()=>{n++;tot+=price(cur);$('cn').textContent=n+(n==1?' plato':' platos');$('ct').textContent='$'+tot.toFixed(2);$('cart').classList.add('on');close()};
+</script></body></html>

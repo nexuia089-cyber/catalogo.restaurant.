@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUVÉE · Menú Vinoteca</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;font-weight:300;min-height:100vh;padding:clamp(2rem,6vw,5rem) 1.25rem}
+main{max-width:760px;margin:0 auto}
+header{text-align:center;margin-bottom:4rem}
+header small{letter-spacing:.4em;font-size:.7rem;color:var(--rb);text-transform:uppercase}
+header h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.6rem,9vw,4.5rem);letter-spacing:.02em;margin-top:.5rem}
+header h1 i{color:var(--rb)}
+.sec{margin-bottom:3.5rem}
+.sec h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,7vw,3.5rem);display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid #2a1418;padding-bottom:.6rem;margin-bottom:.5rem}
+.sec h2 span{font:500 .75rem Inter;color:var(--rb);letter-spacing:.3em}
+.dish{border-bottom:1px solid #1b0f12}
+.dish>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:.75rem;padding:1.1rem .25rem;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,1.65rem);transition:color .25s}
+.dish>button:hover,.dish.open>button{color:var(--rb)}
+.dish>button:focus-visible{outline:1px solid var(--rb)}
+.dots{flex:1;border-bottom:1px dotted #5a2a33;transform:translateY(-4px);min-width:1rem}
+.pr{font:400 1rem Inter;color:var(--cream)}
+.pl{font:300 1.3rem Inter;color:var(--rb);width:1rem;text-align:center;transition:transform .35s}
+.dish.open .pl{transform:rotate(45deg)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.dish.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.inner{display:flex;gap:1.5rem;padding:.25rem .25rem 1.6rem;opacity:0;transform:translateY(8px);transition:.45s .1s}
+.dish.open .inner{opacity:1;transform:none}
+.img{flex:0 0 120px;aspect-ratio:3/4;background:repeating-linear-gradient(135deg,#150a0d 0 8px,#1c0d11 8px 16px);border:1px solid #3a1820;display:grid;place-items:center;font-size:.6rem;letter-spacing:.2em;color:#7a4450}
+.txt p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;line-height:1.5;color:#d9cfbd}
+.txt h4{font:500 .65rem Inter;letter-spacing:.3em;color:var(--rb);text-transform:uppercase;margin:1rem 0 .4rem}
+.txt ul{list-style:none;padding:0;font-size:.85rem;line-height:1.8;color:#b9ae9b}
+.txt .big{font:300 2.2rem 'Cormorant Garamond';color:var(--rb);margin-top:.8rem}
+@media(max-width:520px){.inner{flex-direction:column}.img{flex-basis:auto;width:100%;aspect-ratio:16/9}}
+</style></head><body><main>
+<header><small>Carta de la casa</small><h1>CUV<i>É</i>E</h1></header>
+<div id="app"></div></main>
+<script>
+const M=[["Entradas",["Plato uno","Plato dos","Plato tres"]],["Principales",["Plato cuatro","Plato cinco","Plato seis"]],["Postres",["Plato siete","Plato ocho"]]];
+const ING=[["Ingrediente A","Ingrediente B","Ingrediente C","Ingrediente D"],["Ingrediente E","Ingrediente F","Ingrediente G"]];
+let n=0;const app=document.getElementById('app');
+M.forEach(([t,ds],i)=>{const s=document.createElement('section');s.className='sec';
+s.innerHTML=`<h2><span>0${i+1}</span>${t}</h2>`+ds.map(d=>{n++;const p=(8+n*3.5).toFixed(2);
+return `<div class="dish"><button aria-expanded="false"><span>${d}</span><span class="dots"></span><span class="pr">$${p}</span><span class="pl">+</span></button><div class="panel"><div><div class="inner"><div class="img">IMAGEN</div><div class="txt"><p>Descripción breve de ${d.toLowerCase()}, con carácter y temporada.</p><h4>Ingredientes</h4><ul>${ING[n%2].map(x=>`<li>— ${x}</li>`).join('')}</ul><div class="big">$${p}</div></div></div></div></div></div>`}).join('');
+app.appendChild(s)});
+app.addEventListener('click',e=>{const b=e.target.closest('.dish>button');if(!b)return;const d=b.parentElement,o=!d.classList.contains('open');
+app.querySelectorAll('.dish.open').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});
+if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});
+</script></body></html>
