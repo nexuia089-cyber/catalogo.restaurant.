@@ -7,15 +7,15 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const pub = path.join(root, "public");
-const dirs = ["webs", "images/previews", "images/covers"];
+const dirs = ["webs", "artefactos", "images/previews", "images/covers"];
 const out = {};
 
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (dir === path.join(pub, "webs")) walk(p); // solo public/webs/<categoria>/*.html
-    } else if (/\.(html|jpe?g|webp)$/.test(e.name) && (!p.includes(`${path.sep}webs${path.sep}`) || e.name.endsWith(".html"))) {
+      if (dir === path.join(pub, "webs") || dir === path.join(pub, "artefactos")) walk(p); // public/webs/<categoria>/*.html y public/artefactos/<carpeta>/*.html
+    } else if (/\.(html|jpe?g|webp)$/.test(e.name) && ((!p.includes(`${path.sep}webs${path.sep}`) && !p.includes(`${path.sep}artefactos${path.sep}`)) || e.name.endsWith(".html"))) {
       out["/" + path.relative(pub, p).split(path.sep).join("/")] = crypto.createHash("md5").update(fs.readFileSync(p)).digest("hex").slice(0, 8);
     }
   }

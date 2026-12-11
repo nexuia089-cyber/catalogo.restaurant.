@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid, Monitor, Plus, Rows3, Smartphone, Tablet } from "lucide-react";
 import { ARTIFACT_GROUPS, artifactGroupHref, type ArtifactGroup } from "@/lib/artifacts";
@@ -28,6 +28,10 @@ const pill = (on: boolean) =>
 
 export default function ArtifactWorkspace({ group }: { group: ArtifactGroup }) {
   const [device, setDevice] = useState<Device>("escritorio");
+  // En pantallas pequeñas la vista de escritorio queda diminuta: se empieza en la vista móvil.
+  useEffect(() => {
+    if (window.matchMedia?.("(max-width: 640px)").matches) setDevice("movil");
+  }, []);
   const [layout, setLayout] = useState<"lienzo" | "galeria">("lienzo");
   const dev = DEVICES.find((d) => d.id === device) ?? DEVICES[0];
 
@@ -128,14 +132,20 @@ export default function ArtifactWorkspace({ group }: { group: ArtifactGroup }) {
                     <i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" /><i className="h-2 w-2 rounded-full bg-white/25" />
                   </div>
                   <div className={`relative ${dev.ratio}`}>
-                    <div className="absolute inset-0"><SketchView kind={b.sketch} /></div>
+                    <div className="absolute inset-0">
+                      {b.href ? (
+                        <iframe src={encodeURI(versioned(b.href))} title={b.title} loading="lazy" className="h-full w-full border-0 bg-[#0b0708]" />
+                      ) : (
+                        <SketchView kind={b.sketch} />
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
 
               {b.href && (
-                <a href={versioned(b.href)} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-[#e5323f] transition hover:text-[#f4efe8]">
-                  Abrir demo <ExternalLink size={13} />
+                <a href={encodeURI(versioned(b.href))} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-[#e5323f] transition hover:text-[#f4efe8]">
+                  Abrir a pantalla completa <ExternalLink size={13} />
                 </a>
               )}
             </article>

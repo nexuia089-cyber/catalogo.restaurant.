@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Reservas · Calendario y horas — CUVÉE</title>
+<script>window.__R0={top:0,left:0,right:0,bottom:0,width:0,height:0,x:0,y:0};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0708;--panel:#140e0f;--line:rgba(255,255,255,.1);--cream:#f4efe8;--muted:#b9b0a4;--ruby:#e5323f;--ruby-d:#b3203a;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ruby)}
+.title{font-family:var(--serif);font-weight:600;line-height:1.06;letter-spacing:-.01em}
+.title em{font-style:italic;color:var(--ruby)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-size:14px;font-weight:600;letter-spacing:.04em;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer;border:1px solid transparent;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-ruby{background:var(--ruby);color:var(--cream)}
+.btn-ruby:hover{background:#f04652}
+.btn-line{border-color:rgba(244,239,232,.35);color:var(--cream);background:transparent}
+.btn-line:hover{border-color:var(--cream)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{font-family:var(--serif);font-size:24px;letter-spacing:.14em;color:var(--ruby)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--muted)}
+.nav ul a:hover{color:var(--cream)}
+@media(max-width:760px){.nav ul{display:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.note{margin-top:48px;text-align:center;font-size:12px;color:#7d756b;letter-spacing:.04em}
+
+section{padding:40px 0 90px}
+.head{text-align:center;max-width:620px;margin:0 auto 34px}
+.head h1{font-size:clamp(36px,4.6vw,60px);margin:10px 0}
+.box{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel)}
+.cal{padding:30px;border-right:1px solid var(--line)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.cal-h b{font-family:var(--serif);font-size:22px;font-weight:600}
+.cal-h button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;font-size:16px}
+.cal-h button:hover{border-color:var(--ruby)}
+.wd,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.wd span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7d756b;padding-bottom:6px}
+.days button{aspect-ratio:1;border-radius:12px;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--cream);font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.days button:hover:not(:disabled){border-color:rgba(229,50,63,.6)}
+.days button:disabled{opacity:.25;cursor:default;background:transparent}
+.days button.on{background:var(--ruby);border-color:var(--ruby);font-weight:600}
+.days .blank{visibility:hidden}
+.side{padding:30px;display:flex;flex-direction:column;gap:22px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots button,.pax button{font:inherit;font-size:14px;padding:11px 0;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;transition:.2s}
+.slots button:hover:not(:disabled),.pax button:hover{border-color:rgba(229,50,63,.6)}
+.slots button.on,.pax button.on{background:var(--ruby);border-color:var(--ruby)}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.pax{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sum{margin-top:auto;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sum b{color:var(--cream)}
+.side .btn{justify-content:center}
+@media(max-width:860px){.box{grid-template-columns:1fr}.cal{border-right:0;border-bottom:1px solid var(--line)}}
+
+</style>
+</head>
+<body>
+<nav class="nav wrap"><a class="logo" href="#">CUVÉE</a><ul><li><a href="#">Carta</a></li><li><a href="#">Reservas</a></li><li><a href="#">Ubicación</a></li><li><a href="#">Contacto</a></li></ul></nav>
+<section class="wrap">
+  <div class="head reveal"><p class="eyebrow">Reservas</p><h1 class="title">Elige <em>día y hora</em></h1><p class="muted">Disponibilidad en tiempo real. Sin llamadas, sin esperas.</p></div>
+  <div class="box reveal">
+    <div class="cal"><div class="cal-h"><button type="button" id="prev" aria-label="Mes anterior">‹</button><b id="mes">—</b><button type="button" id="next" aria-label="Mes siguiente">›</button></div>
+      <div class="wd"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="days" id="days"></div></div>
+    <div class="side">
+      <div><p class="lbl">Hora</p><div class="slots" id="slots"><button>13:30</button><button>14:00</button><button disabled>14:30</button><button>15:00</button><button>20:30</button><button class="on">21:00</button><button disabled>21:30</button><button>22:00</button><button>22:30</button></div></div>
+      <div><p class="lbl">Personas</p><div class="pax" id="pax"><button>1</button><button class="on">2</button><button>3</button><button>4</button><button>5</button><button>6+</button></div></div>
+      <p class="sum" id="sum">Selecciona un día.</p>
+      <a class="btn btn-ruby" href="#" id="go">Confirmar reserva</a>
+    </div>
+  </div><p class="note">CUVÉE · Componente de ejemplo · Todo el contenido es de muestra y se adapta a cada restaurante.</p>
+</section>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!els.length)return;
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},1400);})();
+(function(){var daysEl=document.getElementById('days'),mes=document.getElementById('mes'),sum=document.getElementById('sum');if(!daysEl||!mes||!sum)return;
+var today=new Date();today.setHours(0,0,0,0);var view=new Date(today.getFullYear(),today.getMonth(),1);var sel=new Date(today);sel.setDate(sel.getDate()+(sel.getDay()===1?1:0));
+function pick(group){var c=document.getElementById(group);if(!c)return;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');upd();});}
+function val(id){var c=document.getElementById(id);var b=c&&c.querySelector('button.on');return b?b.textContent:'';}
+function upd(){sum.innerHTML=sel?'<b>'+sel.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+'</b> · '+val('slots')+' h · '+val('pax')+' personas':'Selecciona un día.';}
+function render(){var mt=view.toLocaleDateString('es-ES',{month:'long',year:'numeric'});mes.textContent=mt.charAt(0).toUpperCase()+mt.slice(1);daysEl.innerHTML='';var off=(view.getDay()+6)%7;
+for(var i=0;i<off;i++){var s=document.createElement('span');s.className='blank';daysEl.appendChild(s);}
+var n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();for(var d=1;d<=n;d++){(function(d){var dt=new Date(view.getFullYear(),view.getMonth(),d);var b=document.createElement('button');b.type='button';b.textContent=d;
+if(dt<today||dt.getDay()===1)b.disabled=true;if(sel&&dt.getTime()===sel.getTime())b.classList.add('on');b.addEventListener('click',function(){sel=dt;render();upd();});daysEl.appendChild(b);})(d);}}
+var p=document.getElementById('prev'),nx=document.getElementById('next');if(p)p.addEventListener('click',function(){view.setMonth(view.getMonth()-1);render();});if(nx)nx.addEventListener('click',function(){view.setMonth(view.getMonth()+1);render();});
+pick('slots');pick('pax');render();upd();
+var go=document.getElementById('go');if(go)go.addEventListener('click',function(e){e.preventDefault();sum.innerHTML='Reserva de demostración lista: '+sum.innerHTML;});})();
+</script>
+</body>
+</html>
