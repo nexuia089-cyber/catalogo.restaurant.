@@ -101,58 +101,103 @@ function FichaBlock({ icon, title, children }: { icon: React.ReactNode; title: s
   );
 }
 
-/** Ficha desplegable a la derecha de cada web: código, precio y, al desplegar, qué incluye. */
-function Ficha({ name, f }: { name: string; f: WebFicha }) {
+/** Puntos de nivel (1 a 4) según el precio dentro de la categoría. */
+function Nivel({ n, total }: { n: number; total: number }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#c9bfb1]">
+      <span aria-hidden className="flex gap-1">
+        {Array.from({ length: total }, (_, k) => (
+          <span key={k} className={`h-1.5 w-5 rounded-full ${k < n ? "bg-ruby-bright shadow-[0_0_10px_rgba(232,64,95,0.6)]" : "bg-cream/15"}`} />
+        ))}
+      </span>
+      Nivel {n} de {total}
+    </span>
+  );
+}
+
+/** Ficha desplegable a la derecha de cada web: código, precio, resumen y, al desplegar, qué incluye. */
+function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: number; total: number }) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  const top = nivel === total;
+  const resumen = [
+    { k: "Fotos", v: f.galeria.split(" + ")[0] },
+    { k: "Soporte", v: f.soporte.split(" + ")[0].replace(/ gratuitas? cuando sean? requeridas?/, "") + " gratis" },
+    { k: "Ampliable", v: f.permiteAgregar ? "Sí, +1 sección" : "No" },
+  ];
   return (
-    <aside aria-label={`Ficha #${f.code}`} className="rounded-[clamp(18px,2.4vw,28px)] border border-cream/[0.09] bg-[linear-gradient(180deg,#140d0f,#0c0809)] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center gap-4 px-[clamp(18px,2vw,28px)] py-[clamp(16px,1.8vw,24px)]">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-medium tracking-[0.02em] text-cream">
-            <span className="text-ruby-bright">#{f.code}</span>
-            <span className="mx-2 text-cream/35">/</span>
-            {name}
-          </p>
-          <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <span className="font-serif text-[clamp(28px,2.6vw,36px)] leading-none text-cream">{fmtPrice(f.price)}</span>
-            <span className="text-[14px] text-[#a89f92]">/ proyecto</span>
-            {f.badge && (
-              <span className="rounded-full border border-ruby/50 bg-ruby/10 px-2.5 py-[3px] text-[11px] font-medium uppercase tracking-[0.1em] text-ruby-bright">{f.badge}</span>
-            )}
-          </p>
+    <aside
+      aria-label={`Ficha #${f.code}`}
+      className={`relative flex h-full flex-col overflow-hidden rounded-[clamp(18px,2.4vw,34px)] border bg-[radial-gradient(120%_70%_at_100%_0%,rgba(179,32,58,0.32),transparent_60%),radial-gradient(90%_60%_at_0%_100%,rgba(110,15,34,0.35),transparent_65%),linear-gradient(180deg,#160c0f,#0b0708)] shadow-[0_30px_70px_-35px_rgba(179,32,58,0.55)] ${top ? "border-ruby-bright/70" : "border-ruby/35"}`}
+    >
+      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-ruby-deep via-ruby-bright to-ruby-deep" />
+      <div className="flex flex-1 flex-col gap-[clamp(16px,2vw,24px)] px-[clamp(18px,2.2vw,32px)] pb-[clamp(18px,2vw,26px)] pt-[clamp(20px,2.2vw,30px)]">
+        <div className="flex items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="rounded-[8px] bg-ruby px-2.5 py-1 font-mono text-[13px] font-semibold tracking-[0.06em] text-cream">#{f.code}</span>
+              {f.badge && (
+                <span className={`rounded-full px-2.5 py-[3px] text-[11px] font-semibold uppercase tracking-[0.1em] ${top ? "bg-ruby-bright text-ink" : "border border-ruby-bright/60 text-ruby-bright"}`}>{f.badge}</span>
+              )}
+            </div>
+            <p className="mt-2.5 truncate font-serif text-[clamp(20px,1.9vw,26px)] leading-tight text-cream">{name}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls={id}
+            aria-label={open ? `Ocultar detalles de #${f.code}` : `Ver detalles de #${f.code}`}
+            className={`grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border transition-colors focus-visible:outline-none ${open ? "border-ruby-bright bg-ruby text-cream" : "border-ruby/60 bg-ruby/15 text-cream hover:border-ruby-bright hover:bg-ruby focus-visible:border-ruby-bright"}`}
+          >
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls={id}
-          aria-label={open ? `Ocultar detalles de #${f.code}` : `Ver detalles de #${f.code}`}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-ruby/50 bg-[#1a0f12] text-cream transition-colors hover:border-ruby-bright hover:text-ruby-bright focus-visible:border-ruby-bright focus-visible:outline-none"
-        >
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
+
+        <div>
+          <p className="flex items-baseline gap-2.5">
+            <span className="font-serif text-[clamp(44px,4.6vw,64px)] leading-none text-cream">
+              {f.price.toLocaleString("es-ES")}
+              <span className="ml-1 text-ruby-bright">€</span>
+            </span>
+            <span className="text-[15px] text-[#a89f92]">/ proyecto</span>
+          </p>
+          <div className="mt-3">
+            <Nivel n={nivel} total={total} />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#a89f92]">Incluye</p>
+          <ul className="mt-2.5 flex flex-wrap gap-1.5">
+            {f.incluye.map((x) => (
+              <li key={x} className="rounded-full border border-ruby/45 bg-ruby/15 px-3 py-1 text-[13.5px] text-cream">{x}</li>
+            ))}
+          </ul>
+        </div>
+
+        <dl className="mt-auto grid grid-cols-3 gap-2">
+          {resumen.map((r) => (
+            <div key={r.k} className="min-w-0 rounded-[12px] border border-cream/[0.08] bg-ink/45 px-3 py-2.5">
+              <dt className="text-[10.5px] uppercase tracking-[0.12em] text-[#a89f92]">{r.k}</dt>
+              <dd className="mt-1 text-[13.5px] font-medium leading-snug text-cream">{r.v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div id={id} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="overflow-hidden" inert={!open}>
-          <div className="border-t border-cream/[0.08] px-[clamp(18px,2vw,28px)] pb-[clamp(18px,2vw,26px)] pt-5">
-            <h3 className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#a89f92]">Ficha técnica · Detalles de la página</h3>
+          <div className="border-t border-ruby/30 bg-ink/35 px-[clamp(18px,2.2vw,32px)] pb-[clamp(18px,2vw,26px)] pt-5">
+            <h3 className="text-[12px] font-medium uppercase tracking-[0.16em] text-ruby-bright">Ficha técnica · Detalles de la página</h3>
             <div className="mt-4 grid gap-5">
               <FichaBlock title="Galería y fotos incluidas" icon={<><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m21 16-5-5L5 20" /></>}>
                 <p>{f.galeria}</p>
               </FichaBlock>
               <FichaBlock title="Actualizaciones y soporte" icon={<><path d="M20 11a8 8 0 0 0-14.7-4.4L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.7 4.4L20 16" /><path d="M20 21v-5h-5" /></>}>
                 <p>{f.soporte}</p>
-              </FichaBlock>
-              <FichaBlock title="Incluye" icon={<><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>}>
-                <ul className="mt-0.5 flex flex-wrap gap-1.5">
-                  {f.incluye.map((x) => (
-                    <li key={x} className="rounded-full border border-cream/[0.12] bg-cream/[0.04] px-2.5 py-[3px] text-[13px] text-cream/90">{x}</li>
-                  ))}
-                </ul>
               </FichaBlock>
               <FichaBlock title="Secciones" icon={<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></>}>
                 <ul className="grid gap-1">
@@ -175,7 +220,11 @@ function Ficha({ name, f }: { name: string; f: WebFicha }) {
 /** Vista interna de una categoría: barra con ruta CUVÉE / Categoría y cuadrícula de 2 columnas con las webs. */
 export default function CategoryView({ name, pages }: { name: string; pages: CategoryPage[] }) {
   // Si las webs tienen ficha, cada fila muestra la web a la izquierda y su ficha desplegable a la derecha.
-  const conFichas = pages.some((p) => p.ficha);
+  const fichadas = pages
+    .filter((p): p is CategoryPage & { ficha: WebFicha } => !!p.ficha)
+    .map((p) => ({ p, f: p.ficha }))
+    .sort((a, b) => a.f.price - b.f.price);
+  const conFichas = fichadas.length > 0;
   return (
     <>
       <header className="sticky top-0 z-20 flex items-center gap-3.5 border-b border-cream/[0.07] bg-[rgba(5,3,4,0.94)] px-[clamp(16px,4vw,56px)] py-[22px] min-[761px]:bg-[rgba(5,3,4,0.86)] min-[761px]:backdrop-blur-[10px]">
@@ -189,13 +238,23 @@ export default function CategoryView({ name, pages }: { name: string; pages: Cat
       </header>
 
       {conFichas ? (
-      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-y-[clamp(40px,4vw,64px)] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)]">
-        {pages.map((p, i) => (
-          <div key={p.href} className="grid grid-cols-1 items-start gap-x-[clamp(20px,2.6vw,40px)] gap-y-5 min-[761px]:grid-cols-2">
-            <WebCard p={p} i={i} />
-            {p.ficha && <Ficha name={p.name} f={p.ficha} />}
-          </div>
-        ))}
+      <main className="mx-auto max-w-[1440px] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)]">
+        <nav aria-label="Categorías de precio" className="mb-[clamp(28px,3.4vw,48px)] flex flex-wrap items-center gap-2.5">
+          <span className="mr-1 text-[12px] font-medium uppercase tracking-[0.16em] text-[#a89f92]">Por precio</span>
+          {fichadas.map(({ p, f }, k) => (
+            <a key={p.href} href={`#${f.code.toLowerCase()}`} className={`rounded-full border px-3.5 py-1.5 text-[14px] transition-colors hover:border-ruby-bright hover:bg-ruby hover:text-cream ${k === fichadas.length - 1 ? "border-ruby-bright/70 bg-ruby/25 text-cream" : "border-ruby/40 bg-ruby/10 text-cream/90"}`}>
+              <span className="font-mono text-[12px] text-ruby-bright">#{f.code}</span> · {f.price.toLocaleString("es-ES")} €
+            </a>
+          ))}
+        </nav>
+        <div className="grid grid-cols-1 gap-y-[clamp(44px,4.4vw,72px)]">
+          {pages.map((p, i) => (
+            <section key={p.href} id={p.ficha?.code.toLowerCase()} className="grid scroll-mt-28 grid-cols-1 items-stretch gap-x-[clamp(20px,2.6vw,40px)] gap-y-5 min-[761px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+              <WebCard p={p} i={i} />
+              {p.ficha && <Ficha name={p.name} f={p.ficha} nivel={fichadas.findIndex((x) => x.p === p) + 1} total={fichadas.length} />}
+            </section>
+          ))}
+        </div>
       </main>
       ) : (
       <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-[clamp(20px,2.6vw,40px)] gap-y-[clamp(40px,4vw,64px)] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)] min-[761px]:grid-cols-2">

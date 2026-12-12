@@ -79,10 +79,11 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "CUVÉE Dulce", desc: "Heladería y pastelería de autor con obrador propio.", href: "/webs/postres/cuvee-dulce.html", icon: "cone" },
   ],
   "Café & Brunch": [
-    { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup", ficha: FICHAS_CAFE.matin },
-    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/brunch-matcha.html", icon: "croissant", ficha: FICHAS_CAFE.brunchMatcha },
+    // Ordenadas por precio: 290 € → 490 €.
     { name: "Café & Bakery", desc: "Espresso, cafés fríos, especiales y pastelería.", href: "/webs/cafe-brunch/cuvee-cafe-bounce3.html", icon: "cup", ficha: FICHAS_CAFE.bakery },
+    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/brunch-matcha.html", icon: "croissant", ficha: FICHAS_CAFE.brunchMatcha },
     { name: "Horno & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "croissant", ficha: FICHAS_CAFE.horno },
+    { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup", ficha: FICHAS_CAFE.matin },
   ],
   Urbano: [
     { name: "Cocina de autor", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },
