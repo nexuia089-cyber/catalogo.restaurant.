@@ -30,7 +30,33 @@ export interface CategoryPage {
   /** URL de la web: HTML autónomo en public/webs/… o una ruta de Next.js. */
   href: string;
   icon: PageIcon;
+  /** Ficha desplegable (código, precio y detalles) que se muestra a la derecha de la web en la vista de categoría. */
+  ficha?: WebFicha;
 }
+
+/** Ficha técnica de una web: código #WEB-XX, precio y qué incluye. */
+export interface WebFicha {
+  code: string;
+  price: number;
+  /** Etiqueta opcional junto al precio, p. ej. "Opción base". */
+  badge?: string;
+  galeria: string;
+  soporte: string;
+  incluye: string[];
+  /** Si el cliente puede añadir una sección nueva (reservas, reseñas…). Quitar secciones existentes siempre se permite. */
+  permiteAgregar: boolean;
+}
+
+const MANTENIMIENTO = "mantenimiento constante";
+const REDES = ["Instagram", "TikTok", "Facebook", "WhatsApp"];
+
+/** Fichas de Café & Brunch, asignadas por lo que ya trae cada web. */
+const FICHAS_CAFE = {
+  matin: { code: "WEB-04", price: 490, badge: "Opción más completa", galeria: "12 imágenes + imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Todas las redes sociales", "Uber Eats"], permiteAgregar: true },
+  brunchMatcha: { code: "WEB-01", price: 350, galeria: "8 imágenes base + imágenes de los platos del menú", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", ...REDES, "Teléfono", "Correo"], permiteAgregar: false },
+  bakery: { code: "WEB-02", price: 290, badge: "Opción base", galeria: "1 animación + fotos del menú", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Teléfono", "Correo"], permiteAgregar: false },
+  horno: { code: "WEB-03", price: 420, galeria: "10 imágenes", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Reservas", ...REDES], permiteAgregar: true },
+} satisfies Record<string, WebFicha>;
 
 /** Webs de cada categoría (vista interna /catalogo/[categoria]). */
 export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
@@ -53,10 +79,10 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "CUVÉE Dulce", desc: "Heladería y pastelería de autor con obrador propio.", href: "/webs/postres/cuvee-dulce.html", icon: "cone" },
   ],
   "Café & Brunch": [
-    { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup" },
-    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/brunch-matcha.html", icon: "croissant" },
-    { name: "Café & Bakery", desc: "Espresso, cafés fríos, especiales y pastelería.", href: "/webs/cafe-brunch/cuvee-cafe-bounce3.html", icon: "cup" },
-    { name: "Horno & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "croissant" },
+    { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup", ficha: FICHAS_CAFE.matin },
+    { name: "Brunch & Matcha", desc: "Café de especialidad, matcha y bollería artesanal.", href: "/webs/cafe-brunch/brunch-matcha.html", icon: "croissant", ficha: FICHAS_CAFE.brunchMatcha },
+    { name: "Café & Bakery", desc: "Espresso, cafés fríos, especiales y pastelería.", href: "/webs/cafe-brunch/cuvee-cafe-bounce3.html", icon: "cup", ficha: FICHAS_CAFE.bakery },
+    { name: "Horno & Brunch", desc: "Café de especialidad, horno propio y brunch sin prisa.", href: "/webs/cafe-brunch/cuvee-cafe-brunch.html", icon: "croissant", ficha: FICHAS_CAFE.horno },
   ],
   Urbano: [
     { name: "Cocina de autor", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife" },

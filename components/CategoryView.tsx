@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import type { CategoryPage, PageIcon } from "@/lib/catalog";
+import type { CategoryPage, PageIcon, WebFicha } from "@/lib/catalog";
 import { versioned } from "@/lib/assets";
 
 /** Iconos de línea (24×24) de cada tarjeta. */
@@ -56,8 +56,126 @@ function Screen({ href, alt, priority }: { href: string; alt: string; priority: 
   );
 }
 
+/** Tarjeta de una web: captura de portada, icono, nombre y descripción. Abre la plantilla al tocarla. */
+function WebCard({ p, i }: { p: CategoryPage; i: number }) {
+  return (
+    <a href={versioned(p.href)} aria-label={`${p.name}: ${p.desc}`} data-cursor className="group block min-w-0 outline-none">
+      <div className="relative rounded-[clamp(18px,2.4vw,34px)] border border-transparent bg-[#0f0a0b] p-[clamp(14px,3.4%,44px)] transition-colors duration-300 group-hover:border-ruby-bright group-focus-visible:border-ruby-bright">
+        <Screen href={p.href} alt={`Portada de ${p.name}`} priority={i < 2} />
+      </div>
+      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3.5">
+        <span aria-hidden className="grid h-[52px] w-[52px] place-items-center rounded-[14px] border border-ruby/40 bg-[#170d0f] text-ruby-bright">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[22px] w-[22px]">
+            {ICONS[p.icon]}
+          </svg>
+        </span>
+        <div className="min-w-0">
+          <h2 className="truncate font-serif text-[clamp(20px,1.9vw,26px)] leading-tight text-cream">{p.name}</h2>
+          <p className="mt-[3px] truncate text-[15px] text-[#a89f92]">{p.desc}</p>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+const fmtPrice = (n: number) => `${n.toLocaleString("es-ES")} €`;
+
+/** Icono pequeño de línea para cada bloque de la ficha. */
+function FichaIcon({ d }: { d: React.ReactNode }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="mt-[2px] h-[18px] w-[18px] shrink-0 text-ruby-bright">
+      {d}
+    </svg>
+  );
+}
+
+function FichaBlock({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3">
+      <FichaIcon d={icon} />
+      <div className="min-w-0 flex-1">
+        <h4 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-cream">{title}</h4>
+        <div className="mt-1.5 text-[15px] leading-relaxed text-[#c9bfb1]">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Ficha desplegable a la derecha de cada web: código, precio y, al desplegar, qué incluye. */
+function Ficha({ name, f }: { name: string; f: WebFicha }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <aside aria-label={`Ficha #${f.code}`} className="rounded-[clamp(18px,2.4vw,28px)] border border-cream/[0.09] bg-[linear-gradient(180deg,#140d0f,#0c0809)] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
+      <div className="flex items-center gap-4 px-[clamp(18px,2vw,28px)] py-[clamp(16px,1.8vw,24px)]">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[15px] font-medium tracking-[0.02em] text-cream">
+            <span className="text-ruby-bright">#{f.code}</span>
+            <span className="mx-2 text-cream/35">/</span>
+            {name}
+          </p>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className="font-serif text-[clamp(28px,2.6vw,36px)] leading-none text-cream">{fmtPrice(f.price)}</span>
+            <span className="text-[14px] text-[#a89f92]">/ proyecto</span>
+            {f.badge && (
+              <span className="rounded-full border border-ruby/50 bg-ruby/10 px-2.5 py-[3px] text-[11px] font-medium uppercase tracking-[0.1em] text-ruby-bright">{f.badge}</span>
+            )}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={open ? `Ocultar detalles de #${f.code}` : `Ver detalles de #${f.code}`}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-ruby/50 bg-[#1a0f12] text-cream transition-colors hover:border-ruby-bright hover:text-ruby-bright focus-visible:border-ruby-bright focus-visible:outline-none"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div id={id} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden" inert={!open}>
+          <div className="border-t border-cream/[0.08] px-[clamp(18px,2vw,28px)] pb-[clamp(18px,2vw,26px)] pt-5">
+            <h3 className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#a89f92]">Ficha técnica · Detalles de la página</h3>
+            <div className="mt-4 grid gap-5">
+              <FichaBlock title="Galería y fotos incluidas" icon={<><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m21 16-5-5L5 20" /></>}>
+                <p>{f.galeria}</p>
+              </FichaBlock>
+              <FichaBlock title="Actualizaciones y soporte" icon={<><path d="M20 11a8 8 0 0 0-14.7-4.4L4 8" /><path d="M4 3v5h5" /><path d="M4 13a8 8 0 0 0 14.7 4.4L20 16" /><path d="M20 21v-5h-5" /></>}>
+                <p>{f.soporte}</p>
+              </FichaBlock>
+              <FichaBlock title="Incluye" icon={<><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>}>
+                <ul className="mt-0.5 flex flex-wrap gap-1.5">
+                  {f.incluye.map((x) => (
+                    <li key={x} className="rounded-full border border-cream/[0.12] bg-cream/[0.04] px-2.5 py-[3px] text-[13px] text-cream/90">{x}</li>
+                  ))}
+                </ul>
+              </FichaBlock>
+              <FichaBlock title="Secciones" icon={<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></>}>
+                <ul className="grid gap-1">
+                  <li className="flex items-start gap-2"><span aria-hidden className="text-ruby-bright">✓</span>Se puede quitar cualquier sección existente si no se necesita.</li>
+                  {f.permiteAgregar ? (
+                    <li className="flex items-start gap-2"><span aria-hidden className="text-ruby-bright">✓</span>Permite agregar una sección nueva (ej. reservas, reseñas…).</li>
+                  ) : (
+                    <li className="flex items-start gap-2 text-[#8f867a]"><span aria-hidden>✕</span>No permite agregar secciones nuevas.</li>
+                  )}
+                </ul>
+              </FichaBlock>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
 /** Vista interna de una categoría: barra con ruta CUVÉE / Categoría y cuadrícula de 2 columnas con las webs. */
 export default function CategoryView({ name, pages }: { name: string; pages: CategoryPage[] }) {
+  // Si las webs tienen ficha, cada fila muestra la web a la izquierda y su ficha desplegable a la derecha.
+  const conFichas = pages.some((p) => p.ficha);
   return (
     <>
       <header className="sticky top-0 z-20 flex items-center gap-3.5 border-b border-cream/[0.07] bg-[rgba(5,3,4,0.94)] px-[clamp(16px,4vw,56px)] py-[22px] min-[761px]:bg-[rgba(5,3,4,0.86)] min-[761px]:backdrop-blur-[10px]">
@@ -70,26 +188,22 @@ export default function CategoryView({ name, pages }: { name: string; pages: Cat
         </nav>
       </header>
 
-      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-[clamp(20px,2.6vw,40px)] gap-y-[clamp(40px,4vw,64px)] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)] min-[761px]:grid-cols-2">
+      {conFichas ? (
+      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-y-[clamp(40px,4vw,64px)] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)]">
         {pages.map((p, i) => (
-          <a key={p.href} href={versioned(p.href)} aria-label={`${p.name}: ${p.desc}`} data-cursor className="group block min-w-0 outline-none">
-            <div className="relative rounded-[clamp(18px,2.4vw,34px)] border border-transparent bg-[#0f0a0b] p-[clamp(14px,3.4%,44px)] transition-colors duration-300 group-hover:border-ruby-bright group-focus-visible:border-ruby-bright">
-              <Screen href={p.href} alt={`Portada de ${p.name}`} priority={i < 2} />
-            </div>
-            <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3.5">
-              <span aria-hidden className="grid h-[52px] w-[52px] place-items-center rounded-[14px] border border-ruby/40 bg-[#170d0f] text-ruby-bright">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[22px] w-[22px]">
-                  {ICONS[p.icon]}
-                </svg>
-              </span>
-              <div className="min-w-0">
-                <h2 className="truncate font-serif text-[clamp(20px,1.9vw,26px)] leading-tight text-cream">{p.name}</h2>
-                <p className="mt-[3px] truncate text-[15px] text-[#a89f92]">{p.desc}</p>
-              </div>
-            </div>
-          </a>
+          <div key={p.href} className="grid grid-cols-1 items-start gap-x-[clamp(20px,2.6vw,40px)] gap-y-5 min-[761px]:grid-cols-2">
+            <WebCard p={p} i={i} />
+            {p.ficha && <Ficha name={p.name} f={p.ficha} />}
+          </div>
         ))}
       </main>
+      ) : (
+      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-[clamp(20px,2.6vw,40px)] gap-y-[clamp(40px,4vw,64px)] px-[clamp(16px,4vw,56px)] pb-24 pt-[clamp(24px,4vw,48px)] min-[761px]:grid-cols-2">
+        {pages.map((p, i) => (
+          <WebCard key={p.href} p={p} i={i} />
+        ))}
+      </main>
+      )}
     </>
   );
 }
