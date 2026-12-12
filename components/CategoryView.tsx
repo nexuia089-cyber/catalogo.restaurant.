@@ -121,7 +121,7 @@ function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: nu
   const id = useId();
   const top = nivel === total;
   const resumen = [
-    { k: "Fotos", v: f.galeria.split(" + ")[0] },
+    { k: "Fotos", v: f.galeria.split(" + ")[0].replace(/\s*\(.*\)$/, "") },
     { k: "Soporte", v: f.soporte.split(" + ")[0].replace(/ gratuitas? cuando sean? requeridas?/, "") + " gratis" },
     { k: "Ampliable", v: f.permiteAgregar ? "Sí, +1 sección" : "No" },
   ];
