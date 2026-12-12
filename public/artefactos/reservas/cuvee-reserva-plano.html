@@ -3,51 +3,51 @@
 <title>CUVÉE · Reservar tu mesa · Plano del salón</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+:root{--p:#B91C1C;--p2:#E04545;--bg:#120E0E;--on-p:#F6F1EA;--ink:var(--bg);--ruby:var(--p);--rb:var(--p2);--s:var(--p2);--tint:var(--p);--cream:#f1e9da;--line:color-mix(in srgb,var(--tint) 21%,var(--bg));--mut:#a89d8a}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden;padding:clamp(1rem,3vw,2rem);
- background-image:linear-gradient(rgba(232,64,95,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,64,95,.05) 1px,transparent 1px);background-size:32px 32px}
+ background-image:linear-gradient(color-mix(in srgb,var(--p2) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--p2) 5%,transparent) 1px,transparent 1px);background-size:32px 32px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
 .mono{font-family:'JetBrains Mono',monospace}
 header{max-width:1240px;margin:0 auto 1rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
 h1{font:italic 500 clamp(2rem,4.5vw,3.3rem)/1 'Cormorant Garamond',serif}h1 b{font-style:normal;color:var(--rb)}
 .tag{font:400 .7rem 'JetBrains Mono';letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
 .bar{max-width:1240px;margin:0 auto 1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:stretch}
-.bar>*{background:rgba(13,7,9,.9);border:1px solid #3a1820;border-radius:10px;padding:.5rem .8rem;display:flex;flex-direction:column;gap:.15rem;font-size:.7rem;color:var(--mut);font-family:'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase}
-.bar input,.bar select{background:transparent;border:0;color:var(--cream);font:500 .95rem 'JetBrains Mono';outline:0;color-scheme:dark;min-width:0}.bar select option{background:#0d0709}
-.bar .sp{flex-direction:row;align-items:center;gap:.7rem}.bar .sp button{width:1.8rem;height:1.8rem;border:1px solid #3a1820;border-radius:50%}.bar .sp button:hover:not(:disabled){background:var(--ruby)}.bar .sp button:disabled{opacity:.3}.bar .sp output{font:500 1.1rem 'JetBrains Mono';color:var(--cream);min-width:1.5ch;text-align:center}
+.bar>*{background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid color-mix(in srgb,var(--p) 32%,#000);border-radius:10px;padding:.5rem .8rem;display:flex;flex-direction:column;gap:.15rem;font-size:.7rem;color:var(--mut);font-family:'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase}
+.bar input,.bar select{background:transparent;border:0;color:var(--cream);font:500 .95rem 'JetBrains Mono';outline:0;color-scheme:dark;min-width:0}.bar select option{background:color-mix(in srgb,var(--tint) 5%,var(--bg))}
+.bar .sp{flex-direction:row;align-items:center;gap:.7rem}.bar .sp button{width:1.8rem;height:1.8rem;border:1px solid color-mix(in srgb,var(--p) 32%,#000);border-radius:50%}.bar .sp button:hover:not(:disabled){background:var(--ruby);color:var(--on-p)}.bar .sp button:disabled{opacity:.3}.bar .sp output{font:500 1.1rem 'JetBrains Mono';color:var(--cream);min-width:1.5ch;text-align:center}
 .bar>*:focus-within{border-color:var(--rb)}
 .main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:1rem;align-items:start}
-.map{position:relative;background:#080405;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map{position:relative;background:color-mix(in srgb,var(--tint) 2%,var(--bg));border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .map svg{display:block;width:100%;height:auto}
-.room{fill:rgba(179,32,58,.04);stroke:#4a1d26;stroke-width:.3}.room.t{stroke-dasharray:1.2 .8}.zl{font:500 2px 'JetBrains Mono';fill:#7a5a60;letter-spacing:.3px;text-transform:uppercase}
+.room{fill:color-mix(in srgb,var(--p) 4%,transparent);stroke:color-mix(in srgb,var(--p) 41%,#000);stroke-width:.3}.room.t{stroke-dasharray:1.2 .8}.zl{font:500 2px 'JetBrains Mono';fill:color-mix(in srgb,var(--p2) 16%,#646464);letter-spacing:.3px;text-transform:uppercase}
 .zone{transition:opacity .3s}.zone.dim{opacity:.35}
-.deco{fill:none;stroke:#3a1820;stroke-width:.3}.deco.f{fill:#12090b}
-.tb{cursor:pointer;outline:0}.tb rect{fill:#0d0709;stroke:#8a5560;stroke-width:.35;transition:.25s}.tb text{font:500 2.1px 'JetBrains Mono';fill:var(--cream);text-anchor:middle;pointer-events:none}.tb .sub{font-size:1.5px;fill:var(--mut)}
-.tb:hover rect,.tb:focus-visible rect{stroke:var(--rb);fill:#1a0c10}
-.tb.on rect{fill:var(--ruby);stroke:var(--rb);stroke-width:.5}.tb.on{animation:pu 1.8s infinite}@keyframes pu{50%{filter:drop-shadow(0 0 1.4px #e8405f)}}
-.tb.taken{cursor:not-allowed}.tb.taken rect{fill:url(#hat);stroke:#3a2a2e}.tb.taken text{fill:#5c4a4e}
+.deco{fill:none;stroke:color-mix(in srgb,var(--p) 32%,#000);stroke-width:.3}.deco.f{fill:color-mix(in srgb,var(--tint) 7%,var(--bg))}
+.tb{cursor:pointer;outline:0}.tb rect{fill:color-mix(in srgb,var(--tint) 5%,var(--bg));stroke:color-mix(in srgb,var(--p2) 16%,#666666);stroke-width:.35;transition:.25s}.tb text{font:500 2.1px 'JetBrains Mono';fill:var(--cream);text-anchor:middle;pointer-events:none}.tb .sub{font-size:1.5px;fill:var(--mut)}
+.tb:hover rect,.tb:focus-visible rect{stroke:var(--rb);fill:color-mix(in srgb,var(--tint) 12%,var(--bg))}
+.tb.on rect{fill:var(--ruby);stroke:var(--rb);stroke-width:.5}.tb.on{animation:pu 1.8s infinite}@keyframes pu{50%{filter:drop-shadow(0 0 1.4px var(--p2))}}
+.tb.taken{cursor:not-allowed}.tb.taken rect{fill:url(#hat);stroke:color-mix(in srgb,var(--tint) 30%,var(--bg))}.tb.taken text{fill:color-mix(in srgb,var(--p2) 16%,#505050)}
 .tb.small{cursor:not-allowed;opacity:.38}
 .tb.sel~.x{display:none}
-.tip{position:absolute;pointer-events:none;background:rgba(5,3,4,.96);border:1px solid var(--rb);border-radius:8px;padding:.45rem .7rem;font:400 .72rem 'JetBrains Mono';transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .15s;z-index:3}.tip.on{opacity:1}
+.tip{position:absolute;pointer-events:none;background:color-mix(in srgb,var(--bg) 96%,transparent);border:1px solid var(--rb);border-radius:8px;padding:.45rem .7rem;font:400 .72rem 'JetBrains Mono';transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .15s;z-index:3}.tip.on{opacity:1}
 .lg{display:flex;gap:1.1rem;flex-wrap:wrap;padding:.7rem 1rem;border-top:1px solid var(--line);font:400 .68rem 'JetBrains Mono';color:var(--mut);letter-spacing:.06em}
-.lg i{display:inline-block;width:.8rem;height:.8rem;border:1px solid #8a5560;border-radius:3px;vertical-align:-2px;margin-right:.4rem}.lg i.s{background:var(--ruby);border-color:var(--rb)}.lg i.t{background:repeating-linear-gradient(45deg,#2a1d20 0 2px,transparent 2px 4px);border-color:#3a2a2e}
-.ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,3,4,.82);text-align:center;padding:1rem;font:italic 500 1.5rem 'Cormorant Garamond',serif;z-index:2}.ov.on{display:grid}.ov small{display:block;font:400 .75rem Inter;color:var(--mut);margin-top:.4rem}
-.pn{background:rgba(13,7,9,.95);border:1px solid var(--line);border-radius:14px;padding:1.2rem;position:sticky;top:1rem}
+.lg i{display:inline-block;width:.8rem;height:.8rem;border:1px solid color-mix(in srgb,var(--p2) 16%,#666666);border-radius:3px;vertical-align:-2px;margin-right:.4rem}.lg i.s{background:var(--ruby);border-color:var(--s);color:var(--on-p)}.lg i.t{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--tint) 21%,var(--bg)) 0 2px,transparent 2px 4px);border-color:color-mix(in srgb,var(--tint) 30%,var(--bg))}
+.ov{position:absolute;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);text-align:center;padding:1rem;font:italic 500 1.5rem 'Cormorant Garamond',serif;z-index:2}.ov.on{display:grid}.ov small{display:block;font:400 .75rem Inter;color:var(--mut);margin-top:.4rem}
+.pn{background:color-mix(in srgb,var(--bg) 95%,transparent);border:1px solid var(--line);border-radius:14px;padding:1.2rem;position:sticky;top:1rem}
 .pn h2{font:italic 500 1.6rem 'Cormorant Garamond',serif;margin-bottom:.2rem}.pn .sub{font:400 .72rem 'JetBrains Mono';color:var(--mut);margin-bottom:1rem;min-height:1.2em;letter-spacing:.05em}
 label.f{display:block;font:400 .65rem 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:.7rem}
-.in{display:block;width:100%;margin-top:.3rem;background:#050304;border:1px solid #3a1820;border-radius:8px;padding:.65rem .75rem;font:400 .95rem Inter;color:var(--cream);text-transform:none;letter-spacing:0}.in:focus{outline:0;border-color:var(--rb)}.in.bad{border-color:var(--rb)}
+.in{display:block;width:100%;margin-top:.3rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--p) 32%,#000);border-radius:8px;padding:.65rem .75rem;font:400 .95rem Inter;color:var(--cream);text-transform:none;letter-spacing:0}.in:focus{outline:0;border-color:var(--rb)}.in.bad{border-color:var(--rb)}
 .er{display:block;color:var(--rb);font:400 .72rem Inter;letter-spacing:0;text-transform:none;min-height:1em;margin-top:.2rem}
-.go{width:100%;background:var(--ruby);padding:.9rem;border-radius:10px;font-weight:600;transition:.25s;margin-top:.3rem}.go:hover{background:var(--rb)}
+.go{width:100%;background:var(--ruby);padding:.9rem;border-radius:10px;font-weight:600;transition:.25s;margin-top:.3rem;color:var(--on-p)}.go:hover{background:var(--rb);color:var(--on-p)}
 .pass{display:none;animation:up .6s both}.pass.on{display:block}@keyframes up{from{opacity:0;transform:translateY(20px)}}
 .pass .cd{font:600 2rem 'JetBrains Mono';letter-spacing:.1em;color:var(--rb);margin:.6rem 0 1rem;overflow-wrap:anywhere}
-.pass dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed #3a1820;font-size:.85rem}.pass dt{color:var(--mut)}.pass dd{text-align:right;overflow-wrap:anywhere}
-.pass .row{display:flex;gap:.5rem;margin-top:1rem}.pass .row button{flex:1;padding:.7rem;border:1px solid #3a1820;border-radius:10px;font-size:.85rem}.pass .row .p{background:var(--ruby);border-color:var(--ruby)}
-.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--ruby);padding:.7rem 1.2rem;border-radius:8px;font-size:.85rem;transition:transform .4s;z-index:30;max-width:90vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+.pass dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed color-mix(in srgb,var(--p) 32%,#000);font-size:.85rem}.pass dt{color:var(--mut)}.pass dd{text-align:right;overflow-wrap:anywhere}
+.pass .row{display:flex;gap:.5rem;margin-top:1rem}.pass .row button{flex:1;padding:.7rem;border:1px solid color-mix(in srgb,var(--p) 32%,#000);border-radius:10px;font-size:.85rem}.pass .row .p{background:var(--ruby);border-color:var(--ruby);color:var(--on-p)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--ruby);padding:.7rem 1.2rem;border-radius:8px;font-size:.85rem;transition:transform .4s;z-index:30;max-width:90vw;text-align:center;color:var(--on-p)}.toast.on{transform:translate(-50%,0)}
 @media(max-width:900px){.main{grid-template-columns:1fr}.pn{position:static}}
 @media(max-width:560px){.bar>*{flex:1 1 40%}.tag{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script src="../paletas.js"></script></head><body>
 <header><h1>Elige <b>tu mesa</b></h1><span class="tag">Plano · CUVÉE Chapinero · Cerrado los lunes</span></header>
 <div class="bar" id="bar">
  <label>Fecha<input type="date" id="fe"></label>
@@ -57,7 +57,7 @@ label.f{display:block;font:400 .65rem 'JetBrains Mono';letter-spacing:.14em;text
 <main class="main">
  <section class="map" id="mapw" aria-label="Plano del restaurante">
   <svg viewBox="0 0 100 68" id="svg" role="group" aria-label="Plano con mesas">
-   <defs><pattern id="hat" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="1.6" fill="#0d0709"/><line x1="0" y1="0" x2="0" y2="1.6" stroke="#3a2a2e" stroke-width=".6"/></pattern></defs>
+   <defs><pattern id="hat" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="1.6" style="fill:color-mix(in srgb,var(--tint) 5%,var(--bg))"/><line x1="0" y1="0" x2="0" y2="1.6" style="stroke:color-mix(in srgb,var(--tint) 30%,var(--bg))" stroke-width=".6"/></pattern></defs>
    <g class="zone" id="z-salon"><rect class="room" x="2" y="3" width="68" height="63" rx="1"/><text class="zl" x="4" y="7">Salón</text>
     <rect class="deco f" x="4" y="55" width="14" height="8" rx=".5"/><text class="zl" x="6" y="60.3" style="font-size:1.6px">Cava · vinos</text>
     <rect class="deco f" x="30" y="59" width="20" height="5" rx=".5"/><text class="zl" x="33" y="62.4" style="font-size:1.6px">Cocina</text>

@@ -3,25 +3,25 @@
 <title>CUVÉE · Reseñas · Muro editorial</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+:root{--p:#B91C1C;--p2:#E04545;--bg:#120E0E;--on-p:#F6F1EA;--ink:var(--bg);--ruby:var(--p);--rb:var(--p2);--s:var(--p2);--tint:var(--p);--cream:#f1e9da;--line:color-mix(in srgb,var(--tint) 21%,var(--bg));--mut:#a89d8a}
 *{box-sizing:border-box;margin:0}body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
-.off{color:#3a2a2e}.av{display:inline-grid;place-items:center;border-radius:50%;font:600 1em Inter;color:#fff;flex:none}
+.off{color:color-mix(in srgb,var(--tint) 30%,var(--bg))}.av{display:inline-grid;place-items:center;border-radius:50%;font:600 1em Inter;color:#fff;flex:none}
 .wrap{max-width:1200px;margin:0 auto;padding:3rem 1.4rem 4rem}
-.kick{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rb)}
+.kick{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--s)}
 h1{font:300 clamp(2.4rem,6vw,4.8rem)/1 'Cormorant Garamond',serif;margin:.8rem 0 3rem;max-width:14ch}h1 em{color:var(--rb);font-weight:500}
 .grid{display:grid;grid-template-columns:280px 1fr;gap:3.5rem;align-items:start}
 .side{position:sticky;top:1.5rem}
 .big{font:300 7.5rem/.9 'Cormorant Garamond',serif;color:var(--cream)}.big small{font-size:2.2rem;color:var(--mut)}
-.st{color:var(--rb);letter-spacing:.2em;margin:.6rem 0 .3rem}.cnt{font-size:.8rem;color:var(--mut)}
+.st{color:var(--s);letter-spacing:.2em;margin:.6rem 0 .3rem}.cnt{font-size:.8rem;color:var(--mut)}
 .bars{margin:1.8rem 0}.bar{display:grid;grid-template-columns:2rem 1fr 1.6rem;gap:.6rem;align-items:center;width:100%;padding:.35rem 0;font-size:.78rem;color:var(--mut);transition:color .2s}
-.bar i{display:block;height:3px;background:var(--line);position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--rb);transform-origin:left;transition:transform .5s}
+.bar i{display:block;height:3px;background:var(--line);position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--s);transform-origin:left;transition:transform .5s}
 .bar:hover,.bar.on{color:var(--cream)}.bar.on i::after{background:var(--cream)}.bar i{transition:height .2s}.bar:hover i{height:6px}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem}.chip{padding:.4rem .85rem;border:1px solid #3a1820;border-radius:99px;font-size:.74rem;transition:.2s}.chip:hover{border-color:var(--rb)}.chip.on{background:var(--ruby);border-color:var(--ruby)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}.chip{padding:.4rem .85rem;border:1px solid color-mix(in srgb,var(--p) 32%,#000);border-radius:99px;font-size:.74rem;transition:.2s}.chip:hover{border-color:var(--rb)}.chip.on{background:var(--ruby);border-color:var(--ruby);color:var(--on-p)}
 .fav{margin-top:1.5rem;font-size:.78rem;color:var(--mut)}.fav b{color:var(--rb)}
 .wall{columns:2;column-gap:3rem}
 .q{break-inside:avoid;position:relative;padding:1.8rem 0 1.8rem;border-top:1px solid var(--line);text-align:left;width:100%;display:block;transition:opacity .35s,transform .35s}
-.q::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--rb);transition:width .5s}
+.q::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--s);transition:width .5s}
 .q:hover::before,.q.open::before{width:100%}
 .wall:hover .q:not(:hover):not(.open){opacity:.4}
 .q blockquote{font:italic 400 1.5rem/1.3 'Cormorant Garamond',serif;transition:color .3s}.q:hover blockquote{color:#fff}
@@ -32,12 +32,12 @@ h1{font:300 clamp(2.4rem,6vw,4.8rem)/1 'Cormorant Garamond',serif;margin:.8rem 0
 .by{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem;font-size:.78rem}.by b{font-weight:600;display:block}.by span span{color:var(--mut);display:block;font-size:.72rem}
 .by .s{margin-left:auto;color:var(--rb);letter-spacing:.1em;font-size:.8rem}
 .more{margin-top:.9rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.q:hover .more{color:var(--cream)}
-.pin{margin-top:.9rem;display:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rb);padding:.4rem .8rem;border-radius:99px}.q.open .pin{display:inline-block}.pin:hover,.q.mk .pin{background:var(--ruby)}
-.q.mk{background:linear-gradient(90deg,rgba(179,32,58,.16),transparent);padding-left:1rem}
+.pin{margin-top:.9rem;display:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--s);padding:.4rem .8rem;border-radius:99px}.q.open .pin{display:inline-block}.pin:hover,.q.mk .pin{background:var(--ruby);color:var(--on-p)}
+.q.mk{background:linear-gradient(90deg,color-mix(in srgb,var(--p) 16%,transparent),transparent);padding-left:1rem}
 .empty{padding:3rem 0;color:var(--mut);font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic}
 @media(max-width:860px){.grid{grid-template-columns:1fr;gap:2rem}.side{position:static}.wall{columns:1}.big{font-size:5.5rem}.q.big2 blockquote{font-size:1.8rem}.wrap{padding-top:2rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style><script src="../paletas.js"></script></head><body>
 <div class="wrap">
 <div class="kick">Voces de la mesa · CUVÉE</div>
 <h1>Lo que cuentan <em>quienes se sentaron</em></h1>

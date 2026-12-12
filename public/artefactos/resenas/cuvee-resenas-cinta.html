@@ -3,38 +3,38 @@
 <title>CUVÉE · Reseñas · Cinta</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da;--line:#2a1418;--mut:#a89d8a}
+:root{--p:#B91C1C;--p2:#E04545;--bg:#120E0E;--on-p:#F6F1EA;--ink:var(--bg);--ruby:var(--p);--rb:var(--p2);--s:var(--p2);--tint:var(--p);--cream:#f1e9da;--line:color-mix(in srgb,var(--tint) 21%,var(--bg));--mut:#a89d8a}
 *{box-sizing:border-box;margin:0}body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
 .off{color:rgba(120,90,90,.45)}.av{display:inline-grid;place-items:center;border-radius:50%;font:600 1em Inter;color:#fff;flex:none}
 .mono{font-family:'JetBrains Mono',monospace}
 .bar{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.bar b{color:var(--rb);font-weight:500}.f{display:flex;gap:.3rem;flex-wrap:wrap}.f button{padding:.35rem .7rem;border:1px solid #3a1820;transition:.2s}.f button:hover{border-color:var(--rb)}.f button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.bar b{color:var(--s);font-weight:500}.f{display:flex;gap:.3rem;flex-wrap:wrap}.f button{padding:.35rem .7rem;border:1px solid color-mix(in srgb,var(--p) 32%,#000);transition:.2s}.f button:hover{border-color:var(--rb)}.f button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .detail{display:grid;grid-template-columns:1fr 1.25fr;gap:0;margin:clamp(1rem,3vw,2.5rem) clamp(1rem,4vw,3rem);border:1px solid var(--line);min-height:380px}
-.dl{background:var(--cream);color:#1c0e11;padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;position:relative;overflow:hidden}
-.dl .no{position:absolute;right:-.4rem;top:-1.2rem;font:italic 700 9rem/1 'Bodoni Moda',serif;color:rgba(179,32,58,.1)}
-.dl .who{display:flex;gap:1rem;align-items:center;position:relative}.dl .who b{display:block;font:700 1.5rem/1.1 'Bodoni Moda',serif}.dl .who div span{font-size:.78rem;color:#6d5b55}
-.dl .sc{font:italic 700 clamp(4rem,9vw,7rem)/.9 'Bodoni Moda',serif;color:var(--ruby);position:relative}.dl .sc small{font-size:1.4rem;color:#6d5b55}
-.dl .tags{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}.dl .tags span{border:1px solid #1c0e11;padding:.25rem .55rem}
+.dl{background:var(--cream);color:color-mix(in srgb,var(--tint) 13%,var(--bg));padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;position:relative;overflow:hidden}
+.dl .no{position:absolute;right:-.4rem;top:-1.2rem;font:italic 700 9rem/1 'Bodoni Moda',serif;color:color-mix(in srgb,var(--p) 10%,transparent)}
+.dl .who{display:flex;gap:1rem;align-items:center;position:relative}.dl .who b{display:block;font:700 1.5rem/1.1 'Bodoni Moda',serif}.dl .who div span{font-size:.78rem;color:color-mix(in srgb,var(--p2) 16%,#606060)}
+.dl .sc{font:italic 700 clamp(4rem,9vw,7rem)/.9 'Bodoni Moda',serif;color:var(--ruby);position:relative}.dl .sc small{font-size:1.4rem;color:color-mix(in srgb,var(--p2) 16%,#606060)}
+.dl .tags{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}.dl .tags span{border:1px solid color-mix(in srgb,var(--tint) 13%,var(--bg));padding:.25rem .55rem}
 .dl .stars{color:var(--ruby);letter-spacing:.2em;margin-top:.4rem}.dl .off{color:#cbbfae}
-.dr{padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;background:linear-gradient(160deg,#150709,#050304)}
+.dr{padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;background:linear-gradient(160deg,color-mix(in srgb,var(--tint) 9%,var(--bg)),var(--bg))}
 .dr h2{font:italic 500 clamp(1.5rem,2.8vw,2.4rem)/1.2 'Bodoni Moda',serif}.dr p{font-size:.92rem;line-height:1.75;color:#cdc3b0;margin-top:1.2rem}
 .dr .dish{font-size:.72rem;color:var(--rb);letter-spacing:.06em;margin-top:1.2rem;display:block}
-.dr .nav{display:flex;gap:.5rem;align-items:center;font-size:.72rem;color:var(--mut)}.dr .nav button{width:2.6rem;height:2.6rem;border:1px solid #3a1820;border-radius:50%;transition:.2s}.dr .nav button:hover{background:var(--ruby);border-color:var(--ruby)}
+.dr .nav{display:flex;gap:.5rem;align-items:center;font-size:.72rem;color:var(--mut)}.dr .nav button{width:2.6rem;height:2.6rem;border:1px solid color-mix(in srgb,var(--p) 32%,#000);border-radius:50%;transition:.2s}.dr .nav button:hover{background:var(--ruby);border-color:var(--ruby);color:var(--on-p)}
 .sw{animation:sw .5s cubic-bezier(.2,.8,.2,1)}@keyframes sw{from{opacity:0;transform:translateX(16px)}}
 .rows{display:flex;flex-direction:column;gap:1rem;padding:1rem 0 2.5rem;margin-top:auto}
 .row{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .row:hover .tr{animation-play-state:paused}
 .tr{display:flex;gap:1rem;padding-right:1rem;flex:none;animation:mq 60s linear infinite}.row.rev .tr{animation-direction:reverse;animation-duration:75s}
 @keyframes mq{to{transform:translateX(-100%)}}
-.k{width:300px;flex:none;border:1px solid var(--line);background:#0b0507;padding:1.1rem;text-align:left;transition:.3s;position:relative}
-.k:hover{border-color:var(--rb);transform:translateY(-4px)}.k.on{background:var(--ruby);border-color:var(--rb)}
+.k{width:300px;flex:none;border:1px solid var(--line);background:color-mix(in srgb,var(--tint) 3%,var(--bg));padding:1.1rem;text-align:left;transition:.3s;position:relative}
+.k:hover{border-color:var(--rb);transform:translateY(-4px)}.k.on{background:var(--ruby);border-color:var(--s);color:var(--on-p)}
 .k q{display:block;font:italic 500 1.05rem/1.35 'Bodoni Moda',serif;quotes:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.05em}
-.k .m{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.72rem}.k .m b{display:block;font-weight:600}.k .m span span{color:var(--mut);font-size:.66rem}.k.on .m span span{color:#f1c9d0}.k .m i{margin-left:auto;font-style:normal;color:var(--rb)}.k.on .m i{color:var(--cream)}
+.k .m{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.72rem}.k .m b{display:block;font-weight:600}.k .m span span{color:var(--mut);font-size:.66rem}.k.on .m span span{color:color-mix(in srgb,var(--p2) 28%,#fff)}.k .m i{margin-left:auto;font-style:normal;color:var(--rb)}.k.on .m i{color:var(--cream)}
 .hint{padding:0 clamp(1rem,3vw,3rem);font-size:.68rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:820px){.detail{grid-template-columns:1fr}.dl{gap:1rem}.dl .no{font-size:6rem}.k{width:250px}.dl .sc{font-size:3.6rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.row{overflow-x:auto}}
-</style></head><body>
+</style><script src="../paletas.js"></script></head><body>
 <div class="bar mono"><span><b id="a">4,7</b> media · <span id="n"></span> reseñas</span><div class="f" id="f"></div></div>
 <section class="detail" id="d" aria-live="polite">
  <div class="dl"><div class="no" id="no">01</div><div class="who" id="who"></div><div><div class="sc" id="sc"></div><div class="stars" id="ss"></div></div><div class="tags mono" id="tg"></div></div>

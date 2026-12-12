@@ -3,22 +3,22 @@
 <title>CUVÉE · Menú Vinoteca</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#050304;--ruby:#b3203a;--rb:#e8405f;--cream:#f1e9da}
+:root{--p:#B91C1C;--p2:#E04545;--bg:#120E0E;--on-p:#F6F1EA;--ink:var(--bg);--ruby:var(--p);--rb:var(--p2);--s:var(--p2);--tint:var(--p);--cream:#f1e9da}
 *{box-sizing:border-box;margin:0}
 body{background:var(--ink);color:var(--cream);font-family:Inter,sans-serif;font-weight:300;min-height:100vh;padding:clamp(2rem,6vw,5rem) 1.25rem}
 main{max-width:760px;margin:0 auto}
 header{text-align:center;margin-bottom:4rem}
-header small{letter-spacing:.4em;font-size:.7rem;color:var(--rb);text-transform:uppercase}
+header small{letter-spacing:.4em;font-size:.7rem;color:var(--s);text-transform:uppercase}
 header h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.6rem,9vw,4.5rem);letter-spacing:.02em;margin-top:.5rem}
 header h1 i{color:var(--rb)}
 .sec{margin-bottom:3.5rem}
-.sec h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,7vw,3.5rem);display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid #2a1418;padding-bottom:.6rem;margin-bottom:.5rem}
+.sec h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,7vw,3.5rem);display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid color-mix(in srgb,var(--tint) 21%,var(--bg));padding-bottom:.6rem;margin-bottom:.5rem}
 .sec h2 span{font:500 .75rem Inter;color:var(--rb);letter-spacing:.3em}
-.dish{border-bottom:1px solid #1b0f12}
+.dish{border-bottom:1px solid color-mix(in srgb,var(--tint) 13%,var(--bg))}
 .dish>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:.75rem;padding:1.1rem .25rem;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,1.65rem);transition:color .25s}
 .dish>button:hover,.dish.open>button{color:var(--rb)}
 .dish>button:focus-visible{outline:1px solid var(--rb)}
-.dots{flex:1;border-bottom:1px dotted #5a2a33;transform:translateY(-4px);min-width:1rem}
+.dots{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--p2) 16%,#393939);transform:translateY(-4px);min-width:1rem}
 .pr{font:400 1rem Inter;color:var(--cream)}
 .pl{font:300 1.3rem Inter;color:var(--rb);width:1rem;text-align:center;transition:transform .35s}
 .dish.open .pl{transform:rotate(45deg)}
@@ -27,13 +27,13 @@ header h1 i{color:var(--rb)}
 .panel>div{overflow:hidden}
 .inner{display:flex;gap:1.5rem;padding:.25rem .25rem 1.6rem;opacity:0;transform:translateY(8px);transition:.45s .1s}
 .dish.open .inner{opacity:1;transform:none}
-.img{flex:0 0 120px;aspect-ratio:3/4;background:repeating-linear-gradient(135deg,#150a0d 0 8px,#1c0d11 8px 16px);border:1px solid #3a1820;display:grid;place-items:center;font-size:.6rem;letter-spacing:.2em;color:#7a4450}
+.img{flex:0 0 120px;aspect-ratio:3/4;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tint) 9%,var(--bg)) 0 8px,color-mix(in srgb,var(--tint) 13%,var(--bg)) 8px 16px);border:1px solid color-mix(in srgb,var(--p) 32%,#000);display:grid;place-items:center;font-size:.6rem;letter-spacing:.2em;color:color-mix(in srgb,var(--p2) 16%,#565656)}
 .txt p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;line-height:1.5;color:#d9cfbd}
 .txt h4{font:500 .65rem Inter;letter-spacing:.3em;color:var(--rb);text-transform:uppercase;margin:1rem 0 .4rem}
 .txt ul{list-style:none;padding:0;font-size:.85rem;line-height:1.8;color:#b9ae9b}
 .txt .big{font:300 2.2rem 'Cormorant Garamond';color:var(--rb);margin-top:.8rem}
 @media(max-width:520px){.inner{flex-direction:column}.img{flex-basis:auto;width:100%;aspect-ratio:16/9}}
-</style></head><body><main>
+</style><script src="../paletas.js"></script></head><body><main>
 <header><small>Carta de la casa</small><h1>CUV<i>É</i>E</h1></header>
 <div id="app"></div></main>
 <script>

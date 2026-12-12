@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid, Monitor, Plus, Rows3, Smartphone, Tablet } from "lucide-react";
 import { ARTIFACT_GROUPS, artifactGroupHref, type ArtifactBlock, type ArtifactGroup } from "@/lib/artifacts";
 import { versioned } from "@/lib/assets";
-import { PALETAS } from "@/lib/paletas";
+import { JUEGOS, PALETAS } from "@/lib/paletas";
 import SketchView from "./SketchView";
 
 /**
@@ -87,25 +87,34 @@ function BlockCard({ b }: { b: ArtifactBlock }) {
       </div>
 
       {b.paletas && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div role="radiogroup" aria-label={`Paleta de color de ${b.title}`} className="flex items-center gap-2">
-            {PALETAS.map((x) => (
-              <button
-                key={x.id}
-                type="button"
-                role="radio"
-                aria-checked={paleta === x.id}
-                aria-label={`${x.nombre} (${x.p} · ${x.bg})`}
-                title={x.nombre}
-                onClick={() => elegir(x.id)}
-                style={{ background: `linear-gradient(135deg, ${x.p} 0 50%, ${x.bg} 50% 100%)`, ...(paleta === x.id ? { boxShadow: `inset 0 0 0 1px rgba(255,255,255,.28), 0 0 0 2px #140e0f, 0 0 0 3.5px ${x.p}` } : {}) }}
-                className="h-6 w-6 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] transition duration-300 hover:scale-110 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
-              />
-            ))}
-          </div>
-          <span className="text-[12px] tracking-[0.18em] text-[#b9b0a4] uppercase">
-            {pal.nombre} <span className="text-white/35 normal-case tracking-normal">· {pal.p} / {pal.bg}</span>
-          </span>
+        <div className="mt-3 flex flex-col gap-2">
+          {JUEGOS.map(({ juego, label }) => (
+            <div key={juego} className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="w-[132px] shrink-0 whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-white/40">{label}</span>
+              <div role="group" aria-label={`Paletas ${label.toLowerCase()} de ${b.title}`} className="flex items-center gap-2">
+                {PALETAS.filter((x) => x.juego === juego).map((x) => {
+                  const segundo = x.s ?? x.bg;
+                  return (
+                    <button
+                      key={x.id}
+                      type="button"
+                      aria-pressed={paleta === x.id}
+                      aria-label={`${x.nombre} (${x.p} · ${segundo})`}
+                      title={x.nombre}
+                      onClick={() => elegir(x.id)}
+                      style={{ background: `linear-gradient(135deg, ${x.p} 0 50%, ${segundo} 50% 100%)`, ...(paleta === x.id ? { boxShadow: `inset 0 0 0 1px rgba(255,255,255,.28), 0 0 0 2px #140e0f, 0 0 0 3.5px ${x.p}` } : {}) }}
+                      className="h-6 w-6 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] transition duration-300 hover:scale-110 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    />
+                  );
+                })}
+              </div>
+              {pal.juego === juego && (
+                <span className="text-[12px] uppercase tracking-[0.18em] text-[#b9b0a4]">
+                  {pal.nombre} <span className="normal-case tracking-normal text-white/35">· {pal.p} / {pal.s ?? pal.bg}</span>
+                </span>
+              )}
+            </div>
+          ))}
         </div>
       )}
 
