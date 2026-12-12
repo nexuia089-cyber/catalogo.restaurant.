@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid, Monitor, Plus, Rows3, Smartphone, Tablet } from "lucide-react";
 import { ARTIFACT_GROUPS, artifactGroupHref, type ArtifactBlock, type ArtifactGroup } from "@/lib/artifacts";
 import { versioned } from "@/lib/assets";
+import { PALETAS } from "@/lib/paletas";
 import SketchView from "./SketchView";
 
 /**
@@ -35,6 +36,28 @@ function BlockCard({ b }: { b: ArtifactBlock }) {
   }, []);
   const dev = DEVICES.find((d) => d.id === device) ?? DEVICES[0];
 
+  // Paleta de color (solo bloques con `paletas`): se envía a la demo sin recargarla y se sincroniza si se cambia dentro.
+  const [paleta, setPaleta] = useState(PALETAS[0].id);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const pal = PALETAS.find((x) => x.id === paleta) ?? PALETAS[0];
+  useEffect(() => {
+    if (!b.paletas) return;
+    const onMsg = (e: MessageEvent) => {
+      const d = e.data as { type?: string; id?: string } | null;
+      if (e.source !== frameRef.current?.contentWindow || d?.type !== "cuvee-paleta" || !d.id) return;
+      if (PALETAS.some((x) => x.id === d.id)) setPaleta(d.id);
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [b.paletas]);
+  const elegir = (id: string) => {
+    setPaleta(id);
+    frameRef.current?.contentWindow?.postMessage({ type: "cuvee-paleta", id }, "*");
+  };
+  // La primera carga del iframe usa la paleta elegida en la URL; los cambios posteriores van por mensaje.
+  const [srcPaleta] = useState(() => paleta);
+  const conPaleta = (href: string, id: string) => (b.paletas ? `${href}${href.includes("?") ? "&" : "?"}paleta=${id}` : href);
+
   return (
     <article
       id={`bloque-${b.letter.toLowerCase()}`}
@@ -57,11 +80,34 @@ function BlockCard({ b }: { b: ArtifactBlock }) {
           ))}
         </div>
         {b.href && (
-          <a href={encodeURI(versioned(b.href))} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-[13px] text-[#e5323f] transition hover:text-[#f4efe8]">
+          <a href={conPaleta(encodeURI(versioned(b.href)), paleta)} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-[13px] text-[#e5323f] transition hover:text-[#f4efe8]">
             <span className="hidden sm:inline">Abrir a pantalla completa</span><span className="sm:hidden">Abrir</span> <ExternalLink size={13} />
           </a>
         )}
       </div>
+
+      {b.paletas && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div role="radiogroup" aria-label={`Paleta de color de ${b.title}`} className="flex items-center gap-2">
+            {PALETAS.map((x) => (
+              <button
+                key={x.id}
+                type="button"
+                role="radio"
+                aria-checked={paleta === x.id}
+                aria-label={`${x.nombre} (${x.p} · ${x.bg})`}
+                title={x.nombre}
+                onClick={() => elegir(x.id)}
+                style={{ background: `linear-gradient(135deg, ${x.p} 0 50%, ${x.bg} 50% 100%)`, ...(paleta === x.id ? { boxShadow: `inset 0 0 0 1px rgba(255,255,255,.28), 0 0 0 2px #140e0f, 0 0 0 3.5px ${x.p}` } : {}) }}
+                className="h-6 w-6 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] transition duration-300 hover:scale-110 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+              />
+            ))}
+          </div>
+          <span className="text-[12px] tracking-[0.18em] text-[#b9b0a4] uppercase">
+            {pal.nombre} <span className="text-white/35 normal-case tracking-normal">· {pal.p} / {pal.bg}</span>
+          </span>
+        </div>
+      )}
 
       {/* Marco del dispositivo */}
       <div className="mt-3 flex justify-center rounded-[12px] border border-white/[0.06] bg-black/30 p-3 md:p-6">
@@ -72,7 +118,7 @@ function BlockCard({ b }: { b: ArtifactBlock }) {
           <div className={`relative ${dev.ratio}`}>
             <div className="absolute inset-0">
               {b.href ? (
-                <iframe src={encodeURI(versioned(b.href))} title={b.title} loading="lazy" className="h-full w-full border-0 bg-[#0b0708]" />
+                <iframe ref={frameRef} src={conPaleta(encodeURI(versioned(b.href)), srcPaleta)} onLoad={() => b.paletas && frameRef.current?.contentWindow?.postMessage({ type: "cuvee-paleta", id: paleta }, "*")} title={b.title} loading="lazy" className="h-full w-full border-0 bg-[#0b0708]" />
               ) : (
                 <SketchView kind={b.sketch} />
               )}

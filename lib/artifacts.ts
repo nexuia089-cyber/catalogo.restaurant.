@@ -21,6 +21,8 @@ export interface ArtifactBlock {
   href?: string;
   /** Captura de escritorio (960×600) del bloque, para las tarjetas de /catalogo. */
   preview?: string;
+  /** El bloque admite las paletas de color de lib/paletas.ts (selector bicolor en el espacio y dentro de la demo). */
+  paletas?: boolean;
 }
 
 export interface ArtifactGroup {
@@ -39,10 +41,10 @@ export const ARTIFACT_GROUPS: ArtifactGroup[] = [
     id: "portadas", label: "Portadas Web", tab: "Portadas Web",
     intro: "La primera impresión: imagen, titular y llamadas a la acción para reservar o ver la carta.",
     items: [
-      { letter: "A", title: "Portada · Editorial", variant: "A", sketch: "split", desc: "Composición editorial con titular serif y foto protagonista.", href: "/artefactos/portadas/cuvee-portada-editorial.html", preview: "/images/artefactos/cuvee-portada-editorial.jpg" },
-      { letter: "B", title: "Portada · Foto inmersiva", variant: "B", sketch: "bold", desc: "Imagen a pantalla completa con el titular encima.", href: "/artefactos/portadas/cuvee-portada-inmersiva.html", preview: "/images/artefactos/cuvee-portada-inmersiva.jpg" },
-      { letter: "C", title: "Portada · Luz y brasas", variant: "C", sketch: "bold", desc: "Ambiente cálido con brillo de brasas y llamada a reservar.", href: "/artefactos/portadas/cuvee-portada-brasas.html", preview: "/images/artefactos/cuvee-portada-brasas.jpg" },
-      { letter: "D", title: "Portada · Carrusel de platos", variant: "D", sketch: "cards", desc: "Los platos estrella pasan uno a uno en la portada.", href: "/artefactos/portadas/cuvee-portada-carrusel.html", preview: "/images/artefactos/cuvee-portada-carrusel.jpg" },
+      { letter: "A", title: "Portada · Editorial", variant: "A", sketch: "split", desc: "Composición editorial con titular serif y foto protagonista.", href: "/artefactos/portadas/cuvee-portada-editorial.html", preview: "/images/artefactos/cuvee-portada-editorial.jpg", paletas: true },
+      { letter: "B", title: "Portada · Foto inmersiva", variant: "B", sketch: "bold", desc: "Imagen a pantalla completa con el titular encima.", href: "/artefactos/portadas/cuvee-portada-inmersiva.html", preview: "/images/artefactos/cuvee-portada-inmersiva.jpg", paletas: true },
+      { letter: "C", title: "Portada · Luz y brasas", variant: "C", sketch: "bold", desc: "Ambiente cálido con brillo de brasas y llamada a reservar.", href: "/artefactos/portadas/cuvee-portada-brasas.html", preview: "/images/artefactos/cuvee-portada-brasas.jpg", paletas: true },
+      { letter: "D", title: "Portada · Carrusel de platos", variant: "D", sketch: "cards", desc: "Los platos estrella pasan uno a uno en la portada.", href: "/artefactos/portadas/cuvee-portada-carrusel.html", preview: "/images/artefactos/cuvee-portada-carrusel.jpg", paletas: true },
     ],
   },
   {
