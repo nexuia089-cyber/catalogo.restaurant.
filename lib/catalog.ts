@@ -50,6 +50,14 @@ export interface WebFicha {
 const MANTENIMIENTO = "mantenimiento constante";
 const REDES = ["Instagram", "TikTok", "Facebook", "WhatsApp"];
 
+/** Fichas de Postres, asignadas por lo que ya trae cada web. */
+const FICHAS_POSTRES = {
+  dulce: { code: "WEB-03", price: 290, badge: "Opción base", galeria: "Imágenes del menú", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Instagram", "TikTok", "Facebook", "Contacto"], permiteAgregar: false },
+  postres: { code: "WEB-04", price: 350, galeria: "Animaciones", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Todas las redes sociales", "Contacto"], permiteAgregar: false },
+  fruit: { code: "WEB-01", price: 420, galeria: "Web animada y menú con fotos o animaciones", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Reservas", "Todas las redes sociales", "Correo", "Teléfono"], permiteAgregar: true },
+  heladeria: { code: "WEB-02", price: 490, badge: "Opción más completa", galeria: "15 imágenes + imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Todas las redes sociales", "Teléfono", "Correo"], permiteAgregar: true },
+} satisfies Record<string, WebFicha>;
+
 /** Fichas de Café & Brunch, asignadas por lo que ya trae cada web. */
 const FICHAS_CAFE = {
   matin: { code: "WEB-04", price: 490, badge: "Opción más completa", galeria: "12 imágenes + imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: ["Menú", "Horarios", "Ubicación", "Todas las redes sociales", "Uber Eats"], permiteAgregar: true },
@@ -73,10 +81,11 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "Omakase", desc: "Barra japonesa de autor: sushi, sashimi y menú omakase.", href: "/webs/asiatico/cuvee-omakase.html", icon: "bowl" },
   ],
   Postres: [
-    { name: "Postres", desc: "Bar de postres fundentes, con carta y contacto.", href: "/webs/postres/cuvee-postres.html", icon: "berry" },
-    { name: "CUVÉE Fruit", desc: "Helados y postres fríos con fruta de temporada, sin atajos.", href: "/webs/postres/cuvee-fruit-postres2.html", icon: "berry" },
-    { name: "Gelateria", desc: "Helado artesanal cada mañana, sorbetes, conos y toppings.", href: "/webs/postres/cuvee-heladeria.html", icon: "cone" },
-    { name: "CUVÉE Dulce", desc: "Heladería y pastelería de autor con obrador propio.", href: "/webs/postres/cuvee-dulce.html", icon: "cone" },
+    // Ordenadas por precio: 290 € → 490 €.
+    { name: "CUVÉE Dulce", desc: "Heladería y pastelería de autor con obrador propio.", href: "/webs/postres/cuvee-dulce.html", icon: "cone", ficha: FICHAS_POSTRES.dulce },
+    { name: "Postres", desc: "Bar de postres fundentes, con carta y contacto.", href: "/webs/postres/cuvee-postres.html", icon: "berry", ficha: FICHAS_POSTRES.postres },
+    { name: "CUVÉE Fruit", desc: "Helados y postres fríos con fruta de temporada, sin atajos.", href: "/webs/postres/cuvee-fruit-postres2.html", icon: "berry", ficha: FICHAS_POSTRES.fruit },
+    { name: "Gelateria", desc: "Helado artesanal cada mañana, sorbetes, conos y toppings.", href: "/webs/postres/cuvee-heladeria.html", icon: "cone", ficha: FICHAS_POSTRES.heladeria },
   ],
   "Café & Brunch": [
     // Ordenadas por precio: 290 € → 490 €.
