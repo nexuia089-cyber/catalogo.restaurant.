@@ -36,8 +36,8 @@ h2{font:400 clamp(40px,5.4vw,72px)/1 var(--disp);margin:0 0 14px;text-wrap:balan
 /* Cursor de fresa (solo con ratón; en pantallas táctiles se mantiene el nativo) */
 @media (hover:hover) and (pointer:fine){html,body,a,button,select,label,.card,.dots button,.filters button{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 100 100'><g transform='rotate(135 50 50)'><path d='M50 95C26 85 12 60 16 40c3-14 18-20 34-18 16-2 31 4 34 18 4 20-10 45-34 55z' fill='%23e8283c' stroke='%23fff' stroke-width='5'/><path d='M50 95c16-8 30-28 33-50-7 22-19 40-33 50z' fill='%23a8132a' opacity='.55'/><g fill='%23ffd66b'><ellipse cx='32' cy='48' rx='3' ry='4'/><ellipse cx='50' cy='44' rx='3' ry='4'/><ellipse cx='68' cy='48' rx='3' ry='4'/><ellipse cx='40' cy='64' rx='3' ry='4'/><ellipse cx='60' cy='64' rx='3' ry='4'/><ellipse cx='50' cy='80' rx='3' ry='4'/></g><path d='M50 30 33 19l11 1-5-12 11 8 0-12 6 12 10-8-4 12 11-1z' fill='%233aa84b' stroke='%23fff' stroke-width='3'/></g></svg>") 6 6,auto}a:hover,button:hover,.card:hover{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'><g transform='rotate(135 50 50)'><path d='M50 95C26 85 12 60 16 40c3-14 18-20 34-18 16-2 31 4 34 18 4 20-10 45-34 55z' fill='%23e8283c' stroke='%23fff' stroke-width='5'/><path d='M50 95c16-8 30-28 33-50-7 22-19 40-33 50z' fill='%23a8132a' opacity='.55'/><g fill='%23ffd66b'><ellipse cx='32' cy='48' rx='3' ry='4'/><ellipse cx='50' cy='44' rx='3' ry='4'/><ellipse cx='68' cy='48' rx='3' ry='4'/><ellipse cx='40' cy='64' rx='3' ry='4'/><ellipse cx='60' cy='64' rx='3' ry='4'/><ellipse cx='50' cy='80' rx='3' ry='4'/></g><path d='M50 30 33 19l11 1-5-12 11 8 0-12 6 12 10-8-4 12 11-1z' fill='%233aa84b' stroke='%23fff' stroke-width='3'/></g></svg>") 7 7,pointer}input,textarea{cursor:text}}
 /* ---------- Pantalla de carga ---------- */
-#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#3a1424 0%,#1a0a12 60%,#0f060a 100%);transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
-#loader.done{clip-path:inset(0 0 100% 0)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#3a1424 0%,#1a0a12 60%,#0f060a 100%);opacity:1;transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+#loader.done{opacity:0;pointer-events:none}
 .lbox{display:flex;flex-direction:column;align-items:center}
 .lstage{position:relative;width:110px;height:110px;margin-bottom:22px}
 .lglow{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,var(--glow,#ff2d55) 0%,transparent 65%);opacity:.35;transition:background .4s}
@@ -69,13 +69,13 @@ nav{position:relative;z-index:20;display:flex;align-items:center;justify-content
 .px{position:absolute;translate:calc(var(--mx,0)*var(--d,0)*1px) calc(var(--my,0)*var(--d,0)*1px)}
 .word{left:50%;top:44%;font:400 clamp(110px,25vw,420px)/.8 var(--disp);white-space:nowrap;color:var(--wordc,rgba(12,40,96,.22));letter-spacing:.02em;--d:-14}
 .word span{display:block;transform:translate(-50%,-50%)}
-.word.in span{animation:wordIn 1.2s cubic-bezier(.2,.8,.2,1) both}
-@keyframes wordIn{from{opacity:0;transform:translate(-50%,-50%) scale(1.35);filter:blur(14px);letter-spacing:.25em}to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}}
+.word.in span{will-change:transform,opacity;animation:wordIn 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes wordIn{from{opacity:0;transform:translate(-50%,-50%) scale(1.25)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .hcone{left:50%;top:50%;height:min(70vh,620px);aspect-ratio:200/260;--d:10}
-.hcone>div{transform:translate(-50%,-47%);height:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
+.hcone .cw{position:absolute;left:0;top:0;height:100%;transform:translate(-50%,-47%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
+.hcone .in{height:100%;opacity:0;will-change:transform,opacity;backface-visibility:hidden;animation:coneIn 1s cubic-bezier(.22,1,.36,1) .05s both}
 .hcone svg{height:100%;width:auto}
-.hcone .in{animation:coneIn 1.2s cubic-bezier(.2,1.25,.35,1) .35s both}
-@keyframes coneIn{from{opacity:0;transform:translate(-50%,10%) scale(.55) rotate(-14deg)}to{opacity:1;transform:translate(-50%,-47%) scale(1) rotate(0)}}
+@keyframes coneIn{from{opacity:0;transform:translate3d(0,14%,0) scale(.7)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 .fl{width:calc(var(--s)*var(--k)*1px);aspect-ratio:1;margin:calc(var(--s)*var(--k)*-.5px) 0 0 calc(var(--s)*var(--k)*-.5px);z-index:var(--z,2)}
 .fl .fi{width:100%;height:100%;animation:popIn 1s cubic-bezier(.2,1.4,.4,1) calc(.7s + var(--i)*.13s) both}
 .fl .fb{width:100%;height:100%;animation:bob calc(3.4s + var(--i)*.3s) ease-in-out calc(var(--i)*-.7s) infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
@@ -255,7 +255,7 @@ footer .logo{color:#fff}
   <div class="stage" id="stage" aria-hidden="true">
     <div class="px word" id="word"><span>BERRY</span></div>
     <div id="floaters"></div>
-    <div class="px hcone" id="hcone"><div class="in"></div></div>
+    <div class="px hcone" id="hcone"><div class="cw"><div class="in"></div></div></div>
   </div>
 
   <button class="arr l" id="prev" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -332,7 +332,7 @@ const CONFIG = {
   marca: "CUVÉE",                 // marca principal
   submarca: "FRUIT",              // nombre de la heladería / propuesta
   nombreCompleto: "CUVÉE FRUIT",  // título grande de la portada
-  moneda: { locale: "es-CO", codigo: "COP", decimales: 0 },
+  moneda: { locale: "fr-FR", codigo: "EUR", decimales: 2 },
 
   textos: {
     heroBajada: "Helados artesanales y postres fríos hechos con fruta de temporada, sin atajos.",
@@ -346,16 +346,17 @@ const CONFIG = {
   },
 
   contacto: {
-    telefono: "+57 300 123 4567",
-    whatsapp: "573001234567",       // solo números, con indicativo del país
-    email: "hola@cuveefruit.co"
+    telefono: "+33 4 93 68 42 15",
+    whatsapp: "33642189504",        // solo números, con indicativo del país
+    whatsappTexto: "+33 6 42 18 95 04",
+    email: "contact@cuveefruit.fr"
   },
 
   direccion: {
-    linea: "Calle 10 #43-25, Local 3",
-    ciudad: "Medellín, Antioquia",
-    referencia: "Frente al parque, a dos cuadras de la estación.",
-    mapa: "Calle 10 43-25 Medellín"  // texto que se busca en Google Maps
+    linea: "14 Rue Masséna",
+    ciudad: "06000 Niza, Francia",
+    referencia: "A dos pasos de la plaza Masséna y de la parada de tranvía.",
+    mapa: "14 Rue Masséna 06000 Nice France"  // texto que se busca en Google Maps
   },
 
   // Lunes a domingo. Usa null en abre/cierra para marcar "Cerrado".
@@ -373,27 +374,27 @@ const CONFIG = {
     { red: "instagram", nombre: "Instagram", usuario: "@cuveefruit", url: "https://instagram.com/" },
     { red: "tiktok",    nombre: "TikTok",    usuario: "@cuveefruit", url: "https://tiktok.com/" },
     { red: "facebook",  nombre: "Facebook",  usuario: "CUVÉE FRUIT", url: "https://facebook.com/" },
-    { red: "whatsapp",  nombre: "WhatsApp",  usuario: "+57 300 123 4567", url: "https://wa.me/573001234567" }
+    { red: "whatsapp",  nombre: "WhatsApp",  usuario: "+33 6 42 18 95 04", url: "https://wa.me/33642189504" }
   ],
 
   // Pantalla de carga: duración total de la barra (ms), ms entre cada fruta y frutas que se alternan.
   // Frutas disponibles: fresa, arandano, mango, limon, kiwi, frambuesa, cereza, hoja, menta, galleta
-  carga: { duracion: 5000, intervalo: 750, frutas: ["fresa", "arandano", "mango", "limon", "kiwi"] },
+  carga: { duracion: 3000, intervalo: 600, frutas: ["fresa", "arandano", "mango", "limon", "kiwi"] },
 
   // Sabores de la portada (flechas y puntos). fondo = [centro, borde].
   // flotantes: frutas o "cono:#color" / "vaso:#color" que entran alrededor del cono.
   portada: [
-    { palabra: "BERRY", nombre: "Arándano silvestre", precio: 12900, fondo: ["#9ad6f7", "#3c8ad0"], letra: "rgba(12,40,96,.22)",
+    { palabra: "BERRY", nombre: "Arándano silvestre", precio: 6.5, fondo: ["#9ad6f7", "#3c8ad0"], letra: "rgba(12,40,96,.22)",
       bola: "#3550b8", bola2: null, topping: "arandano",
       texto: "Arándano jugoso y profundo, mezclado con crema suave y un final fresco.",
       flotantes: ["arandano", "hoja", "arandano", "cono:#ff7d9c", "hoja", "arandano", "cono:#ffd166", "arandano"] },
-    { palabra: "MANGO", nombre: "Mango y maracuyá", precio: 11900, fondo: ["#ffd877", "#ff8f1f"], letra: "rgba(120,50,0,.2)",
+    { palabra: "MANGO", nombre: "Mango y maracuyá", precio: 5.9, fondo: ["#ffd877", "#ff8f1f"], letra: "rgba(120,50,0,.2)",
       bola: "#ffae1f", bola2: "#ffe07a", topping: "mango",
-      texto: "Mango de Tolima maduro con un hilo ácido de maracuyá. Sabe a tarde de sol.",
+      texto: "Mango maduro con un hilo ácido de maracuyá. Sabe a tarde de sol.",
       flotantes: ["mango", "hoja", "limon", "vaso:#ff9a2e", "kiwi", "mango", "cono:#ff5a76", "hoja"] },
-    { palabra: "FRESA", nombre: "Fresa cremosa", precio: 11900, fondo: ["#ffbfd0", "#e8456d"], letra: "rgba(110,0,30,.18)",
+    { palabra: "FRESA", nombre: "Fresa cremosa", precio: 5.9, fondo: ["#ffbfd0", "#e8456d"], letra: "rgba(110,0,30,.18)",
       bola: "#ff6f8f", bola2: "#fff1e6", topping: "fresa",
-      texto: "Fresas de Sopó, crema de leche fresca y trocitos de galleta de mantequilla.",
+      texto: "Fresas de Plougastel, crema de leche fresca y trocitos de galleta de mantequilla.",
       flotantes: ["fresa", "hoja", "frambuesa", "vaso:#ff6f8f", "fresa", "cereza", "cono:#3550b8", "menta"] }
   ],
   autoplay: 7000,  // ms entre sabores de la portada (0 = sin cambio automático)
@@ -408,29 +409,29 @@ const CONFIG = {
   // tipo: paleta | vaso | copa | cono | parfait | tarta. colores según el tipo.
   // ingredientes: frutas que aparecen alrededor al pasar el cursor.
   menu: [
-    { cat: "frutales", nombre: "Paleta Fresa Kiwi", precio: 8900, etiqueta: "Favorita", tipo: "paleta", color: "#ff5a76", trozos: "kiwi",
+    { cat: "frutales", nombre: "Paleta Fresa Kiwi", precio: 4.5, etiqueta: "Favorita", tipo: "paleta", color: "#ff5a76", trozos: "kiwi",
       desc: "Paleta de agua con fresa licuada y rodajas de kiwi dentro.", ingredientes: ["fresa", "kiwi", "hoja"] },
-    { cat: "frutales", nombre: "Granizado de Mango", precio: 10900, tipo: "vaso", color: "#ffa62b", pitillo: "#2ecc71", topping: "mango", crema: false,
-      desc: "Mango biche y maduro con limón, sal de frutas y hielo raspado.", ingredientes: ["mango", "limon", "menta"] },
-    { cat: "frutales", nombre: "Paleta Limón Menta", precio: 8500, tipo: "paleta", color: "#f6df4f", trozos: "limon",
-      desc: "Limón mandarino, hierbabuena fresca y un toque de panela.", ingredientes: ["limon", "menta", "hoja"] },
-    { cat: "copas", nombre: "Copa Berry Blast", precio: 18900, etiqueta: "Nuevo", tipo: "copa", colores: ["#3550b8", "#ff6f8f", "#8e5bd6"], salsa: "#7a1035",
+    { cat: "frutales", nombre: "Granizado de Mango", precio: 6.5, tipo: "vaso", color: "#ffa62b", pitillo: "#2ecc71", topping: "mango", crema: false,
+      desc: "Mango maduro con lima, un toque de flor de sal y hielo raspado.", ingredientes: ["mango", "limon", "menta"] },
+    { cat: "frutales", nombre: "Paleta Limón Menta", precio: 4.8, tipo: "paleta", color: "#f6df4f", trozos: "limon",
+      desc: "Limón de Menton, menta fresca y un toque de miel.", ingredientes: ["limon", "menta", "hoja"] },
+    { cat: "copas", nombre: "Copa Berry Blast", precio: 12.0, etiqueta: "Nuevo", tipo: "copa", colores: ["#3550b8", "#ff6f8f", "#8e5bd6"], salsa: "#7a1035",
       desc: "Tres bolas de frutos rojos con salsa de mora, crema y cereza.", ingredientes: ["arandano", "frambuesa", "cereza"] },
-    { cat: "copas", nombre: "Sundae Tropical", precio: 19900, tipo: "copa", colores: ["#ffae1f", "#fff1e6", "#ff6f8f"], salsa: "#ff8f1f",
+    { cat: "copas", nombre: "Sundae Tropical", precio: 11.5, tipo: "copa", colores: ["#ffae1f", "#fff1e6", "#ff6f8f"], salsa: "#ff8f1f",
       desc: "Mango, coco y fresa con coulis de maracuyá y galleta crocante.", ingredientes: ["mango", "kiwi", "galleta"] },
-    { cat: "copas", nombre: "Smoothie Frutos Rojos", precio: 15900, tipo: "vaso", color: "#d8326a", pitillo: "#ffd166", topping: "fresa", crema: true,
+    { cat: "copas", nombre: "Smoothie Frutos Rojos", precio: 7.5, tipo: "vaso", color: "#d8326a", pitillo: "#ffd166", topping: "fresa", crema: true,
       desc: "Batido espeso de fresa, mora y arándano con crema batida.", ingredientes: ["fresa", "frambuesa", "arandano"] },
-    { cat: "conos", nombre: "Cono Doble Arándano", precio: 12900, etiqueta: "Del día", tipo: "cono", colores: ["#3550b8", "#b8c6ff"], topping: "arandano",
+    { cat: "conos", nombre: "Cono Doble Arándano", precio: 6.5, etiqueta: "Del día", tipo: "cono", colores: ["#3550b8", "#b8c6ff"], topping: "arandano",
       desc: "Arándano silvestre y yogur de vainilla en cono de waffle recién hecho.", ingredientes: ["arandano", "hoja", "galleta"] },
-    { cat: "conos", nombre: "Cono Mango Maracuyá", precio: 11900, tipo: "cono", colores: ["#ffae1f", "#ffe07a"], topping: "mango",
+    { cat: "conos", nombre: "Cono Mango Maracuyá", precio: 5.9, tipo: "cono", colores: ["#ffae1f", "#ffe07a"], topping: "mango",
       desc: "Dos bolas tropicales con un hilo ácido de maracuyá.", ingredientes: ["mango", "limon", "hoja"] },
-    { cat: "conos", nombre: "Cono Fresa Cremosa", precio: 11900, tipo: "cono", colores: ["#ff6f8f", "#fff1e6"], topping: "fresa",
+    { cat: "conos", nombre: "Cono Fresa Cremosa", precio: 5.9, tipo: "cono", colores: ["#ff6f8f", "#fff1e6"], topping: "fresa",
       desc: "Fresa con crema y trozos de galleta de mantequilla.", ingredientes: ["fresa", "cereza", "galleta"] },
-    { cat: "frios", nombre: "Cheesecake Frutos Rojos", precio: 14900, tipo: "tarta", base: "#fff1dc", cubierta: "#c2185b", frutas: ["fresa", "arandano"],
+    { cat: "frios", nombre: "Cheesecake Frutos Rojos", precio: 7.5, tipo: "tarta", base: "#fff1dc", cubierta: "#c2185b", frutas: ["fresa", "arandano"],
       desc: "Cheesecake frío sobre galleta, con compota de frutos rojos.", ingredientes: ["fresa", "frambuesa", "arandano"] },
-    { cat: "frios", nombre: "Parfait de Mango", precio: 12900, tipo: "parfait", capas: ["#e9c38a", "#ffae1f", "#fff6ee", "#ffcf5a"], topping: "kiwi",
+    { cat: "frios", nombre: "Parfait de Mango", precio: 6.9, tipo: "parfait", capas: ["#e9c38a", "#ffae1f", "#fff6ee", "#ffcf5a"], topping: "kiwi",
       desc: "Capas de yogur griego, granola, mango y kiwi.", ingredientes: ["mango", "kiwi", "menta"] },
-    { cat: "frios", nombre: "Tarta Helada de Limón", precio: 13900, etiqueta: "Ligera", tipo: "tarta", base: "#fff7c9", cubierta: "#f2d43a", frutas: ["limon", "menta"],
+    { cat: "frios", nombre: "Tarta Helada de Limón", precio: 7.2, etiqueta: "Ligera", tipo: "tarta", base: "#fff7c9", cubierta: "#f2d43a", frutas: ["limon", "menta"],
       desc: "Mousse helado de limón con merengue tostado y base crocante.", ingredientes: ["limon", "menta", "hoja"] }
   ]
 };
@@ -442,7 +443,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const okColor = c => /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\))$/i.test(String(c)) ? c : "#ccc";
 let U = 0; const uid = () => "k" + (++U);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const money = n => { try { return new Intl.NumberFormat(CONFIG.moneda.locale, { style: "currency", currency: CONFIG.moneda.codigo, maximumFractionDigits: CONFIG.moneda.decimales, minimumFractionDigits: CONFIG.moneda.decimales }).format(n); } catch (e) { return "$" + n; } };
+const money = n => { try { return new Intl.NumberFormat(CONFIG.moneda.locale, { style: "currency", currency: CONFIG.moneda.codigo, maximumFractionDigits: CONFIG.moneda.decimales, minimumFractionDigits: CONFIG.moneda.decimales }).format(n); } catch (e) { return n.toFixed(2).replace(".", ",") + " €"; } };
 
 /* ---------- Ilustraciones SVG: frutas (viewBox 100x100) ---------- */
 const FRUTA = {
@@ -593,8 +594,10 @@ const GLOW = { fresa: "#ff2d55", arandano: "#5b6cff", mango: "#ff9f1c", limon: "
 const loader = $("#loader"), lf = $("#lfruits"), frutas = CONFIG.carga.frutas.filter(f => FRUTA[f]);
 lf.innerHTML = frutas.map(f => `<div class="lf">${fruitSvg(f)}</div>`).join("");
 const lfs = [...lf.children];
-let step = -1, ended = false, loaded = document.readyState === "complete";
-addEventListener("load", () => { loaded = true; });
+let step = -1, ended = false, loaded = false;
+const fontsOK = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+const whenLoaded = () => Promise.all([fontsOK, new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r))]).then(() => { loaded = true; });
+whenLoaded();
 // La barra se llena de forma continua en CONFIG.carga.duracion ms; las frutas cambian cada CONFIG.carga.intervalo ms.
 const DUR = reduce ? 800 : CONFIG.carga.duracion, t0 = performance.now();
 const beat = () => {
@@ -614,8 +617,8 @@ const fillT = setInterval(() => {
 function finish() {
   if (ended) return; ended = true;
   loader.classList.add("done"); document.body.classList.remove("lock");
-  setTimeout(() => document.body.classList.add("ready"), 250);
-  setTimeout(() => loader.remove(), 1000);
+  document.body.classList.add("ready");
+  setTimeout(() => loader.remove(), 800);
 }
 $("#lskip").addEventListener("click", finish);
 beat();
@@ -643,7 +646,7 @@ function showSlide(n, first) {
   hero.style.setProperty("--bg1", okColor(s.fondo[0])); hero.style.setProperty("--bg2", okColor(s.fondo[1]));
   hero.style.setProperty("--wordc", okColor(s.letra));
   const w = $("#word"); w.classList.remove("in"); w.firstElementChild.textContent = s.palabra; void w.offsetWidth; w.classList.add("in");
-  $("#hcone").innerHTML = `<div class="in">${postreSvg({ tipo: "cono", colores: s.bola2 ? [s.bola, s.bola2] : [s.bola], topping: s.topping })}</div>`;
+  $("#hcone").innerHTML = `<div class="cw"><div class="in">${postreSvg({ tipo: "cono", colores: s.bola2 ? [s.bola, s.bola2] : [s.bola], topping: s.topping })}</div></div>`;
   $("#floaters").innerHTML = s.flotantes.map(floater).join("");
   $("#fname").textContent = s.nombre; $("#fprice").textContent = money(s.precio); $("#fdesc").textContent = s.texto;
   [...$("#dots").children].forEach((b, i) => b.setAttribute("aria-current", i === cur));
@@ -726,14 +729,14 @@ $("#perks").innerHTML = [["mesa", "Mesa en el local", "Para 1 a 12 personas, ter
   .map(([i, t, d]) => `<li>${ICON[i]}<div><b>${t}</b><span>${d}</span></div></li>`).join("");
 const k = CONFIG.contacto;
 $("#clist").innerHTML = `<div>Teléfono: <a href="tel:${esc(k.telefono.replace(/\s/g, ""))}">${esc(k.telefono)}</a></div>
-  <div>WhatsApp: <a href="https://wa.me/${esc(k.whatsapp)}" target="_blank" rel="noopener">${esc(k.telefono)}</a></div>
+  <div>WhatsApp: <a href="https://wa.me/${esc(k.whatsapp)}" target="_blank" rel="noopener">${esc(k.whatsappTexto)}</a></div>
   <div>Correo: <a href="mailto:${esc(k.email)}">${esc(k.email)}</a></div>`;
 const pad = n => String(n).padStart(2, "0");
 const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const FORM = `<h3>Haz tu reserva</h3><p>Completa los datos y te confirmamos en menos de una hora.</p>
   <form id="rform" novalidate><div class="fg">
     <label class="full">Nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
-    <label>Teléfono<input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label>Teléfono<input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+33 6 12 34 56 78" required></label>
     <label>Tipo<select id="f-tipo" name="tipo"><option>Mesa en el local</option><option>Pedido para llevar</option><option>Torta o evento</option></select></label>
     <label>Fecha<input id="f-fecha" name="fecha" type="date" min="${hoy()}" required></label>
     <label>Hora<input id="f-hora" name="hora" type="time" value="16:00" required></label>
@@ -759,7 +762,7 @@ function mountForm() {
       <p>${esc(d.tipo)} · ${esc(d.pers)} persona(s) · ${esc(fecha)} a las ${esc(d.hora)}.<br>Envíanos el mensaje por WhatsApp para confirmar tu reserva.</p>
       <a class="btn wa" href="https://wa.me/${esc(k.whatsapp)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
       <button class="btn" type="button" id="again">Editar datos</button>
-      <p class="fnote">WhatsApp ${esc(k.telefono)} · ${esc(k.email)}</p></div>`;
+      <p class="fnote">WhatsApp ${esc(k.whatsappTexto)} · ${esc(k.email)}</p></div>`;
     $("#again").addEventListener("click", mountForm);
   });
 }
