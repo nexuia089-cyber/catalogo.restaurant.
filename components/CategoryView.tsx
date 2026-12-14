@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import type { CategoryPage, PageIcon, WebFicha } from "@/lib/catalog";
+import { CONTACTO, type CategoryPage, type PageIcon, type WebFicha } from "@/lib/catalog";
 import { versioned } from "@/lib/assets";
 
 /** Iconos de línea (24×24) de cada tarjeta. */
@@ -101,6 +101,28 @@ function FichaBlock({ icon, title, children }: { icon: React.ReactNode; title: s
   );
 }
 
+/** Iconos de línea (Lucide) de la píldora "Datos y redes de contacto": teléfono, Facebook, correo, Instagram y TikTok. */
+const CONTACT_ICONS: { label: string; d: React.ReactNode }[] = [
+  { label: "Teléfono", d: <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" /> },
+  { label: "Facebook", d: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" /> },
+  { label: "Correo", d: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></> },
+  { label: "Instagram", d: <><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></> },
+  { label: "TikTok", d: <path d="M16 3c.4 2.6 2 4.2 4.5 4.5v3.2c-1.7 0-3.2-.5-4.5-1.4V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3H16Z" /> },
+];
+
+function ContactIcons() {
+  return (
+    <span className="inline-flex items-center gap-1.5 border-l border-ruby/40 pl-2 text-ruby-bright">
+      {CONTACT_ICONS.map((i) => (
+        <svg key={i.label} role="img" aria-label={i.label} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[15px] w-[15px] shrink-0">
+          <title>{i.label}</title>
+          {i.d}
+        </svg>
+      ))}
+    </span>
+  );
+}
+
 /** Puntos de nivel (1 a 4) según el precio dentro de la categoría. */
 function Nivel({ n, total }: { n: number; total: number }) {
   return (
@@ -173,7 +195,10 @@ function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: nu
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#a89f92]">Incluye</p>
           <ul className="mt-2.5 flex flex-wrap gap-1.5">
             {f.incluye.map((x) => (
-              <li key={x} className="rounded-full border border-ruby/45 bg-ruby/15 px-3 py-1 text-[13.5px] text-cream">{x}</li>
+              <li key={x} className="inline-flex items-center gap-1.5 rounded-full border border-ruby/45 bg-ruby/15 px-3 py-1 text-[13.5px] text-cream">
+                {x}
+                {x === CONTACTO && <ContactIcons />}
+              </li>
             ))}
           </ul>
         </div>
