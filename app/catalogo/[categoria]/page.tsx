@@ -18,7 +18,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!category) notFound();
 
   return (
-    <div className="min-h-dvh bg-ink">
+    <div className="cat-bg min-h-dvh">
       <CategoryView name={category} pages={CATEGORY_PAGES[category]} />
     </div>
   );

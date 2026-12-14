@@ -123,24 +123,6 @@ function ContactIcons() {
   );
 }
 
-/** Escala de alcance del paquete: 1 es la base esencial y 4 el más completo. Ningún nivel es "peor": cambia el alcance. */
-const NIVELES = ["Esencial", "Estándar", "Avanzado", "Integral"];
-
-/** Barra de alcance (1 a 4) según el precio dentro de la categoría, con su etiqueta. */
-function Nivel({ n, total }: { n: number; total: number }) {
-  return (
-    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#c9bfb1]">
-      <span aria-hidden className="flex gap-1">
-        {Array.from({ length: total }, (_, k) => (
-          <span key={k} className={`h-1.5 w-5 rounded-full ${k < n ? "bg-ruby-bright shadow-[0_0_10px_rgba(232,64,95,0.6)]" : "bg-cream/15"}`} />
-        ))}
-      </span>
-      <span>Alcance · Nivel {n} de {total}</span>
-      {NIVELES[n - 1] && <span className="rounded-full border border-ruby-bright/50 bg-ruby/20 px-2 py-[2px] text-[10.5px] tracking-[0.12em] text-ruby-bright">{NIVELES[n - 1]}</span>}
-    </span>
-  );
-}
-
 /** Ficha desplegable a la derecha de cada web: código, precio, resumen y, al desplegar, qué incluye. */
 function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: number; total: number }) {
   const [open, setOpen] = useState(false);
@@ -153,7 +135,7 @@ function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: nu
   ];
   return (
     <aside
-      aria-label={`Ficha #${f.code}`}
+      aria-label={`Ficha #${f.code} · ${name}`}
       className={`relative flex h-full flex-col overflow-hidden rounded-[clamp(18px,2.4vw,34px)] border bg-[radial-gradient(120%_70%_at_100%_0%,rgba(179,32,58,0.32),transparent_60%),radial-gradient(90%_60%_at_0%_100%,rgba(110,15,34,0.35),transparent_65%),linear-gradient(180deg,#160c0f,#0b0708)] shadow-[0_30px_70px_-35px_rgba(179,32,58,0.55)] ${top ? "border-ruby-bright/70" : "border-ruby/35"}`}
     >
       <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-ruby-deep via-ruby-bright to-ruby-deep" />
@@ -166,7 +148,6 @@ function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: nu
                 <span className={`rounded-full px-2.5 py-[3px] text-[11px] font-semibold uppercase tracking-[0.1em] ${top ? "bg-ruby-bright text-ink" : "border border-ruby-bright/60 text-ruby-bright"}`}>{f.badge}</span>
               )}
             </div>
-            <p className="mt-2.5 truncate font-serif text-[clamp(20px,1.9vw,26px)] leading-tight text-cream">{name}</p>
           </div>
           <button
             type="button"
@@ -190,9 +171,6 @@ function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: nu
             </span>
             <span className="text-[15px] text-[#a89f92]">/ proyecto</span>
           </p>
-          <div className="mt-3">
-            <Nivel n={nivel} total={total} />
-          </div>
         </div>
 
         <div>

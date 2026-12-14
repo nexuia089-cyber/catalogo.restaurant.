@@ -120,3 +120,23 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
   .art-img::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Vista de categoría: carbón vino con luces rubí y ámbar difuminadas, retícula casi invisible con desvanecimiento radial y grano fino. */
+.cat-bg { position: relative; isolation: isolate; background: linear-gradient(180deg, #0c0709 0%, #120a0d 55%, #160a0e 100%); }
+.cat-bg::before,
+.cat-bg::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.cat-bg::before {
+  background:
+    radial-gradient(42% 36% at 82% 16%, rgba(179, 32, 58, 0.22), transparent 70%),
+    radial-gradient(38% 34% at 10% 62%, rgba(110, 15, 34, 0.32), transparent 72%),
+    radial-gradient(30% 26% at 62% 88%, rgba(201, 146, 72, 0.09), transparent 70%),
+    radial-gradient(26% 22% at 30% 8%, rgba(201, 146, 72, 0.06), transparent 70%);
+}
+.cat-bg::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(241, 233, 218, 0.028) 1px, transparent 1px) 0 0 / 88px 88px,
+    linear-gradient(90deg, rgba(241, 233, 218, 0.028) 1px, transparent 1px) 0 0 / 88px 88px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 100%);
+}
