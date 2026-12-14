@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { CATEGORIES, CATEGORY_COVERS, categorySlug, type Category } from "@/lib/catalog";
+import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import { CATEGORIES, CATEGORY_COVERS, CATEGORY_DEMOS, categorySlug, type Category } from "@/lib/catalog";
 import { versioned } from "@/lib/assets";
 
 /**
@@ -69,11 +69,11 @@ export default function CategoryCarousel({ active, onChange }: Props) {
 
   return (
     // --cw: ancho de tarjeta. Móvil: casi toda la pantalla; escritorio: un tercio del ancho, limitado por el alto disponible.
-    <div className="[--cw:clamp(220px,min(78vw,calc((100dvh-17rem)*1.25)),440px)] md:[--cw:clamp(260px,min(34vw,calc((100dvh-19rem)*1.25)),580px)]">
+    <div className="[--cw:clamp(220px,min(80vw,calc((100dvh-25rem)*1.3)),440px)] md:[--cw:clamp(260px,min(38vw,calc((100dvh-22rem)*1.3)),620px)]">
       <div
         role="group"
         aria-roledescription="carrusel"
-        aria-label="Categorías"
+        aria-label="Plantillas web por categoría"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
@@ -102,13 +102,32 @@ export default function CategoryCarousel({ active, onChange }: Props) {
                   : "border border-white/15 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.95)]"
               }`}
             >
-              {/* Barra de ventana web sutil */}
-              <span aria-hidden className="flex h-[4.2cqw] shrink-0 items-center gap-[1cqw] border-b border-white/10 bg-[#1b1516] px-[2.4cqw]">
-                <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
-                <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
-                <i className="h-[1.3cqw] w-[1.3cqw] rounded-full bg-white/25" />
+              {/* Barra de ventana de navegador: 3 botones, URL de la demo y etiqueta de plantilla */}
+              <span aria-hidden className="flex h-[7cqw] shrink-0 items-center gap-[1.6cqw] border-b border-white/10 bg-[#201a1b] px-[2.4cqw]">
+                <span className="flex shrink-0 gap-[1cqw]">
+                  <i className="h-[1.7cqw] w-[1.7cqw] rounded-full bg-[#ff5f57]" />
+                  <i className="h-[1.7cqw] w-[1.7cqw] rounded-full bg-[#febc2e]" />
+                  <i className="h-[1.7cqw] w-[1.7cqw] rounded-full bg-[#28c840]" />
+                </span>
+                <span className="flex h-[4.4cqw] min-w-0 flex-1 items-center justify-center gap-[1cqw] truncate rounded-full bg-black/45 px-[2cqw] font-sans text-[max(7px,2.2cqw)] text-[#d9d2c8]">
+                  <Lock aria-hidden className="h-[2cqw] w-[2cqw] shrink-0 text-[#9c948a]" />
+                  <span className="truncate">cuvee.design/demo-{categorySlug(category)}</span>
+                </span>
+                <span
+                  className={`shrink-0 rounded-full border px-[1.6cqw] py-[0.6cqw] font-sans text-[max(6px,1.55cqw)] font-semibold uppercase leading-none tracking-[0.12em] ${
+                    isCenter ? "border-[#e5323f]/70 bg-[#e5323f]/20 text-[#ffd9dc]" : "border-white/20 bg-white/5 text-[#cfc7bc]"
+                  }`}
+                >
+                  {isCenter ? (
+                    <>
+                      <span className="hidden @min-[420px]:inline">Plantilla web completa · </span>Demo disponible
+                    </>
+                  ) : (
+                    "Plantilla web"
+                  )}
+                </span>
               </span>
-              {/* Captura real (escritorio, horizontal) de una web de la categoría */}
+              {/* Cuerpo: captura real (escritorio, horizontal) de una web de la categoría, con su barra de navegación y botones */}
               <span className="relative block min-h-0 flex-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -122,12 +141,36 @@ export default function CategoryCarousel({ active, onChange }: Props) {
                   onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black via-black/75 to-transparent" />
-                <span
-                  className="absolute inset-x-0 bottom-0 px-[5cqw] pb-[5.5cqw] text-center cat-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
-                  style={{ fontSize: category.length > 9 ? "8.6cqw" : "10.5cqw" }}
-                >
-                  {category}
+                {/* Barra de navegación del sitio */}
+                <span aria-hidden className="absolute inset-x-0 top-0 flex h-[7.4cqw] items-center justify-between gap-[2cqw] border-b border-white/10 bg-[#0d0909]/95 px-[3.2cqw] font-sans">
+                  <span className="cat-serif text-[max(9px,3cqw)] font-bold tracking-[0.14em] text-[#f4efe8]">CUVÉE</span>
+                  <span className="hidden items-center gap-[2.6cqw] text-[max(7px,1.9cqw)] text-[#e2dad0] @min-[340px]:flex">
+                    <span>Carta</span>
+                    <span>Horarios</span>
+                    <span>Reservas</span>
+                    <span>Contacto</span>
+                  </span>
+                  <span className="rounded-full bg-[#e5323f] px-[2cqw] py-[0.9cqw] text-[max(7px,1.8cqw)] font-semibold leading-none text-white">Reservar Mesa</span>
+                </span>
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-black via-black/75 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-[4cqw] pb-[3.6cqw] text-center">
+                  <span
+                    className="cat-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
+                    style={{ fontSize: category.length > 9 ? "7.6cqw" : "9cqw" }}
+                  >
+                    {category}
+                  </span>
+                  <span
+                    className={`mt-[1cqw] font-sans text-[max(8px,2.3cqw)] leading-snug text-[#e9c9a0] transition-opacity duration-500 ${isCenter ? "opacity-100" : "hidden"}`}
+                  >
+                    {CATEGORY_DEMOS[category].tagline}
+                  </span>
+                  {/* Botones de acción de la web */}
+                  <span aria-hidden className="mt-[2.2cqw] flex flex-wrap justify-center gap-[1.4cqw] font-sans text-[max(7px,1.85cqw)] font-medium leading-none">
+                    <span className="rounded-full bg-[#e5323f] px-[2.2cqw] py-[1.2cqw] text-white">Ver Menú Digital</span>
+                    <span className="rounded-full border border-white/40 bg-black/40 px-[2.2cqw] py-[1.2cqw] text-[#f4efe8]">Ubicación en Antibes</span>
+                    <span className="rounded-full border border-white/40 bg-black/40 px-[2.2cqw] py-[1.2cqw] text-[#f4efe8]">Horarios</span>
+                  </span>
                 </span>
               </span>
             </span>

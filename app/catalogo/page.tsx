@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Catálogo — CUVÉE" };
 export default function CatalogPage() {
   return (
     <main className={`catalogo-bg ${serif.variable}`}>
-      <div className="flex h-dvh flex-col overflow-hidden">
+      <div className="catalogo-hero flex h-dvh flex-col overflow-hidden">
         <SiteNav />
         <Catalog />
       </div>

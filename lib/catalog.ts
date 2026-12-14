@@ -21,6 +21,18 @@ export const CATEGORY_COVERS: Record<Category, string> = {
   Urbano: "/images/covers/urbano.jpg",
 };
 
+/**
+ * Demo en vivo de cada categoría en el carrusel principal: la misma web cuya captura sirve de portada,
+ * más la frase que la presenta como sitio web adaptable.
+ */
+export const CATEGORY_DEMOS: Record<Category, { href: string; tagline: string }> = {
+  Italiano: { href: "/webs/italiano/ruota-pizzeria.html", tagline: "Sitio web adaptable para pizzerías, trattorias y cocina italiana" },
+  Asiático: { href: "/webs/asiatico/cuvee-omakase.html", tagline: "Sitio web adaptable para sushi bars, ramen y cocina asiática" },
+  Postres: { href: "/webs/postres/cuvee-postres.html", tagline: "Sitio web adaptable para heladerías, pastelerías y bares de postres" },
+  "Café & Brunch": { href: "/webs/cafe-brunch/cuvee-cafe-bounce3.html", tagline: "Sitio web adaptable para cafeterías, brunch y bistrós" },
+  Urbano: { href: "/webs/autor-grill/cuvee-street.html", tagline: "Sitio web adaptable para hamburgueserías, brasas y street food" },
+};
+
 /** Icono de línea de cada página en la vista de categoría. */
 export type PageIcon = "flame" | "fork" | "pizza" | "bowl" | "chopsticks" | "berry" | "cone" | "cup" | "croissant" | "knife";
 

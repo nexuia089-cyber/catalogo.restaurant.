@@ -92,6 +92,29 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 120px 100%,
     #070506;
 }
+/* Primera pantalla del catálogo: luces radiales rubí y ámbar muy profundas detrás del carrusel,
+   líneas guía editoriales (ejes y márgenes) y grano fino. */
+.catalogo-hero { position: relative; isolation: isolate; background: #070506; }
+.catalogo-hero::before,
+.catalogo-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.catalogo-hero::before {
+  background:
+    radial-gradient(38% 34% at 50% 58%, rgba(150, 18, 38, 0.34), transparent 72%),
+    radial-gradient(30% 26% at 28% 66%, rgba(176, 112, 40, 0.13), transparent 70%),
+    radial-gradient(30% 26% at 74% 50%, rgba(176, 112, 40, 0.10), transparent 70%),
+    radial-gradient(55% 45% at 100% 30%, rgba(110, 14, 30, 0.26), transparent 70%),
+    radial-gradient(50% 45% at 0% 80%, rgba(110, 14, 30, 0.24), transparent 70%);
+}
+.catalogo-hero::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(241, 233, 218, 0.06) calc(50% - 0.5px), rgba(241, 233, 218, 0.06) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(90deg, transparent calc(8% - 0.5px), rgba(241, 233, 218, 0.05) calc(8% - 0.5px), rgba(241, 233, 218, 0.05) calc(8% + 0.5px), transparent calc(8% + 0.5px), transparent calc(92% - 0.5px), rgba(241, 233, 218, 0.05) calc(92% - 0.5px), rgba(241, 233, 218, 0.05) calc(92% + 0.5px), transparent calc(92% + 0.5px)),
+    linear-gradient(rgba(241, 233, 218, 0.025) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, rgba(241, 233, 218, 0.025) 1px, transparent 1px) 0 0 / 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 55%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 55%, #000 35%, transparent 100%);
+}
 .cat-serif { font-family: var(--cat-serif), var(--font-serif); }
 
 /* Artefactos & Componentes: marcadores de imagen/mapa y aparición al hacer scroll */
