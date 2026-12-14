@@ -40,6 +40,9 @@ export interface WebFicha {
   price: number;
   /** Etiqueta opcional junto al precio, p. ej. "Opción base". */
   badge?: string;
+  /** Resumen corto de la galería (tarjeta de resumen). */
+  fotos: string;
+  /** Descripción de la galería en la ficha técnica, sin cifras rígidas. */
   galeria: string;
   soporte: string;
   incluye: string[];
@@ -55,42 +58,42 @@ const BASE = ["Menú", "Horarios", "Ubicación", CONTACTO];
 
 /** Fichas de Italiano, según fotos, menú, redes, contacto y reservas de cada web (de más sencilla a más completa). */
 const FICHAS_ITALIANO = {
-  ruota: { code: "WEB-01", price: 290, badge: "Opción base", galeria: "1 foto + 6 imágenes del menú (rueda de pizzas)", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Mapa"], permiteAgregar: false },
-  italiano: { code: "WEB-02", price: 350, galeria: "Ilustraciones animadas, sin fotos (menú sin fotos)", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Reseñas", "WhatsApp"], permiteAgregar: false },
-  pizzeria: { code: "WEB-03", price: 420, galeria: "1 foto de portada animada (menú sin fotos)", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos a domicilio", "Uber Eats", "WhatsApp"], permiteAgregar: true },
-  pasta: { code: "WEB-04", price: 490, badge: "Opción más completa", galeria: "9 fotos + 29 imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
+  ruota: { code: "WEB-01", price: 290, badge: "Opción base", fotos: "Fotografía de platos y carta", galeria: "Carta giratoria con fotografía de las pizzas y fotografía del horno.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Mapa"], permiteAgregar: false },
+  italiano: { code: "WEB-02", price: 350, fotos: "Ilustración animada y carta visual", galeria: "Portada con ilustración animada y carta visual; se puede completar con fotografía de platos.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Reseñas", "WhatsApp"], permiteAgregar: false },
+  pizzeria: { code: "WEB-03", price: 420, fotos: "Portada animada y carta visual", galeria: "Portada fotográfica animada y carta visual.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos a domicilio", "Uber Eats", "WhatsApp"], permiteAgregar: true },
+  pasta: { code: "WEB-04", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Fichas de Asiatico, según fotos, menú, redes, contacto y reservas de cada web (de más sencilla a más completa). */
 const FICHAS_ASIATICO = {
-  omakase: { code: "WEB-01", price: 290, badge: "Opción base", galeria: "1 vídeo + 1 foto + 4 imágenes del menú", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos"], permiteAgregar: false },
-  asi: { code: "WEB-02", price: 350, galeria: "6 fotos + 15 imágenes del menú", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos", "WhatsApp"], permiteAgregar: false },
-  asia: { code: "WEB-03", price: 420, galeria: "13 fotos + 17 imágenes del menú", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Mapa", "WhatsApp"], permiteAgregar: true },
-  asiatico: { code: "WEB-04", price: 490, badge: "Opción más completa", galeria: "23 fotos + 18 imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas"], permiteAgregar: true },
+  omakase: { code: "WEB-01", price: 290, badge: "Opción base", fotos: "Vídeo y fotografía de platos", galeria: "Vídeo de portada y fotografía de los platos de la carta.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos"], permiteAgregar: false },
+  asi: { code: "WEB-02", price: 350, fotos: "Galería visual y fotografía de platos", galeria: "Galería visual con fotografía de platos y carta, seleccionada para reflejar el carácter de tu cocina.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos", "WhatsApp"], permiteAgregar: false },
+  asia: { code: "WEB-03", price: 420, fotos: "Galería curada de platos y espacios", galeria: "Galería curada de platos, carta y espacios del local, pensada para transmitir la experiencia completa.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Mapa", "WhatsApp"], permiteAgregar: true },
+  asiatico: { code: "WEB-04", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Fichas de Urbano, según fotos, menú, redes, contacto y reservas de cada web (de más sencilla a más completa). */
 const FICHAS_URBANO = {
-  street: { code: "WEB-01", price: 290, badge: "Opción base", galeria: "2 fotos + 17 imágenes del menú", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos", "Uber Eats", "WhatsApp"], permiteAgregar: false },
-  autor: { code: "WEB-02", price: 350, galeria: "Brasas animadas, sin fotos (menú sin fotos)", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos a domicilio", "Uber Eats", "WhatsApp"], permiteAgregar: false },
-  brasas: { code: "WEB-03", price: 420, galeria: "6 fotos + 24 imágenes del menú", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas"], permiteAgregar: true },
-  streetfood: { code: "WEB-04", price: 490, badge: "Opción más completa", galeria: "9 fotos + 24 imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos a domicilio", "Uber Eats", "Mapa", "WhatsApp"], permiteAgregar: true },
+  street: { code: "WEB-01", price: 290, badge: "Opción base", fotos: "Fotografía de platos y carta", galeria: "Fotografía de los platos y de la carta, cuidada y lista para presentar tu propuesta con claridad.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos", "Uber Eats", "WhatsApp"], permiteAgregar: false },
+  autor: { code: "WEB-02", price: 350, fotos: "Animación de brasas y carta visual", galeria: "Portada con animación de brasas y carta visual; se puede completar con fotografía de platos.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos a domicilio", "Uber Eats", "WhatsApp"], permiteAgregar: false },
+  brasas: { code: "WEB-03", price: 420, fotos: "Galería curada de platos y espacios", galeria: "Galería curada de platos, carta y espacios del local, pensada para transmitir la experiencia completa.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas"], permiteAgregar: true },
+  streetfood: { code: "WEB-04", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos a domicilio", "Uber Eats", "Mapa", "WhatsApp"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Fichas de Postres, asignadas por lo que ya trae cada web. */
 const FICHAS_POSTRES = {
-  dulce: { code: "WEB-03", price: 290, badge: "Opción base", galeria: "Imágenes del menú", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE], permiteAgregar: false },
-  postres: { code: "WEB-04", price: 350, galeria: "Animaciones", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: false },
-  fruit: { code: "WEB-01", price: 420, galeria: "Web animada y menú con fotos o animaciones", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
-  heladeria: { code: "WEB-02", price: 490, badge: "Opción más completa", galeria: "15 imágenes + imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: true },
+  dulce: { code: "WEB-03", price: 290, badge: "Opción base", fotos: "Fotografía de platos y carta", galeria: "Fotografía de los platos y de la carta, cuidada y lista para presentar tu propuesta con claridad.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE], permiteAgregar: false },
+  postres: { code: "WEB-04", price: 350, fotos: "Animaciones y carta visual", galeria: "Animaciones en la portada y carta visual con fotografía de platos.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: false },
+  fruit: { code: "WEB-01", price: 420, fotos: "Web animada y fotografía de platos", galeria: "Web animada y carta con fotografía o animación de cada plato.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
+  heladeria: { code: "WEB-02", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Fichas de Café & Brunch, asignadas por lo que ya trae cada web. */
 const FICHAS_CAFE = {
-  matin: { code: "WEB-04", price: 490, badge: "Opción más completa", galeria: "12 imágenes + imágenes del menú", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Uber Eats", "WhatsApp"], permiteAgregar: true },
-  brunchMatcha: { code: "WEB-01", price: 350, galeria: "8 imágenes base + imágenes de los platos del menú", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: false },
-  bakery: { code: "WEB-02", price: 290, badge: "Opción base", galeria: "1 animación + fotos del menú", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE], permiteAgregar: false },
-  horno: { code: "WEB-03", price: 420, galeria: "10 imágenes", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
+  matin: { code: "WEB-04", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Uber Eats", "WhatsApp"], permiteAgregar: true },
+  brunchMatcha: { code: "WEB-01", price: 350, fotos: "Galería visual y fotografía de platos", galeria: "Galería visual con fotografía de platos y carta, seleccionada para reflejar el carácter de tu cocina.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: false },
+  bakery: { code: "WEB-02", price: 290, badge: "Opción base", fotos: "Animación y fotografía de carta", galeria: "Animación de portada y fotografía de los platos de la carta.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE], permiteAgregar: false },
+  horno: { code: "WEB-03", price: 420, fotos: "Galería curada de platos y espacios", galeria: "Galería curada de platos, carta y espacios del local, pensada para transmitir la experiencia completa.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Webs de cada categoría (vista interna /catalogo/[categoria]). */

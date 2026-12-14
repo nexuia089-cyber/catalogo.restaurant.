@@ -123,16 +123,20 @@ function ContactIcons() {
   );
 }
 
-/** Puntos de nivel (1 a 4) según el precio dentro de la categoría. */
+/** Escala de alcance del paquete: 1 es la base esencial y 4 el más completo. Ningún nivel es "peor": cambia el alcance. */
+const NIVELES = ["Esencial", "Estándar", "Avanzado", "Integral"];
+
+/** Barra de alcance (1 a 4) según el precio dentro de la categoría, con su etiqueta. */
 function Nivel({ n, total }: { n: number; total: number }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#c9bfb1]">
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#c9bfb1]">
       <span aria-hidden className="flex gap-1">
         {Array.from({ length: total }, (_, k) => (
           <span key={k} className={`h-1.5 w-5 rounded-full ${k < n ? "bg-ruby-bright shadow-[0_0_10px_rgba(232,64,95,0.6)]" : "bg-cream/15"}`} />
         ))}
       </span>
-      Nivel {n} de {total}
+      <span>Alcance · Nivel {n} de {total}</span>
+      {NIVELES[n - 1] && <span className="rounded-full border border-ruby-bright/50 bg-ruby/20 px-2 py-[2px] text-[10.5px] tracking-[0.12em] text-ruby-bright">{NIVELES[n - 1]}</span>}
     </span>
   );
 }
@@ -143,7 +147,7 @@ function Ficha({ name, f, nivel, total }: { name: string; f: WebFicha; nivel: nu
   const id = useId();
   const top = nivel === total;
   const resumen = [
-    { k: "Fotos", v: f.galeria.split(" + ")[0].replace(/\s*\(.*\)$/, "") },
+    { k: "Galería", v: f.fotos },
     { k: "Soporte", v: f.soporte.split(" + ")[0].replace(/ gratuitas? cuando sean? requeridas?/, "") + " gratis" },
     { k: "Ampliable", v: f.permiteAgregar ? "Sí, +1 sección" : "No" },
   ];
