@@ -70,10 +70,10 @@ const BASE = ["Menú", "Horarios", "Ubicación", CONTACTO];
 
 /** Fichas de Italiano, según fotos, menú, redes, contacto y reservas de cada web (de más sencilla a más completa). */
 const FICHAS_ITALIANO = {
-  ruota: { code: "WEB-01", price: 290, badge: "Opción base", fotos: "Fotografía de platos y carta", galeria: "Carta giratoria con fotografía de las pizzas y fotografía del horno.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Mapa"], permiteAgregar: false },
-  italiano: { code: "WEB-02", price: 350, fotos: "Ilustración animada y carta visual", galeria: "Portada con ilustración animada y carta visual; se puede completar con fotografía de platos.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Reseñas", "WhatsApp"], permiteAgregar: false },
-  pizzeria: { code: "WEB-03", price: 420, fotos: "Portada animada y carta visual", galeria: "Portada fotográfica animada y carta visual.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos y delivery (Uber Eats, Deliveroo)", "WhatsApp"], permiteAgregar: true },
-  pasta: { code: "WEB-04", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: true },
+  italiano: { code: "WEB-02", price: 300, badge: "Opción base", fotos: "Ilustración animada y carta visual", galeria: "Portada con ilustración animada y carta visual; se puede completar con fotografía de platos.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: false },
+  pasta: { code: "WEB-04", price: 420, badge: "Opción estándar", fotos: "Galería visual y fotografía de platos", galeria: "Galería visual con fotografía de platos y carta, seleccionada para reflejar el carácter de tu cocina.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "WhatsApp"], permiteAgregar: false },
+  pizzeria: { code: "WEB-03", price: 540, badge: "Opción avanzada", fotos: "Galería curada de platos y espacios", galeria: "Portada fotográfica animada y galería curada de platos, carta y espacios del local.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos y delivery (Uber Eats, Deliveroo)", "WhatsApp"], permiteAgregar: true },
+  ruota: { code: "WEB-01", price: 650, badge: "Opción integral", fotos: "Galería integral de platos y espacios", galeria: "Carta giratoria con fotografía de las pizzas y galería integral de platos, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Reseñas", "Pedidos y delivery (Uber Eats, Deliveroo)", "Mapa", "WhatsApp"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Fichas de Asiatico, según fotos, menú, redes, contacto y reservas de cada web (de más sencilla a más completa). */
@@ -111,11 +111,11 @@ const FICHAS_CAFE = {
 /** Webs de cada categoría (vista interna /catalogo/[categoria]). */
 export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
   Italiano: [
-    // Ordenadas por precio: 290 € → 490 €.
-    { name: "Pizza napoletana", desc: "Mesa giratoria de pizzas y pastas, carta y reservas.", href: "/webs/italiano/ruota-pizzeria.html", icon: "pizza", ficha: FICHAS_ITALIANO.ruota },
+    // Ordenadas por precio: 300 € → 650 €.
     { name: "Cocina italiana", desc: "Pizzería y cocina italiana nocturna con horno de leña.", href: "/webs/italiano/cuvee-italiano.html", icon: "flame", ficha: FICHAS_ITALIANO.italiano },
-    { name: "Pizzería napolitana", desc: "Pizzería de barrio con masa de 48 horas y pedidos a domicilio.", href: "/webs/italiano/cuvee-pizzeria.html", icon: "pizza", ficha: FICHAS_ITALIANO.pizzeria },
     { name: "Pasta fresca", desc: "Tajarin, ravioli y pappardelle amasados a mano cada mañana.", href: "/webs/italiano/cuvee-italiano3.html", icon: "fork", ficha: FICHAS_ITALIANO.pasta },
+    { name: "Pizzería napolitana", desc: "Pizzería de barrio con masa de 48 horas y pedidos a domicilio.", href: "/webs/italiano/cuvee-pizzeria.html", icon: "pizza", ficha: FICHAS_ITALIANO.pizzeria },
+    { name: "Pizza napoletana", desc: "Mesa giratoria de pizzas y pastas, carta y reservas.", href: "/webs/italiano/ruota-pizzeria.html", icon: "pizza", ficha: FICHAS_ITALIANO.ruota },
   ],
   Asiático: [
     // Ordenadas por precio: 290 € → 490 €.
