@@ -86,10 +86,10 @@ const FICHAS_ASIATICO = {
 
 /** Fichas de Urbano, según fotos, menú, redes, contacto y reservas de cada web (de más sencilla a más completa). */
 const FICHAS_URBANO = {
-  street: { code: "WEB-01", price: 290, badge: "Opción base", fotos: "Fotografía de platos y carta", galeria: "Fotografía de los platos y de la carta, cuidada y lista para presentar tu propuesta con claridad.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos y delivery (Uber Eats, Deliveroo)", "WhatsApp"], permiteAgregar: false },
-  autor: { code: "WEB-02", price: 350, fotos: "Animación de brasas y carta visual", galeria: "Portada con animación de brasas y carta visual; se puede completar con fotografía de platos.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos y delivery (Uber Eats, Deliveroo)", "WhatsApp"], permiteAgregar: false },
-  brasas: { code: "WEB-03", price: 420, fotos: "Galería curada de platos y espacios", galeria: "Galería curada de platos, carta y espacios del local, pensada para transmitir la experiencia completa.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas"], permiteAgregar: true },
-  streetfood: { code: "WEB-04", price: 490, badge: "Opción más completa", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos y delivery (Uber Eats, Deliveroo)", "Mapa", "WhatsApp"], permiteAgregar: true },
+  streetfood: { code: "WEB-04", price: 270, badge: "Opción base", fotos: "Fotografía de platos y carta", galeria: "Fotografía de los platos y de la carta, cuidada y lista para presentar tu propuesta con claridad.", soporte: `1 actualización gratuita cuando sea requerida + ${MANTENIMIENTO}`, incluye: [...BASE, "WhatsApp"], permiteAgregar: false },
+  street: { code: "WEB-01", price: 380, badge: "Opción estándar", fotos: "Galería visual y fotografía de platos", galeria: "Galería visual con fotografía de platos y carta, seleccionada para reflejar el carácter de tu cocina.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Pedidos y delivery (Uber Eats, Deliveroo)", "WhatsApp"], permiteAgregar: false },
+  autor: { code: "WEB-02", price: 490, badge: "Opción avanzada", fotos: "Animación de brasas y carta visual", galeria: "Portada con animación de brasas, carta visual y galería curada de platos y espacios.", soporte: `2 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Pedidos y delivery (Uber Eats, Deliveroo)", "WhatsApp"], permiteAgregar: true },
+  brasas: { code: "WEB-03", price: 620, badge: "Opción integral", fotos: "Galería integral de platos y espacios", galeria: "Galería integral y curada de platos, carta, espacios y ambiente, sin límite rígido de imágenes.", soporte: `3 actualizaciones gratuitas cuando sean requeridas + ${MANTENIMIENTO}`, incluye: [...BASE, "Reservas", "Reseñas", "Pedidos y delivery (Uber Eats, Deliveroo)", "Mapa", "WhatsApp"], permiteAgregar: true },
 } satisfies Record<string, WebFicha>;
 
 /** Fichas de Postres, asignadas por lo que ya trae cada web. */
@@ -139,11 +139,11 @@ export const CATEGORY_PAGES: Record<Category, CategoryPage[]> = {
     { name: "Café & Brunch", desc: "Café de especialidad y horneados artesanales.", href: "/webs/cafe-brunch/matin.html", icon: "cup", ficha: FICHAS_CAFE.matin },
   ],
   Urbano: [
-    // Ordenadas por precio: 290 € → 490 €.
+    // Ordenadas por precio: 270 € → 620 €.
+    { name: "Street food", desc: "Tacos, kebabs y burritos para llevar.", href: "/webs/autor-grill/cuvee-street-food.html", icon: "flame", ficha: FICHAS_URBANO.streetfood },
     { name: "Street Grill", desc: "Smash burgers, French tacos, paninis y patatas.", href: "/webs/autor-grill/cuvee-street.html", icon: "flame", ficha: FICHAS_URBANO.street },
     { name: "Cocina de autor", desc: "Cocina de autor y brasa de encina, con pedido a domicilio.", href: "/webs/autor-grill/cuvee-autor-grill.html", icon: "knife", ficha: FICHAS_URBANO.autor },
     { name: "Brasas", desc: "Cortes madurados y cocina de autor al fuego vivo.", href: "/webs/autor-grill/cuvee-brasas-fuego.html", icon: "flame", ficha: FICHAS_URBANO.brasas },
-    { name: "Street food", desc: "Tacos, kebabs y burritos para llevar.", href: "/webs/autor-grill/cuvee-street-food.html", icon: "flame", ficha: FICHAS_URBANO.streetfood },
   ],
 };
 
