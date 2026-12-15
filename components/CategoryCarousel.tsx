@@ -152,8 +152,8 @@ export default function CategoryCarousel({ active, onChange }: Props) {
                   </span>
                   <span className="rounded-full bg-[#e5323f] px-[2cqw] py-[0.9cqw] text-[max(7px,1.8cqw)] font-semibold leading-none text-white">Reservar Mesa</span>
                 </span>
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-black via-black/75 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-[4cqw] pb-[3.6cqw] text-center">
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black via-black/75 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-[4cqw] pb-[5cqw] text-center">
                   <span
                     className="cat-serif font-bold uppercase leading-[1.02] text-[#f4efe8] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)]"
                     style={{ fontSize: category.length > 9 ? "7.6cqw" : "9cqw" }}
@@ -164,12 +164,6 @@ export default function CategoryCarousel({ active, onChange }: Props) {
                     className={`mt-[1cqw] font-sans text-[max(8px,2.3cqw)] leading-snug text-[#e9c9a0] transition-opacity duration-500 ${isCenter ? "opacity-100" : "hidden"}`}
                   >
                     {CATEGORY_DEMOS[category].tagline}
-                  </span>
-                  {/* Botones de acción de la web */}
-                  <span aria-hidden className="mt-[2.2cqw] flex flex-wrap justify-center gap-[1.4cqw] font-sans text-[max(7px,1.85cqw)] font-medium leading-none">
-                    <span className="rounded-full bg-[#e5323f] px-[2.2cqw] py-[1.2cqw] text-white">Ver Menú Digital</span>
-                    <span className="rounded-full border border-white/40 bg-black/40 px-[2.2cqw] py-[1.2cqw] text-[#f4efe8]">Ubicación en Antibes</span>
-                    <span className="rounded-full border border-white/40 bg-black/40 px-[2.2cqw] py-[1.2cqw] text-[#f4efe8]">Horarios</span>
                   </span>
                 </span>
               </span>

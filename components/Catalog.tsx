@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import CategoryCarousel from "./CategoryCarousel";
-import { Info, Play } from "lucide-react";
-import { CATEGORIES, CATEGORY_DEMOS } from "@/lib/catalog";
-import { versioned } from "@/lib/assets";
+import Link from "next/link";
+import { ArrowRight, Info } from "lucide-react";
+import { CATEGORIES, categorySlug } from "@/lib/catalog";
 
 const KEY = "carousel-index";
 
@@ -14,7 +14,7 @@ const AMBER = "text-[#e3b66b]";
 
 /**
  * Vista del catálogo: una sola pantalla fija (sin scroll).
- * Encabezado centrado + carrusel infinito de plantillas web (ventanas de navegador) + botón de demo + aviso de personalización.
+ * Encabezado centrado + carrusel infinito de plantillas web (ventanas de navegador) + botón «Ver plantillas» + aviso de personalización.
  */
 export default function Catalog() {
   const [active, setActive] = useState(0);
@@ -31,7 +31,6 @@ export default function Catalog() {
 
   const n = CATEGORIES.length;
   const current = CATEGORIES[((active % n) + n) % n];
-  const demo = CATEGORY_DEMOS[current];
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
@@ -54,15 +53,15 @@ export default function Catalog() {
         <div className="w-full">
           <CategoryCarousel active={active} onChange={change} />
           <div className="mt-[clamp(2px,0.6dvh,8px)] flex justify-center">
-            <a
-              href={versioned(demo.href)}
+            <Link
+              href={`/catalogo/${categorySlug(current)}`}
               data-cursor
-              aria-label={`Probar demo en vivo de ${current}`}
+              aria-label={`Ver plantillas de ${current}`}
               className="inline-flex items-center gap-2 rounded-full border border-[#e5323f] bg-[#e5323f] px-[clamp(16px,1.8vw,26px)] py-[clamp(8px,1.1dvh,12px)] text-[clamp(11px,0.9vw,13px)] font-semibold uppercase tracking-[0.2em] text-[#fff7f2] shadow-[0_10px_30px_-10px_rgba(229,50,63,0.8)] transition hover:bg-[#c8212f]"
             >
-              <Play size={14} aria-hidden className="fill-current" />
-              Probar demo en vivo
-            </a>
+              Ver plantillas
+              <ArrowRight size={15} aria-hidden />
+            </Link>
           </div>
         </div>
       </div>

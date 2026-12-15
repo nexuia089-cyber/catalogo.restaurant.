@@ -37,7 +37,7 @@ La vista de categoría nunca monta las plantillas en `<iframe>`: en iPhone, vari
 
 No se toca el diseño del carrusel infinito por categoría (Italiano, Asiático, Postres, Café & Brunch, Urbano):
 
-- El nombre grande va dentro de cada tarjeta. Cada tarjeta es una ventana de navegador (3 botones, URL `cuvee.design/demo-<categoria>`, etiqueta «Plantilla web») con la barra de navegación del sitio y sus botones de acción; la central añade la frase de `CATEGORY_DEMOS` y, debajo, el botón «Probar demo en vivo».
+- El nombre grande va dentro de cada tarjeta. Cada tarjeta es una ventana de navegador (3 botones, URL `cuvee.design/demo-<categoria>`, etiqueta «Plantilla web») con la barra de navegación del sitio (sin botones de acción dentro); la central añade la frase de `CATEGORY_DEMOS` y, debajo, el botón «Ver plantillas», que abre la categoría.
 - La tarjeta central es la más grande y lleva borde rojo.
 - Las tarjetas son horizontales (16:10) y muestran la captura de escritorio de la web.
 
